@@ -338,3 +338,4 @@ details.toc-inline ol{margin:12px 0 0}
 .site-footer .f-top span{color:var(--ink-2)}
 .site-footer .f-note{color:#8c806b}
 .site-footer .f-privacy,.site-footer a.f-privacy{color:var(--ink);font-weight:700}
+.site-footer .f-top{border-bottom:0;padding-bottom:0;margin-bottom:14px}
