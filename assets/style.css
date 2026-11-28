@@ -371,3 +371,19 @@ details.toc-inline ol{margin:12px 0 0}
 @media (max-width:600px){.pc-br{display:none}}
 .prose .col-disclaimer{border-top:0}
 .author{margin-top:32px;padding-top:32px}
+/* 칼럼 원문형 요소 */
+.prose ol.req{padding-left:24px}
+.prose ol.req li{margin-bottom:8px}
+.prose ol.fn{list-style:none;counter-reset:fn;padding:12px 0 0;margin:8px 0 24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-2)}
+.prose ol.fn li{counter-increment:fn;position:relative;padding-left:22px;margin-bottom:4px;line-height:1.7}
+.prose ol.fn li::before{content:counter(fn);position:absolute;left:0;top:0;font-size:12px;font-weight:700;color:var(--blue)}
+.prose sup{font-size:11px;color:var(--blue);font-weight:700;margin-left:1px}
+.prose .update-note{background:var(--gold-soft);padding:18px 22px;margin:8px 0 28px}
+.prose .update-note strong{display:block;margin-bottom:6px;color:var(--navy)}
+.prose .update-note p,.prose .update-note ul{margin-bottom:8px}
+.prose .update-note .source{margin:0}
+.prose .comment{color:var(--ink-2);padding-left:4px}
+.prose .callout{background:var(--bg-soft);padding:16px 20px;font-size:15px}
+.prose h3{font-size:19px;margin:36px 0 12px;padding-left:10px;border-left:3px solid var(--blue)}
+.prose .meta-note{font-size:13.5px;color:var(--ink-2);margin-top:20px}
+.prose .law{font-size:14.5px;line-height:1.75}
