@@ -369,3 +369,4 @@ details.toc-inline ol{margin:12px 0 0}
   .author .author-bio{font-size:17px;line-height:2;margin-top:10px}
 }
 @media (max-width:600px){.pc-br{display:none}}
+.prose .col-disclaimer{border-top:0}
