@@ -345,3 +345,11 @@ details.toc-inline ol{margin:12px 0 0}
 .site-footer p,.site-footer .f-note{margin:0;line-height:24px}
 /* 푸터 글자 크기·굵기·색 통일 */
 .site-footer,.site-footer *,.site-footer .f-top strong,.site-footer .f-top span,.site-footer p,.site-footer .f-note,.site-footer a,.site-footer a.f-privacy,.site-footer .f-privacy{font-size:13px;font-weight:400;color:var(--ink-2)}
+/* 메뉴 버튼 선 굵기 균일화: 위치를 top 대신 transform으로 */
+.menu-btn span{top:21px;height:2px;transition:transform .2s,opacity .2s;will-change:transform}
+.menu-btn span:nth-child(1){top:21px;transform:translateY(-7px)}
+.menu-btn span:nth-child(2){top:21px;transform:none}
+.menu-btn span:nth-child(3){top:21px;transform:translateY(7px)}
+.menu-btn.open span:nth-child(1){top:21px;transform:rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){top:21px;transform:rotate(-45deg)}
