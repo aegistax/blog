@@ -331,3 +331,10 @@ details.toc-inline summary::after{content:"+";font-size:22px;font-weight:400;lin
 details.toc-inline[open] summary::after{content:"−"}
 details.toc-inline nav{padding:0 18px 16px;border-top:1px solid var(--line)}
 details.toc-inline ol{margin:12px 0 0}
+/* 푸터: 태그와 같은 연한 골드 배경 */
+.site-footer{background:var(--gold-soft);color:var(--ink-2)}
+.site-footer strong,.site-footer .f-top strong{color:var(--ink)}
+.site-footer .f-top{border-bottom-color:#e4d9c3}
+.site-footer .f-top span{color:var(--ink-2)}
+.site-footer .f-note{color:#8c806b}
+.site-footer .f-privacy,.site-footer a.f-privacy{color:var(--ink);font-weight:700}
