@@ -1,0 +1,87 @@
+// 모바일 메뉴
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('.menu-btn');
+  if (btn) {
+    var nav = document.getElementById('gnb');
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+});
+
+// 사례·칼럼 분야 필터 + 검색
+document.querySelectorAll('.toolbar').forEach(function (bar) {
+  var f = bar.querySelector('.filter'), q = bar.querySelector('.q');
+  var list = document.querySelector(f.dataset.target);
+  var empty = bar.parentNode.querySelector('.empty');
+  var k = 'all';
+  function apply() {
+    var words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+    list.querySelectorAll('[data-cat]').forEach(function (c) {
+      var t = c.textContent.toLowerCase();
+      var ok = (k === 'all' || c.dataset.cat.split(' ').indexOf(k) > -1) &&
+               words.every(function (w) { return t.indexOf(w) > -1; });
+      c.hidden = !ok; if (ok) shown++;
+    });
+    if (empty) empty.hidden = shown > 0;
+  }
+  f.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    f.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    k = b.dataset.k; apply();
+  });
+  q.addEventListener('input', apply);
+});
+
+// 상담 신청 폼 → Google Apps Script 웹앱
+// 아래 주소를 배포한 Apps Script 웹앱 URL로 바꾸세요.
+var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycb_REPLACE_ME/exec';
+var form = document.getElementById('consult-form');
+if (form) {
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = document.getElementById('form-msg');
+    var data = new FormData(form);
+    var situ = data.getAll('situation').join(', ');
+    data.delete('situation');
+    data.append('situation', situ);
+    data.append('page', location.href);
+    var btn = form.querySelector('button[type=submit]');
+    btn.disabled = true; msg.textContent = '전송 중입니다…';
+    fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: data })
+      .then(function () {
+        form.reset();
+        msg.textContent = '접수되었습니다. 접수 순서대로 1영업일 이내(평일 10~18시)에 연락드립니다. 3월·5월은 회신이 늦어질 수 있습니다.';
+      })
+      .catch(function () { msg.textContent = '전송에 실패했습니다. 02-6072-0526으로 전화 주세요.'; })
+      .finally(function () { btn.disabled = false; });
+  });
+}
+
+// 업무 분야 패널 점 내비게이션
+var dots = document.querySelector('.dots');
+if (dots) {
+  var links = dots.querySelectorAll('a');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var id = e.target.id;
+      var isArea = dots.querySelector('[data-for="' + id + '"]');
+      dots.classList.toggle('hide', !isArea);
+      links.forEach(function (a) { a.classList.toggle('on', a.dataset.for === id); });
+    });
+  }, { threshold: 0.55 });
+  document.querySelectorAll('.panel').forEach(function (p) { io.observe(p); });
+}
+
+// 칼럼 오른쪽 목차: 현재 읽는 소제목 표시
+var sideToc = document.querySelector('.side-toc');
+if (sideToc) {
+  var tocLinks = [].slice.call(sideToc.querySelectorAll('a'));
+  var heads = tocLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+  function spy() {
+    var cur = heads[0];
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top <= 140) cur = h; });
+    tocLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id); });
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
+}
