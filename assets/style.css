@@ -300,3 +300,4 @@ body.snap .site-footer{margin-top:0}
 .author-career li{color:var(--ink-2);font-size:15px;line-height:1.9}
 .author-career span{display:inline-block;width:26px;color:var(--ink);font-weight:700}
 .prose .author-career{padding-left:0;margin-bottom:0}.prose .author-career li{margin-bottom:0}
+.prose .col-disclaimer{margin:32px 0 0;padding:16px 18px;background:var(--bg-soft);border-top:2px solid var(--line);font-size:13.5px;line-height:1.75;color:var(--ink-2)}
