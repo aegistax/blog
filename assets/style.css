@@ -353,3 +353,4 @@ details.toc-inline ol{margin:12px 0 0}
 .menu-btn.open span:nth-child(1){top:21px;transform:rotate(45deg)}
 .menu-btn.open span:nth-child(2){opacity:0}
 .menu-btn.open span:nth-child(3){top:21px;transform:rotate(-45deg)}
+.author .author-bio{margin-top:12px;color:var(--ink-2)}
