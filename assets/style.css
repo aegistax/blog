@@ -293,3 +293,6 @@ body.snap .site-footer{margin-top:0}
 .author .author-role{color:var(--ink-2);font-size:14.5px;margin:6px 0 16px}
 .author .author-bio{font-size:16px;line-height:1.8;margin:0}
 @media (max-width:600px){.author{flex-direction:column;gap:20px}.author img{width:120px;height:150px}}
+.col-cover{margin:0 0 36px}
+.col-cover img{width:100%;height:auto;display:block}
+.col-main .page-head{border-bottom:0;margin-bottom:24px;padding-bottom:0}
