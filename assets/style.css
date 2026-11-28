@@ -343,3 +343,5 @@ details.toc-inline ol{margin:12px 0 0}
 .site-footer .f-top{margin:0;padding:0}
 .site-footer .f-top strong,.site-footer .f-top span{display:block;margin:0;line-height:24px}
 .site-footer p,.site-footer .f-note{margin:0;line-height:24px}
+/* 푸터 글자 크기·굵기·색 통일 */
+.site-footer,.site-footer *,.site-footer .f-top strong,.site-footer .f-top span,.site-footer p,.site-footer .f-note,.site-footer a,.site-footer a.f-privacy,.site-footer .f-privacy{font-size:13px;font-weight:400;color:var(--ink-2)}
