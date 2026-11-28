@@ -1,8 +1,8 @@
 /* 이지스세무회계컨설팅 | blog.aegistax.kr */
 :root{
-  --navy:#0f2340; --navy-2:#173a63; --gold:#b8913a; --gold-soft:#f5efe1;
+  --navy:#4a3b2a; --navy-2:#6b5639; --gold:#8F7353; --gold-soft:#f5efe1;
   --ink:#1a1f29; --ink-2:#4a5262; --line:#e3e6ec; --bg-soft:#f6f7f9;
-  --blue:#2563eb; --radius:0; --wrap:1200px; --read:840px;
+  --blue:#8F7353; --radius:0; --wrap:1200px; --read:840px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -35,8 +35,8 @@ img{max-width:100%;display:block}
 .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:88px 0 80px}
 .hero .eyebrow{color:#d9bf7f;font-weight:700;font-size:15px;margin-bottom:14px}
 .hero h1{font-size:44px;line-height:1.3;letter-spacing:-1px;margin-bottom:18px}
-.hero h1 em{font-style:normal;color:#7cc4ff}
-.hero p{color:#c9d3e3;font-size:18px;max-width:620px;margin-bottom:32px}
+.hero h1 em{font-style:normal;color:#e2c48d}
+.hero p{color:#e6dccb;font-size:18px;max-width:620px;margin-bottom:32px}
 .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
 
 /* sections */
@@ -49,7 +49,7 @@ section.soft{background:var(--bg-soft)}
 .grid{display:grid;gap:18px}
 .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 .card{background:#fff;border:1px solid var(--line);border-radius:0;padding:26px;transition:.15s}
-a.card:hover{border-color:var(--navy);transform:translateY(-2px);box-shadow:0 8px 24px rgba(15,35,64,.08)}
+a.card:hover{border-color:var(--navy);transform:translateY(-2px);box-shadow:0 8px 24px rgba(58,47,34,.08)}
 .card h3{font-size:18px;margin-bottom:8px;letter-spacing:-.3px}
 .card p{color:var(--ink-2);font-size:15px}
 .card .more{display:inline-block;margin-top:14px;color:var(--blue);font-weight:600;font-size:14px}
@@ -69,16 +69,16 @@ a.card:hover{border-color:var(--navy);transform:translateY(-2px);box-shadow:0 8p
 .expert .org{font-size:14px;color:var(--ink-2)}
 .expert .name{font-size:22px;font-weight:800;margin:2px 0 6px}
 .expert .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.expert .chips span{font-size:13px;background:#eef2f8;padding:5px 12px;border-radius:0}
+.expert .chips span{font-size:13px;background:#f3eee4;padding:5px 12px;border-radius:0}
 .expert .acts{margin-left:auto;display:flex;gap:10px}
 
 /* cta banner */
-.cta-banner{background:linear-gradient(135deg,var(--navy),#1d4675);color:#fff;border-radius:0;padding:44px 48px;display:flex;justify-content:space-between;align-items:center;gap:24px;box-shadow:0 18px 40px rgba(15,35,64,.18)}
+.cta-banner{background:linear-gradient(135deg,var(--navy),#5a4831);color:#fff;border-radius:0;padding:44px 48px;display:flex;justify-content:space-between;align-items:center;gap:24px;box-shadow:0 18px 40px rgba(58,47,34,.18)}
 .cta-banner h2{font-size:30px;line-height:1.35}
-.cta-banner h2 em{font-style:normal;color:#7cc4ff;display:block}
-.cta-banner p{color:#c9d3e3;margin-top:10px;font-size:15px}
+.cta-banner h2 em{font-style:normal;color:#e2c48d;display:block}
+.cta-banner p{color:#e6dccb;margin-top:10px;font-size:15px}
 .cta-banner .side{text-align:center}
-.cta-banner .side small{display:block;color:#aab6c8;margin-top:10px;font-size:13px}
+.cta-banner .side small{display:block;color:#cbbfa9;margin-top:10px;font-size:13px}
 
 /* breadcrumb & article */
 .crumb{font-size:13px;color:var(--ink-2);padding:20px 0 0}
@@ -101,7 +101,7 @@ a.card:hover{border-color:var(--navy);transform:translateY(-2px);box-shadow:0 8p
 .prose table{width:100%;border-collapse:collapse;margin:16px 0 24px;font-size:15px}
 .prose th,.prose td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
 .prose th{background:var(--bg-soft)}
-.law{background:#f3f6fb;border-left:4px solid var(--navy);padding:16px 20px;border-radius:0;margin:18px 0;font-size:15px}
+.law{background:#f7f3ea;border-left:4px solid var(--navy);padding:16px 20px;border-radius:0;margin:18px 0;font-size:15px}
 .law cite{display:block;font-style:normal;font-size:13px;color:var(--ink-2);margin-top:8px}
 .source{font-size:13px;color:var(--ink-2);margin-top:-6px;margin-bottom:20px}
 .checklist{list-style:none;padding:0}
@@ -145,12 +145,12 @@ a.card:hover{border-color:var(--navy);transform:translateY(-2px);box-shadow:0 8p
 .filter button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 
 /* footer */
-.site-footer{background:#0b1a30;color:#9aa7ba;font-size:14px;padding:48px 0 100px;margin-top:80px}
+.site-footer{background:#1d1812;color:#b3a792;font-size:14px;padding:48px 0 100px;margin-top:80px}
 .site-footer .cols{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
 .site-footer strong{color:#fff;display:block;margin-bottom:10px;font-size:16px}
 .site-footer ul{list-style:none}
 .site-footer li{margin-bottom:6px}
-.site-footer .legal{margin-top:28px;border-top:1px solid #1f3150;padding-top:18px;font-size:13px;line-height:1.8}
+.site-footer .legal{margin-top:28px;border-top:1px solid #3a3126;padding-top:18px;font-size:13px;line-height:1.8}
 
 /* mobile bottom bar */
 .mbar{display:none}
@@ -237,19 +237,19 @@ body.snap section[id],body.snap .panel{scroll-margin-top:0}
 @media (max-width:760px){.page-head.list-head{padding:28px 0 16px;margin-bottom:20px}.toolbar{gap:10px;margin-bottom:20px}}
 /* 간결한 푸터 */
 .site-footer{padding:32px 0;margin-top:64px;font-size:13px;line-height:1.8}
-.site-footer .f-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #1f3150}
+.site-footer .f-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #3a3126}
 .site-footer .f-top strong{margin:0;font-size:15px}
 .site-footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
-.site-footer nav a{color:#c4cddb}
+.site-footer nav a{color:#d8cdbb}
 .site-footer nav a:hover{color:#fff}
 .site-footer nav b{color:#fff;font-weight:600}
-.site-footer .f-note{color:#6f7d93;margin-top:6px}
+.site-footer .f-note{color:#8c806b;margin-top:6px}
 body.snap .site-footer{margin-top:0}
 @media (max-width:760px){.site-footer{padding:28px 0 84px}}
-.site-footer .f-privacy{color:#c4cddb;font-weight:600}
+.site-footer .f-privacy{color:#d8cdbb;font-weight:600}
 .site-footer .f-top{display:block}
 .site-footer .f-top strong{display:block;margin-bottom:2px}
-.site-footer .f-top span{color:#c4cddb}
+.site-footer .f-top span{color:#d8cdbb}
 .site-footer .f-note{margin-top:12px}
 
 /* 칼럼 본문: PC에서 오른쪽 목차 */
@@ -280,7 +280,7 @@ body.snap .site-footer{margin-top:0}
 .prose h2[id]{scroll-margin-top:88px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .cta-banner .cta-h{font-size:30px;font-weight:800;line-height:1.35;letter-spacing:-.6px}
-.cta-banner .cta-h em{font-style:normal;color:#7cc4ff;display:block}
+.cta-banner .cta-h em{font-style:normal;color:#e2c48d;display:block}
 @media (max-width:760px){.cta-banner .cta-h{font-size:24px}}
 .cta-banner p.cta-h{color:#fff;margin-top:0}
 .empty-note{color:var(--ink-2);padding:28px;border:1px dashed #cfd5df;background:#fff;text-align:center}
