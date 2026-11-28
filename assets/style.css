@@ -323,3 +323,11 @@ body.snap .site-footer{margin-top:0}
 .menu-btn.open span:nth-child(2){opacity:0}
 .menu-btn.open span:nth-child(3){top:21px;transform:rotate(-45deg)}
 @media (prefers-reduced-motion:reduce){.menu-btn span{transition:none}}
+/* 모바일 목차: 기본 접힘, + 눌러 펼치기 */
+details.toc-inline{padding:0}
+details.toc-inline summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-weight:700}
+details.toc-inline summary::-webkit-details-marker{display:none}
+details.toc-inline summary::after{content:"+";font-size:22px;font-weight:400;line-height:1;color:var(--blue)}
+details.toc-inline[open] summary::after{content:"−"}
+details.toc-inline nav{padding:0 18px 16px;border-top:1px solid var(--line)}
+details.toc-inline ol{margin:12px 0 0}
