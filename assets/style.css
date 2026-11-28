@@ -308,3 +308,7 @@ body.snap .site-footer{margin-top:0}
   .author-career li{font-size:13.5px;line-height:1.8}
   .author-career span{width:22px}
 }
+.thumb-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.thumb-card .thumb{width:100%;aspect-ratio:40/21;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.thumb-card .thumb-body{padding:22px 24px 24px}
+.thumb-card .thumb{height:auto}
