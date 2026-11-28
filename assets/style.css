@@ -284,3 +284,12 @@ body.snap .site-footer{margin-top:0}
 @media (max-width:760px){.cta-banner .cta-h{font-size:24px}}
 .cta-banner p.cta-h{color:#fff;margin-top:0}
 .empty-note{color:var(--ink-2);padding:28px;border:1px dashed #cfd5df;background:#fff;text-align:center}
+/* 글 하단 글쓴이 */
+.author{display:flex;gap:32px;align-items:flex-start;border-top:1px solid var(--line);margin-top:56px;padding-top:44px}
+.author img{width:168px;height:210px;object-fit:cover;object-position:center top;background:var(--bg-soft);flex-shrink:0}
+.author-name{font-size:20px;font-weight:800;color:var(--ink);display:inline-flex;gap:8px;align-items:center}
+.author-name span{color:var(--ink-2);font-weight:400;font-size:22px}
+.author-name:hover{color:var(--navy)}
+.author .author-role{color:var(--ink-2);font-size:14.5px;margin:6px 0 16px}
+.author .author-bio{font-size:16px;line-height:1.8;margin:0}
+@media (max-width:600px){.author{flex-direction:column;gap:20px}.author img{width:120px;height:150px}}
