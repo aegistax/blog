@@ -313,3 +313,13 @@ body.snap .site-footer{margin-top:0}
 .thumb-card .thumb-body{padding:22px 24px 24px}
 .thumb-card .thumb{height:auto}
 .col-main .page-head .meta{font-size:inherit}
+/* 모바일 메뉴 버튼: 3줄 → X */
+.menu-btn{width:44px;height:44px;position:relative;padding:0;margin-right:-10px}
+.menu-btn span{position:absolute;left:11px;width:22px;height:2px;background:var(--ink);transition:transform .2s,opacity .2s,top .2s}
+.menu-btn span:nth-child(1){top:15px}
+.menu-btn span:nth-child(2){top:21px}
+.menu-btn span:nth-child(3){top:27px}
+.menu-btn.open span:nth-child(1){top:21px;transform:rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){top:21px;transform:rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.menu-btn span{transition:none}}

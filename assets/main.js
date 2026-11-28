@@ -4,7 +4,9 @@ document.addEventListener('click', function (e) {
   if (btn) {
     var nav = document.getElementById('gnb');
     var open = nav.classList.toggle('open');
+    btn.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
   }
 });
 
