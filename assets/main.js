@@ -97,3 +97,22 @@ function fitAuthor() {
   });
 }
 window.addEventListener('load', fitAuthor); window.addEventListener('resize', fitAuthor); fitAuthor();
+
+// 칼럼 공유하기
+(function () {
+  var url = location.href.split('#')[0], title = document.title.split(' | ')[0];
+  if (navigator.share) document.querySelectorAll('.sh-native').forEach(function (b) { b.hidden = false; });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.sh-btn'); if (!b) return;
+    var box = b.closest('.share'), msg = box.querySelector('.sh-msg'), t = b.dataset.share;
+    function say(m) { msg.textContent = m; clearTimeout(box._t); box._t = setTimeout(function () { msg.textContent = ''; }, 2500); }
+    if (t === 'native') { navigator.share({ title: title, url: url }).catch(function () {}); }
+    else if (t === 'copy') {
+      var done = function () { say('링크를 복사했습니다'); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('아래 주소를 복사하세요', url); });
+      else { prompt('아래 주소를 복사하세요', url); }
+    }
+    else if (t === 'naver') window.open('https://share.naver.com/web/shareView?url=' + encodeURIComponent(url) + '&title=' + encodeURIComponent(title), '_blank', 'noopener,width=600,height=600');
+    else if (t === 'facebook') window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank', 'noopener,width=600,height=600');
+  });
+})();

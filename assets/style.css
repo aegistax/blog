@@ -406,3 +406,17 @@ details.toc-inline ol{margin:12px 0 0}
 .thumb-card:has(.thumb-wrap){display:grid;grid-template-rows:1fr 1fr}
 .thumb-card .thumb-wrap{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .thumb-card .thumb-wrap .thumb{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center 70%;border:0}
+/* 공유하기 */
+.meta-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.meta-row .meta{margin:0}
+.share{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sh-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;color:var(--ink-2);cursor:pointer}
+.sh-btn:hover{border-color:var(--navy);color:var(--navy)}
+.sh-btn svg{width:15px;height:15px}
+.sh-n,.sh-f{display:inline-grid;place-items:center;width:16px;height:16px;font-size:11px;font-weight:900;color:#fff}
+.sh-n{background:#03c75a}.sh-f{background:#1877f2;font-family:Arial,sans-serif}
+.sh-msg{font-size:13px;color:var(--blue);font-weight:600}
+.share-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:36px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.prose .share-bottom p{margin:0;font-size:15px;color:var(--ink-2)}
+@media (max-width:600px){.meta-row{flex-direction:column;align-items:flex-start}.sh-btn{height:36px}}
+@media (max-width:600px){.share{gap:5px}.sh-btn{padding:0 8px;font-size:12.5px;gap:5px}}
