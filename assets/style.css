@@ -531,3 +531,17 @@ details.toc-inline ol{margin:12px 0 0}
   .loc-info dd{font-size:15px}
   .loc-links{gap:22px}
 }
+/* 업무 분야: 세로형 카드 4개 */
+.svc-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:8px}
+.svc-col{position:relative;display:flex;flex-direction:column;min-height:min(440px,calc(100vh - 360px));padding:36px 28px 30px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+.svc-col::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.svc-col .sc-en{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:600}
+.svc-col h3{font-size:26px;font-weight:800;letter-spacing:-.6px;margin:14px 0 16px;line-height:1.3}
+.svc-col p{font-size:15px;line-height:1.75;color:var(--ink-2);margin:0}
+.svc-col .sc-more{margin-top:auto;padding-top:28px;font-size:14px;font-weight:700;color:var(--blue)}
+.svc-col:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.svc-col:hover::before{transform:scaleX(1)}
+.svc-col:hover p{color:rgba(255,255,255,.78)}
+.svc-col:hover .sc-en,.svc-col:hover .sc-more{color:#e0c48f}
+@media (max-width:1000px){.svc-cols{grid-template-columns:1fr 1fr}.svc-col{min-height:260px}}
+@media (max-width:600px){.svc-cols{grid-template-columns:1fr;gap:12px}.svc-col{min-height:0;padding:24px 22px}.svc-col h3{font-size:22px;margin:8px 0 10px}.svc-col .sc-more{padding-top:18px}}
