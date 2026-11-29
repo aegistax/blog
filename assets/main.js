@@ -91,6 +91,7 @@ if (sideToc) {
 // 글쓴이 사진: 설명 문구 높이에 맞춰 4:5 비율로
 function fitAuthor() {
   document.querySelectorAll('.author-photo').forEach(function (p) {
+    if (window.innerWidth > 600) { p.style.height = ''; p.style.width = ''; return; }
     var h = p.parentNode.querySelector('.author-text').offsetHeight;
     p.style.height = h + 'px'; p.style.width = Math.round(h * 0.8) + 'px';
   });

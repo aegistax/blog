@@ -387,3 +387,11 @@ details.toc-inline ol{margin:12px 0 0}
 .prose h3{font-size:19px;margin:36px 0 12px;padding-left:10px;border-left:3px solid var(--blue)}
 .prose .meta-note{font-size:13.5px;color:var(--ink-2);margin-top:20px}
 .prose .law{font-size:14.5px;line-height:1.75}
+/* PC 글쓴이: 사진 키우고 글 영역을 사진 높이에 맞춤 */
+@media (min-width:601px){
+  .author{gap:32px;align-items:stretch}
+  .author-photo{width:136px;height:170px}
+  .author-text{display:flex;flex-direction:column;justify-content:center;min-height:170px;max-width:520px}
+  .author-text .author-name{font-size:24px}
+  .author .author-bio{font-size:17px;line-height:1.9;margin-top:14px}
+}
