@@ -553,7 +553,7 @@ details.toc-inline ol{margin:12px 0 0}
 @media (min-width:601px){.case-boxes{grid-auto-rows:1fr}}
 /* 업무 분야: 히어로 + 서브내비 + 탭 */
 .panel.hero-panel{display:block;padding:0}
-.svc-hero{height:min(420px,46vh);min-height:260px;background:#3d3a36 url(/assets/svc-hero.jpg) center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center}
+.svc-hero{height:min(420px,46vh);min-height:260px;background:#3d3a36 url(svc-hero.jpg) center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center}
 .svc-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,24,16,.25),rgba(30,24,16,.45))}
 .svc-hero h1{position:relative;color:#fff;font-size:52px;font-weight:700;letter-spacing:-1px;margin:0}
 .subnav{border-bottom:1px solid var(--line);background:#fff;position:relative;z-index:5}
