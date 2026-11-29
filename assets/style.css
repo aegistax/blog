@@ -614,3 +614,4 @@ body.snap .crumb{display:none}
 .pp-body .network>p{font-size:13.5px;margin:0 0 6px}
 .pp-body .network li{padding:6px 0;font-size:13.5px}
 .pp-body .network .nw-note{margin-top:6px;font-size:12px}
+@media (min-width:601px){.case-boxes li{min-height:54px;padding:11px 16px}.case-cta a{padding:11px 16px}.pp-body .sec-title{margin-bottom:20px}}
