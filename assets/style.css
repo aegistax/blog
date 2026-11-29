@@ -395,3 +395,10 @@ details.toc-inline ol{margin:12px 0 0}
   .author-text .author-name{font-size:24px}
   .author .author-bio{font-size:17px;line-height:1.9;margin-top:14px}
 }
+/* 오른쪽 목차 아래 상담 카드 */
+.side-cta-card{background:var(--gold-soft);padding:24px 22px}
+.side-cta-card .scc-label{font-size:13px;color:#8c806b;margin:0 0 6px}
+.side-cta-card .scc-title{font-size:19px;font-weight:800;color:var(--ink);margin:0 0 8px;letter-spacing:-.3px}
+.side-cta-card .scc-desc{font-size:14.5px;line-height:1.7;color:var(--ink-2);margin:0 0 18px}
+.side-cta-card .scc-btn{display:block;text-align:center;background:var(--navy);color:#fff;font-weight:700;font-size:15px;padding:14px 0}
+.side-cta-card .scc-btn:hover{background:var(--navy-2)}
