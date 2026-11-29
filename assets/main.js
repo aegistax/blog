@@ -136,3 +136,33 @@ window.addEventListener('load', fitAuthor); window.addEventListener('resize', fi
   var b = document.querySelector('.filter button[data-k="' + t + '"]');
   if (b) b.click();
 })();
+
+// 모바일: 업무 분야 수행 사례를 3개씩 보여 주고 순서대로 위로 롤링
+(function () {
+  if (!window.matchMedia('(max-width:600px)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SHOW = 3, GAP = 8, DELAY = 2600;
+  document.querySelectorAll('.pp-body .case-boxes').forEach(function (ul) {
+    var cta = ul.querySelector('.case-cta');
+    if (cta) { var w = document.createElement('ul'); w.className = 'case-cta-wrap'; w.appendChild(cta); ul.after(w); }
+    var items = function () { return ul.querySelectorAll('li'); };
+    if (items().length <= SHOW) return;
+    var box = document.createElement('div'); box.className = 'case-roll';
+    ul.parentNode.insertBefore(box, ul); box.appendChild(ul);
+    function fit() { var h = 0, it = items(); for (var i = 0; i < SHOW; i++) h += it[i].offsetHeight + (i ? GAP : 0); box.style.height = h + 'px'; }
+    fit(); window.addEventListener('resize', fit);
+    var paused = false, timer;
+    box.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+    box.addEventListener('touchend', function () { setTimeout(function () { paused = false; }, 1500); });
+    function step() {
+      if (paused || document.hidden) return;
+      var first = items()[0], d = first.offsetHeight + GAP;
+      ul.classList.remove('no-anim'); ul.style.transform = 'translateY(-' + d + 'px)';
+      setTimeout(function () { ul.classList.add('no-anim'); ul.appendChild(first); ul.style.transform = ''; fit(); }, 620);
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { clearInterval(timer); if (e.isIntersecting) timer = setInterval(step, DELAY); });
+    }, { threshold: 0.3 });
+    io.observe(box);
+  });
+})();

@@ -687,3 +687,11 @@ body.snap .crumb{display:none}
 .pp-img::after{display:none}
 .pp-img:hover img{transform:scale(1.04)}
 @media (prefers-reduced-motion:reduce){.pp-img img{transition:none}.pp-img:hover img{transform:none}}
+/* 모바일: 수행 사례 3개씩 롤링 */
+@media (max-width:600px){
+  .case-roll{position:relative;overflow:hidden;transition:height .3s}
+  .case-roll .case-boxes{transition:transform .6s cubic-bezier(.4,0,.2,1)}
+  .case-roll .case-boxes.no-anim{transition:none}
+  .case-cta-wrap{list-style:none;margin:8px 0 0;padding:0}
+  .case-cta-wrap li.case-cta{background:var(--blue);border:1px solid var(--blue)}
+}
