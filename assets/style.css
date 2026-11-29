@@ -615,3 +615,10 @@ body.snap .crumb{display:none}
 .pp-body .network li{padding:6px 0;font-size:13.5px}
 .pp-body .network .nw-note{margin-top:6px;font-size:12px}
 @media (min-width:601px){.case-boxes li{min-height:54px;padding:11px 16px}.case-cta a{padding:11px 16px}.pp-body .sec-title{margin-bottom:20px}}
+/* 분야 이동 내비: 가로 바형, 텍스트 없음 */
+.dots{gap:0;right:26px}
+.dots a{height:26px;width:40px;gap:0;justify-content:flex-end}
+.dots a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:1}
+.dots a::after{width:16px;height:2px;border:0;background:#c9c4bb;transition:width .25s,background .25s,height .25s}
+.dots a:hover::after{width:26px;background:var(--navy-2)}
+.dots a.on::after{width:38px;height:3px;background:var(--blue)}
