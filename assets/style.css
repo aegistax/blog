@@ -440,3 +440,8 @@ details.toc-inline ol{margin:12px 0 0}
 @media (max-width:760px){.col-more{margin-top:48px;padding-top:32px}.prose .col-more-h{font-size:20px}}
 .prose .col-more h3{border:0;padding:0;margin:8px 0 0}
 .prose .col-more h3::before{display:none}
+/* 유권해석 원문 박스 */
+.prose .law.ruling p{margin:0 0 10px;font-size:14.5px;line-height:1.75}
+.prose .law.ruling p b{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.prose .callout a{font-weight:600;color:var(--blue)}
+.prose > p a:not(.btn){color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
