@@ -461,3 +461,5 @@ details.toc-inline ol{margin:12px 0 0}
   .about-photo{max-width:220px}
   .about-cols{grid-template-columns:1fr;gap:24px}
 }
+.career .ck:not(.dot),.career .ck.past{width:auto;height:auto;background:none;border:0;color:var(--ink-2);font-size:15px;font-weight:500;transform:none}
+.career li{gap:6px}
