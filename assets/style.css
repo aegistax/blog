@@ -402,3 +402,7 @@ details.toc-inline ol{margin:12px 0 0}
 .side-cta-card .scc-desc{font-size:14.5px;line-height:1.7;color:var(--ink-2);margin:0 0 18px}
 .side-cta-card .scc-btn{display:block;text-align:center;background:var(--navy);color:#fff;font-weight:700;font-size:15px;padding:14px 0}
 .side-cta-card .scc-btn:hover{background:var(--navy-2)}
+/* 칼럼 카드: 이미지 높이 = 아래 내용 높이 */
+.thumb-card:has(.thumb-wrap){display:grid;grid-template-rows:1fr 1fr}
+.thumb-card .thumb-wrap{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb-card .thumb-wrap .thumb{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center 70%;border:0}
