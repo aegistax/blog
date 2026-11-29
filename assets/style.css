@@ -420,3 +420,7 @@ details.toc-inline ol{margin:12px 0 0}
 .prose .share-bottom p{margin:0;font-size:15px;color:var(--ink-2)}
 @media (max-width:600px){.meta-row{flex-direction:column;align-items:flex-start}.sh-btn{height:36px}}
 @media (max-width:600px){.share{gap:5px}.sh-btn{padding:0 8px;font-size:12.5px;gap:5px}}
+
+/* 본문 드래그·복사 방지 */
+.no-copy{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none}
+.no-copy input,.no-copy textarea{-webkit-user-select:text;user-select:text}

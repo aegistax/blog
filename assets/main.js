@@ -111,3 +111,11 @@ window.addEventListener('load', fitAuthor); window.addEventListener('resize', fi
     else prompt('아래 주소를 복사하세요', url);
   });
 })();
+
+// 본문 복사·우클릭·드래그 방지 (.no-copy 영역)
+(function () {
+  function inBody(e) { return e.target.closest && e.target.closest('.no-copy'); }
+  ['copy', 'cut', 'contextmenu', 'dragstart', 'selectstart'].forEach(function (t) {
+    document.addEventListener(t, function (e) { if (inBody(e)) e.preventDefault(); });
+  });
+})();
