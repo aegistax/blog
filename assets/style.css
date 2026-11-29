@@ -445,3 +445,19 @@ details.toc-inline ol{margin:12px 0 0}
 .prose .law.ruling p b{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:2px}
 .prose .callout a{font-weight:600;color:var(--blue)}
 .prose > p a:not(.btn){color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+/* 업무 분야: 세무사 소개 */
+.about{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:center}
+.about-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.about .sec-lead{margin-bottom:28px}
+.about-cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;border-top:1px solid var(--line);padding-top:24px}
+.about-cols h3{font-size:16px;margin:0 0 12px}
+.career{list-style:none;margin:0;padding:0}
+.career li{display:flex;align-items:baseline;gap:10px;font-size:15px;line-height:1.6;padding:6px 0;color:var(--ink)}
+.career .ck{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;font-size:12px;font-weight:700;background:var(--navy);color:#fff;transform:translateY(-1px)}
+.career .ck.past{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.career .ck.dot{width:6px;height:6px;background:var(--blue);margin:0 9px;transform:translateY(-3px)}
+@media (max-width:900px){
+  .about{grid-template-columns:1fr;gap:28px}
+  .about-photo{max-width:220px}
+  .about-cols{grid-template-columns:1fr;gap:24px}
+}
