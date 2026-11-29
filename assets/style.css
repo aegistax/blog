@@ -645,3 +645,28 @@ body.snap .crumb{display:none}
 @media (max-width:600px){.ov-cols{grid-template-columns:1fr;gap:14px}.ov-img{height:120px}}
 @media (min-width:761px){.svc-hero{height:210px}.svc-hero h1{font-size:46px}.svc-lead{margin:22px 0 16px}}
 .about .sec-title .nm-light{font-weight:300}
+/* 화면 높이에 맞춰 업무 분야 패널 내용 크기 조정 (PC) */
+@media (min-width:901px){
+  .photo-panel{padding:5vh 0}
+  .photo-panel .pp{gap:clamp(48px,4.5vw,80px)}
+  .pp-img{height:calc(100vh - 64px - 10vh);min-height:460px;max-height:1100px}
+  .pp-body .sec-title{font-size:clamp(26px,3.2vh,40px);margin-bottom:clamp(18px,2.6vh,36px)}
+  .case-boxes{gap:clamp(10px,1.2vh,18px)}
+  .case-boxes li,.case-cta a{font-size:clamp(14.5px,1.75vh,19px);padding:clamp(11px,1.5vh,22px) clamp(16px,1.4vw,24px)}
+  .case-boxes li{min-height:clamp(54px,7vh,110px)}
+  .case-boxes li.case-cta{padding:0}
+  .case-more{font-size:clamp(15px,1.7vh,18px);margin-top:clamp(18px,2.6vh,36px)}
+  /* 상단 한눈에 보기 */
+  .svc-hero{height:clamp(200px,24vh,360px)}
+  .ov-img{height:clamp(150px,19vh,280px)}
+  .ov-col li{font-size:clamp(14px,1.6vh,17px);padding:clamp(8px,1.1vh,14px) 0 clamp(8px,1.1vh,14px) 12px}
+  .ov-col li::before{top:calc(clamp(8px,1.1vh,14px) + 8px)}
+  .ov-img strong{font-size:clamp(21px,2.5vh,30px)}
+}
+.pp-body .sec-title .nm-light{font-weight:300}
+@media (min-width:901px){
+  .svc-hero{height:clamp(170px,21vh,360px)}
+  .ov-img{height:clamp(120px,16vh,280px)}
+  .svc-lead{margin:clamp(16px,2.2vh,32px) 0 clamp(12px,1.8vh,24px)}
+}
+@media (min-width:901px) and (max-height:860px){.ov-col li:nth-child(4){display:none}}
