@@ -463,3 +463,15 @@ details.toc-inline ol{margin:12px 0 0}
 }
 .career .ck:not(.dot),.career .ck.past{width:auto;height:auto;background:none;border:0;color:var(--ink-2);font-size:15px;font-weight:500;transform:none}
 .career li{gap:6px}
+/* 자산승계: 전문가 연계 */
+.network{margin-top:18px;border:1px solid var(--line);border-top:3px solid var(--blue);background:#fff;padding:18px 20px}
+.network h3{font-size:16px;margin:0 0 6px}
+.network>p{font-size:14px;color:var(--ink-2);margin:0 0 12px;line-height:1.65}
+.network ul{list-style:none;margin:0;padding:0}
+.network li{display:grid;grid-template-columns:64px minmax(0,auto) minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.network .nw-k{font-size:12.5px;font-weight:700;color:var(--blue)}
+.network .nw-n{font-weight:700;color:var(--ink);white-space:nowrap}
+.network .nw-d{color:var(--ink-2)}
+.network .nw-note{font-size:12.5px;color:var(--ink-3,#888);margin:10px 0 0}
+@media (max-width:760px){.network li{grid-template-columns:56px 1fr}.network .nw-d{grid-column:2}}
+@media (max-width:760px){.network li{row-gap:2px}}
