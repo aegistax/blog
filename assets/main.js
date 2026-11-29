@@ -105,8 +105,9 @@ window.addEventListener('load', fitAuthor); window.addEventListener('resize', fi
     var b = e.target.closest('.sh-btn'); if (!b) return;
     var box = b.closest('.share'), msg = box.querySelector('.sh-msg');
     function say(m) { msg.textContent = m; clearTimeout(box._t); box._t = setTimeout(function () { msg.textContent = ''; }, 2500); }
-    if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { say('링크를 복사했습니다'); }, function () { prompt('아래 주소를 복사하세요', url); });
+    var mobile = window.matchMedia('(pointer:coarse)').matches || window.innerWidth <= 900;
+    if (mobile && navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { say('링크를 복사했습니다. 원하는 곳에 붙여넣어 공유하세요.'); }, function () { prompt('아래 주소를 복사하세요', url); });
     else prompt('아래 주소를 복사하세요', url);
   });
 })();
