@@ -504,3 +504,4 @@ details.toc-inline ol{margin:12px 0 0}
   .pp-head .pno{font-size:32px}
 }
 .pp-body .cases li{padding-top:10px;padding-bottom:10px;padding-left:28px}
+.pp-head{justify-content:flex-end;margin-bottom:-20px}
