@@ -119,3 +119,12 @@ window.addEventListener('load', fitAuthor); window.addEventListener('resize', fi
     document.addEventListener(t, function (e) { if (inBody(e)) e.preventDefault(); });
   });
 })();
+
+// 서브내비 드롭다운: 항목 선택·바깥 클릭 시 닫기
+(function () {
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('.sn-dd[open]').forEach(function (d) {
+      if (!d.contains(e.target) || e.target.closest('.sn-dd a')) d.removeAttribute('open');
+    });
+  });
+})();
