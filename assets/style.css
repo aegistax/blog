@@ -695,3 +695,4 @@ body.snap .crumb{display:none}
   .case-cta-wrap{list-style:none;margin:8px 0 0;padding:0}
   .case-cta-wrap li.case-cta{background:var(--blue);border:1px solid var(--blue)}
 }
+@media (max-width:600px){.case-roll .case-boxes{transition:transform .42s cubic-bezier(.4,0,.2,1)}}

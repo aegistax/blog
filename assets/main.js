@@ -141,7 +141,7 @@ window.addEventListener('load', fitAuthor); window.addEventListener('resize', fi
 (function () {
   if (!window.matchMedia('(max-width:600px)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var SHOW = 3, GAP = 8, DELAY = 2600;
+  var SHOW = 3, GAP = 8, DELAY = 1600;
   document.querySelectorAll('.pp-body .case-boxes').forEach(function (ul) {
     var cta = ul.querySelector('.case-cta');
     if (cta) { var w = document.createElement('ul'); w.className = 'case-cta-wrap'; w.appendChild(cta); ul.after(w); }
@@ -158,7 +158,7 @@ window.addEventListener('load', fitAuthor); window.addEventListener('resize', fi
       if (paused || document.hidden) return;
       var first = items()[0], d = first.offsetHeight + GAP;
       ul.classList.remove('no-anim'); ul.style.transform = 'translateY(-' + d + 'px)';
-      setTimeout(function () { ul.classList.add('no-anim'); ul.appendChild(first); ul.style.transform = ''; fit(); }, 620);
+      setTimeout(function () { ul.classList.add('no-anim'); ul.appendChild(first); ul.style.transform = ''; fit(); }, 440);
     }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { clearInterval(timer); if (e.isIntersecting) timer = setInterval(step, DELAY); });
