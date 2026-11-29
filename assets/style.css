@@ -622,3 +622,6 @@ body.snap .crumb{display:none}
 .dots a::after{width:16px;height:2px;border:0;background:#c9c4bb;transition:width .25s,background .25s,height .25s}
 .dots a:hover::after{width:26px;background:var(--navy-2)}
 .dots a.on::after{width:38px;height:3px;background:var(--blue)}
+/* 성공사례 살펴보기 링크 */
+.case-more{display:inline-block;margin-top:22px;font-size:15px;font-weight:700;color:var(--blue);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.case-more:hover{color:var(--navy)}

@@ -128,3 +128,11 @@ window.addEventListener('load', fitAuthor); window.addEventListener('resize', fi
     });
   });
 })();
+
+// 성공사례·칼럼 목록: ?type=분야 로 들어오면 해당 필터 자동 선택
+(function () {
+  var t = new URLSearchParams(location.search).get('type');
+  if (!t) return;
+  var b = document.querySelector('.filter button[data-k="' + t + '"]');
+  if (b) b.click();
+})();
