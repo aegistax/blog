@@ -505,3 +505,29 @@ details.toc-inline ol{margin:12px 0 0}
 }
 .pp-body .cases li{padding-top:10px;padding-bottom:10px;padding-left:28px}
 .pp-head{justify-content:flex-end;margin-bottom:-20px}
+/* 상담 신청: 오시는 길 */
+.loc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:72px;align-items:start}
+.loc-links{display:flex;justify-content:center;gap:32px;padding:0 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.loc-links a{display:inline-flex;align-items:center;gap:8px;font-size:16px;color:var(--ink);text-decoration:none}
+.loc-links a:hover{color:var(--blue)}
+.loc-links .dot{width:10px;height:10px;display:inline-block}
+.loc-links .kakao{background:#f5c400}.loc-links .naver{background:#03c75a}.loc-links .tm{background:#5a6cf0}
+.loc-frame{position:relative;aspect-ratio:16/9;border:1px solid var(--line);background:var(--gold-soft)}
+.loc-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.loc-info .eyebrow{display:block;font-size:13px;letter-spacing:.14em;color:var(--ink-2);font-weight:600}
+.loc-info h2{font-size:52px;font-weight:800;letter-spacing:-1.5px;margin:14px 0 28px;line-height:1.1}
+.loc-lead{color:var(--ink-2);font-size:15px;margin:0 0 22px}
+.loc-info dl{margin:0;border-top:1px solid var(--line)}
+.loc-info dl>div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.loc-info dt{font-size:14px;color:var(--ink-2)}
+.loc-info dd{margin:0;font-size:16px;line-height:1.7;color:var(--ink)}
+.loc-info dd a{color:inherit;text-decoration:none}
+@media (pointer:fine){.loc-links .tmap{display:none}}
+@media (max-width:960px){
+  .loc{grid-template-columns:1fr;gap:40px}
+  .loc-info{order:-1}
+  .loc-info h2{font-size:36px;margin:10px 0 18px}
+  .loc-info dl>div{grid-template-columns:80px 1fr;padding:14px 0}
+  .loc-info dd{font-size:15px}
+  .loc-links{gap:22px}
+}
