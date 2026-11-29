@@ -545,3 +545,9 @@ details.toc-inline ol{margin:12px 0 0}
 .svc-col:hover .sc-en,.svc-col:hover .sc-more{color:#e0c48f}
 @media (max-width:1000px){.svc-cols{grid-template-columns:1fr 1fr}.svc-col{min-height:260px}}
 @media (max-width:600px){.svc-cols{grid-template-columns:1fr;gap:12px}.svc-col{min-height:0;padding:24px 22px}.svc-col h3{font-size:22px;margin:8px 0 10px}.svc-col .sc-more{padding-top:18px}}
+/* 수행 사례 박스형 */
+.case-boxes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.case-boxes li{background:#fff;border:1px solid var(--line);padding:14px 16px;font-size:15px;line-height:1.5;color:var(--ink);display:flex;align-items:center;min-height:62px}
+.pp-body .sec-title{white-space:nowrap}
+@media (max-width:600px){.case-boxes{grid-template-columns:1fr;gap:8px}.case-boxes li{min-height:0;padding:12px 14px}.pp-body .sec-title{white-space:normal}}
+@media (min-width:601px){.case-boxes{grid-auto-rows:1fr}}
