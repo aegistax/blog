@@ -429,3 +429,14 @@ details.toc-inline ol{margin:12px 0 0}
   .col-main .cta-banner,.side-cta-card{box-sizing:border-box;height:244px}
   .side-cta-card{display:flex;flex-direction:column;justify-content:center}
 }
+/* 칼럼 하단: 관련 주제를 다룬 글 */
+.col-more{margin-top:64px;padding-top:40px;border-top:1px solid var(--line);user-select:auto;-webkit-user-select:auto}
+.prose .col-more-h{font-size:22px;font-weight:800;margin:0 0 20px;padding:0;border:0;letter-spacing:-.4px}
+.prose .col-more-h::before{display:none}
+.col-more .grid{gap:16px}
+.prose .col-more a.card{text-decoration:none;color:inherit}
+.prose .col-more h3{margin:6px 0 0;font-size:16px;line-height:1.45}
+.col-more-all{display:inline-block;margin-top:18px;font-size:14.5px;font-weight:600;color:var(--blue)!important;text-decoration:none!important}
+@media (max-width:760px){.col-more{margin-top:48px;padding-top:32px}.prose .col-more-h{font-size:20px}}
+.prose .col-more h3{border:0;padding:0;margin:8px 0 0}
+.prose .col-more h3::before{display:none}
