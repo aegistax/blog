@@ -777,3 +777,5 @@ body.hero-page .site-header.solid{background:rgba(255,255,255,.96);border-bottom
 .page-hero .svc-hero h1{text-shadow:0 2px 18px rgba(0,30,50,.35)}
 @media (max-width:760px){.case-hero .svc-hero-bg{background-position:8% center}}
 .page-hero .svc-hero{background-image:none}
+.col-hero .svc-hero-bg{background-position:center bottom}
+@media (max-width:760px){.col-hero .svc-hero-bg{background-position:74% bottom}}
