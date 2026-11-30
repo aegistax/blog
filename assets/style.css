@@ -1271,3 +1271,8 @@ body.home-snap .home-about{background:#fff}
   .home-about .about-text .sec-lead{grid-column:2;grid-row:2;margin:0;font-size:14px;line-height:1.6}
   .home-about .about-cols{grid-column:1 / -1;grid-row:3;margin-top:24px}
 }
+@media (max-width:760px){
+  .toolbar .filter{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:0 20px 2px;scroll-padding:0 20px}
+  .toolbar .filter::-webkit-scrollbar{display:none}
+  .toolbar .filter button{flex:none;white-space:nowrap}
+}
