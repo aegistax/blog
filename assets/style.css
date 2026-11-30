@@ -1298,3 +1298,4 @@ body.home-snap .home-about{background:#fff}
 @media (max-width:520px){#case-list .thumb-card:has(.thumb-wrap){height:132px;min-height:0}}
 @media (max-width:520px){#case-list .thumb-card:has(.thumb-wrap){height:150px}#case-list .thumb-card .thumb-body{padding:14px 16px;justify-content:flex-start}#case-list .thumb-card h3{line-height:1.45;max-height:2.9em;margin:8px 0 6px}}
 #fees table.fees>thead th:last-child,#fees table.fees>tbody>tr>td.amt{text-align:center!important}
+@media (max-width:600px){#fees table.fees>tbody>tr:not(.fx-detail)>td{height:71px;box-sizing:border-box;vertical-align:middle}}
