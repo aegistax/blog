@@ -750,3 +750,7 @@ body.snap .site-header.solid{background:rgba(255,255,255,.96);border-bottom-colo
 }
 @media (max-width:900px){.svc-top .svc-hero{height:340px}.ov-grid{gap:10px}.ov-card{padding:20px 18px}.ov-card strong{font-size:19px}.ov-card .oc-en{font-size:10.5px}.ov-card .oc-go{right:14px;font-size:18px}}
 @media (max-width:900px){.ov-card .oc-go{display:none}}
+@media (min-width:901px){
+  .svc-top .svc-hero{flex:0 0 auto;height:calc((100vh - 64px) * .56 + 64px)}
+  .svc-top .ov-wrap{flex:1 1 auto;display:flex;align-items:center}
+}
