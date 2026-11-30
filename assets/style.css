@@ -721,3 +721,4 @@ body.snap .site-header.solid{background:rgba(255,255,255,.96);border-bottom-colo
 @media (min-width:901px) and (max-height:860px){.ov-col li:nth-child(4){display:list-item}}
 @media (max-width:760px){.svc-top .svc-hero{height:300px;min-height:0}.gnb.open{background:#fff}.gnb.open a{color:var(--ink-2)!important}}
 @media (prefers-reduced-motion:reduce){.svc-hero-bg{animation:none;transform:none}.svc-top .svc-hero h1{animation:none;opacity:1;transform:none}}
+.ov-panel .ov-cols{margin-top:clamp(8px,1.5vh,24px)}
