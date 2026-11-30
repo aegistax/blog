@@ -226,3 +226,7 @@ document.addEventListener('click', function (e) {
   var d = document.getElementById('f-biz'), open = d.hidden;
   d.hidden = !open; b.setAttribute('aria-expanded', open);
 });
+(function(){var b=document.querySelector('.fx-btn'),box=document.getElementById('fee-extra');if(!b||!box)return;var row=b.closest('tr');
+function t(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);box.hidden=!o;row.classList.toggle('open',o);}
+row.addEventListener('click',function(e){if(e.target.closest('.fx-btn')&&e.detail===0)return;t();});
+b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});})();

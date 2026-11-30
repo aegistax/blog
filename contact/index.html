@@ -22,7 +22,7 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css?v=da5a13da">
+<link rel="stylesheet" href="/assets/style.css?v=208e0a00">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -73,6 +73,51 @@
    "name": "상담 신청"
   },
   {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "상담 신청 시 비용이 발생하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "일반적인 설명이나 기본 안내에는 별도 비용이 없습니다. 다만 구체적인 사안에 대한 판단, 세액 계산, 절세 방안 검토가 필요한 상담은 위 기본 보수표에 따라 보수가 발생하며, 상담 전에 금액을 먼저 안내드립니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "신청 후 언제 연락을 받을 수 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "접수 순서대로 1~2영업일 이내(평일 10~18시)에 연락드립니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "야간이나 주말에도 상담할 수 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "평일 야간 또는 토요일 대면 상담은 유료 상담에 한해 사전 예약제로 진행합니다. 상담 신청서를 남기시기 전에 전화(02-6072-0526)로 먼저 일정을 예약해 주세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "상담 내용을 서면 검토서로 받을 수 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "네. 유료 상담의 경우 세무사가 직접 작성한 관련 법령 검토와 세무사 제언 등을 담은 서면 검토서를 제공해 드립니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "상담 전에 무엇을 준비하면 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "등기사항전부증명서, 취득 당시 매매계약서, 가족관계, 대출·전세보증금 내역, 그리고 최근 10년 이내 가족 간에 증여한 재산(사전증여재산)이 있는지 확인해 오시면 상담이 빨라집니다."
+     }
+    }
+   ]
+  },
+  {
    "@type": "BreadcrumbList",
    "itemListElement": [
     {
@@ -105,7 +150,7 @@
 
 <main id="main">
 
-<section class="page-hero" aria-label="상담 신청"><div class="svc-hero contact-hero"><div class="svc-hero-bg"></div><h1>상담 신청</h1></div></section>
+<section class="page-hero" aria-label="상담 신청"><div class="svc-hero contact-hero"><div class="svc-hero-bg"></div><div class="hero-txt"><h1>상담 신청</h1><p class="hero-sub">상황을 간단히 남겨 주시면 확인 후, 세무사가 직접 연락드립니다.</p></div></div></section>
 <section class="block contact-form-block">
  <div class="read">
   <form id="consult-form" class="form">
@@ -118,62 +163,73 @@
    <div class="agree">
     <div class="ag-row"><label><input type="checkbox" name="agree_privacy" value="Y" required> 개인정보 수집·이용 동의 (필수)</label><button type="button" class="ag-more" aria-expanded="false" aria-controls="ag-detail">보기</button></div>
     <dl class="ag-detail" id="ag-detail" hidden>
-     <div><dt>수집 항목</dt><dd>성함, 연락처, 이메일(이메일 상담 선택 시), 문의 내용</dd></div>
+     <div><dt>수집 항목</dt><dd>성함, 연락처, 상담 분야·방식, 문의 내용, 이메일(이메일 상담 선택 시)</dd></div>
      <div><dt>목적</dt><dd>상담 예약과 회신</dd></div>
      <div><dt>보유 기간</dt><dd>신청일로부터 2년 (파기 요청 시 즉시 파기)</dd></div>
      <div><dt>거부 권리</dt><dd>동의를 거부할 수 있으나, 거부 시 상담 신청이 어렵습니다.</dd></div>
      <p><a href="/privacy/">개인정보처리방침 전문 보기 ›</a></p>
     </dl>
    </div>
-   <button class="btn btn-primary btn-submit" type="submit">제출하기</button>
+   <div class="submit-row"><button class="btn btn-primary btn-submit" type="submit">제출하기</button><span class="sr-or">또는</span><a class="btn-naver" id="booking" href="https://naver.me/GdTO6mGA" target="_blank" rel="noopener"><span class="nv-n" aria-hidden="true">N</span>네이버 예약하기</a></div>
    <p id="form-msg" class="form-msg" role="status" aria-live="polite"></p>
   </form>
-  <p class="notice">전화 02-6072-0526 (평일 10:00~18:00) · <a href="https://pf.kakao.com/_sxcxdvn" target="_blank" rel="noopener" style="text-decoration:underline">카카오톡 채널 문의</a> · 접수 순서대로 1영업일 이내 연락, 3월·5월은 회신이 늦어질 수 있습니다.</p>
  </div>
 </section>
 <section class="block soft" id="fees">
  <div class="read">
   <h2 class="sec-title">기본 보수표</h2>
-  <p class="sec-lead">사안의 복잡도, 재산 규모, 필요한 검토 범위에 따라 달라질 수 있으며 착수 전에 금액을 안내드립니다.</p>
-  <!-- 실제 보수로 바꾸세요. 타 사무소 비교, '최저가·무료', 수임 유인용 할인 문구는 쓰지 않습니다(국세청고시 제2026-32호). -->
+  <p class="sec-lead">보수는 사안의 복잡도·재산 규모·검토 범위에 따라 달라질 수 있으며, 착수 전에 금액을 안내드립니다.</p>
+  <h3 class="fee-h">1. 상담 보수</h3>
   <table class="fees">
-   <thead><tr><th scope="col">구분</th><th scope="col">내용</th><th scope="col">보수</th></tr></thead>
+   <thead><tr><th scope="col">구분</th><th scope="col">내용</th><th scope="col">보수 <span class="vat">(부가가치세 10% 포함)</span></th></tr></thead>
    <tbody>
-    <tr><td>상담</td><td>양도·증여·상속·자산승계 상담 (1회)</td><td class="amt">상담 시 안내</td></tr>
-    <tr><td>양도소득세 신고</td><td>예정신고 대리</td><td class="amt">상담 시 안내</td></tr>
-    <tr><td>증여세 신고</td><td>증여세 신고 대리</td><td class="amt">상담 시 안내</td></tr>
-    <tr><td>상속세 신고</td><td>상속세 신고 대리</td><td class="amt">상담 시 안내</td></tr>
-    <tr><td>자산승계 컨설팅</td><td>시나리오 비교 보고서 + 실행 계획</td><td class="amt">상담 시 안내</td></tr>
+    <tr><td>세무 상담</td><td>양도·증여·상속세 상담</td><td class="amt">110,000원<span class="tl tl-0" aria-hidden="true">~</span></td></tr>
+    <tr class="fx-row"><td><button type="button" class="fx-btn" aria-expanded="false" aria-controls="fee-extra">추가 보수<span class="fx-chev" aria-hidden="true"></span></button></td><td>사유 1개 해당 시마다 <span class="fx-hint">(눌러서 사유 보기)</span></td><td class="amt">110,000원<span class="tl tl-0" aria-hidden="true">~</span></td></tr>
+    <tr class="fx-detail" id="fee-extra" hidden><td colspan="3">
+  <div class="fee-extra">
+   <p class="fe-t">추가 보수는 아래 사유에 해당할 때 적용합니다. <span>(물건별 적용, 여러 사유에 해당하면 중복 적용)</span></p>
+   <ul>
+    <li>상속세 상담(모든 상속세 상담에 적용)</li>
+    <li>재개발·재건축·입주권·분양권</li>
+    <li>다주택자 중과세(2주택자 이상)</li>
+    <li>주택임대사업자</li>
+    <li>특수관계자(가족 등) 간 거래</li>
+    <li>비과세·세액감면 검토</li>
+    <li>비사업용 토지 판정</li>
+    <li>환산취득가액 산정</li>
+    <li>신축 건물 취득원가 산정</li>
+    <li>국외부동산·비거주자</li>
+    <li>3개 이상 세목 검토</li>
+    <li>3개 이상 상황·가정·질의</li>
+   </ul>
+  </div>
+    </td></tr>
+    <tr><td>자산승계 컨설팅</td><td>가족 간 자산 이전 방법·세액 비교 검토</td><td class="amt">330,000원<span class="tl">~</span></td></tr>
+   </tbody>
+  </table>
+  <h3 class="fee-h">2. 신고대리 보수 <span class="fee-sub">(세금 신고 대행)</span></h3>
+  <table class="fees">
+   <thead><tr><th scope="col">구분</th><th scope="col">내용</th><th scope="col">보수 <span class="vat">(부가가치세 10% 포함)</span></th></tr></thead>
+   <tbody>
+    <tr><td>양도소득세 신고</td><td>양도소득세 신고 대리</td><td class="amt">330,000원<span class="tl">~</span></td></tr>
+    <tr><td>증여세 신고</td><td>증여세 신고 대리</td><td class="amt">330,000원<span class="tl">~</span></td></tr>
+    <tr><td>상속세 신고</td><td>상속세 신고 대리</td><td class="amt">2,200,000원<span class="tl">~</span></td></tr>
    </tbody>
   </table>
  </div>
 </section>
-<section class="block" id="location" aria-labelledby="loc-h">
- <div class="wrap">
-  <div class="loc">
-   <div class="loc-map">
-    <div class="loc-frame"><iframe title="이지스세무회계컨설팅 위치 지도" src="https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%8F%99%EA%B5%AC%20%EA%B3%A0%EB%8D%95%EB%B9%84%EC%A6%88%EB%B0%B8%EB%A6%AC%EB%A1%9C%2026&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-   </div>
-   <div class="loc-info">
-    <span class="eyebrow">CONTACT</span>
-    <h2 id="loc-h">오시는 길</h2>
-    <p class="loc-lead">방문 상담은 사전 예약 후 진행합니다.</p>
-    <dl>
-     <div><dt>주소</dt><dd>서울특별시 강동구 고덕비즈밸리로 26, B동 226호 (강동U1센터)</dd></div>
-     <div><dt>전화</dt><dd><a href="tel:02-6072-0526">02-6072-0526</a></dd></div>
-     <div><dt>이메일</dt><dd><a href="mailto:mail@aegistax.kr">mail@aegistax.kr</a></dd></div>
-     <div><dt>상담 시간</dt><dd>평일 10:00 ~ 18:00<br>토요일 대면 상담은 사전 예약 시 가능합니다.</dd></div>
-     <div><dt>주차</dt><dd>건물 지하 1~4층 주차장 이용 가능</dd></div>
-    </dl>
-   </div>
-  </div>
+<section class="block" id="faq">
+ <div class="read">
+  <h2 class="sec-title">자주 묻는 질문</h2>
+  <div class="faq-line"><details><summary>상담 신청 시 비용이 발생하나요?</summary><p>일반적인 설명이나 기본 안내에는 별도 비용이 없습니다. 다만 구체적인 사안에 대한 판단, 세액 계산, 절세 방안 검토가 필요한 상담은 위 기본 보수표에 따라 보수가 발생하며, 상담 전에 금액을 먼저 안내드립니다.</p></details><details><summary>신청 후 언제 연락을 받을 수 있나요?</summary><p>접수 순서대로 1~2영업일 이내(평일 10~18시)에 연락드립니다.</p></details><details><summary>야간이나 주말에도 상담할 수 있나요?</summary><p>평일 야간 또는 토요일 대면 상담은 유료 상담에 한해 사전 예약제로 진행합니다. 상담 신청서를 남기시기 전에 전화(02-6072-0526)로 먼저 일정을 예약해 주세요.</p></details><details><summary>상담 내용을 서면 검토서로 받을 수 있나요?</summary><p>네. 유료 상담의 경우 세무사가 직접 작성한 관련 법령 검토와 세무사 제언 등을 담은 서면 검토서를 제공해 드립니다.</p></details><details><summary>상담 전에 무엇을 준비하면 되나요?</summary><p>등기사항전부증명서, 취득 당시 매매계약서, 가족관계, 대출·전세보증금 내역, 그리고 최근 10년 이내 가족 간에 증여한 재산(사전증여재산)이 있는지 확인해 오시면 상담이 빨라집니다.</p></details></div>
  </div>
 </section>
+
 
 </main>
 <footer class="site-footer">
  <div class="wrap">
-  <div class="f-row"><strong class="f-brand">이지스세무회계컨설팅</strong>
+  <div class="f-row"><span class="f-brand">© 이지스세무회계컨설팅</span>
    <nav class="f-links"><button type="button" class="f-biz-btn" aria-expanded="false" aria-controls="f-biz">사업자정보 확인</button><a href="/privacy/" class="f-privacy">개인정보처리방침</a></nav></div>
   <dl class="f-biz" id="f-biz" hidden>
    <div><dt>상호</dt><dd>이지스세무회계컨설팅</dd></div>
@@ -183,10 +239,10 @@
    <div><dt>전화</dt><dd><a href="tel:02-6072-0526">02-6072-0526</a></dd></div>
    <div><dt>이메일</dt><dd><a href="mailto:mail@aegistax.kr">mail@aegistax.kr</a></dd></div>
   </dl>
-  <p class="f-copy">© 이지스세무회계컨설팅</p>
+  <p class="f-copy">이 사이트의 모든 콘텐츠는 저작권법의 보호를 받으며, 무단 전재·재배포 및 AI 학습 등에 이용할 수 없습니다.</p>
  </div>
 </footer>
 <nav class="mbar" aria-label="빠른 연락"><a href="tel:02-6072-0526">전화</a><a href="https://pf.kakao.com/_sxcxdvn" target="_blank" rel="noopener">카톡 문의</a><a href="/contact/">상담 신청</a></nav>
-<script src="/assets/main.js?v=b048dd0a" defer></script>
+<script src="/assets/main.js?v=e680ee86" defer></script>
 </body>
 </html>
