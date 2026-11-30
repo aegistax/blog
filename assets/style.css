@@ -791,3 +791,10 @@ body.hero-page .site-header.solid{background:rgba(255,255,255,.96);border-bottom
 .page-hero .contact-hero{background-color:#1a7fd0}
 .contact-lead{color:var(--ink-2);font-size:15.5px;margin:clamp(36px,5vh,60px) 0 24px;line-height:1.7}
 @media (max-width:760px){.contact-hero .svc-hero-bg{background-position:66% center}}
+/* 상담 신청 선택지: 원·체크 표시 없이 버튼 색상으로 선택 표시 */
+.opts label{position:relative;display:inline-flex;align-items:center;padding:10px 18px;background:#fff;transition:background .15s,border-color .15s,color .15s;user-select:none}
+.opts input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.opts label:hover{border-color:var(--blue)}
+.opts label:has(input:checked){background:var(--navy);border-color:var(--navy);color:#fff}
+.opts label:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.opts label.on{background:var(--navy);border-color:var(--navy);color:#fff}

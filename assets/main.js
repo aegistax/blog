@@ -176,3 +176,11 @@ window.addEventListener('load', fitAuthor); window.addEventListener('resize', fi
   window.addEventListener('scroll', upd, { passive: true }); if (btn) btn.addEventListener('click', function () { setTimeout(upd, 0); });
   upd();
 })();
+
+// 상담 신청 선택지: :has 미지원 브라우저용 선택 표시
+(function () {
+  var opts = document.querySelectorAll('.opts input'); if (!opts.length) return;
+  function sync() { opts.forEach(function (i) { i.closest('label').classList.toggle('on', i.checked); }); }
+  document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('.opts')) sync(); });
+  document.addEventListener('reset', function () { setTimeout(sync, 0); }); sync();
+})();
