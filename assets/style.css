@@ -722,3 +722,13 @@ body.snap .site-header.solid{background:rgba(255,255,255,.96);border-bottom-colo
 @media (max-width:760px){.svc-top .svc-hero{height:300px;min-height:0}.gnb.open{background:#fff}.gnb.open a{color:var(--ink-2)!important}}
 @media (prefers-reduced-motion:reduce){.svc-hero-bg{animation:none;transform:none}.svc-top .svc-hero h1{animation:none;opacity:1;transform:none}}
 .ov-panel .ov-cols{margin-top:clamp(8px,1.5vh,24px)}
+/* 첫 화면 = 히어로 + 4개 분야 카드, 한 화면 단위 */
+@media (min-width:901px){
+  .svc-top{height:100vh;min-height:640px;display:flex;flex-direction:column}
+  .svc-top .svc-hero{flex:0 0 auto;height:clamp(230px,34vh,440px);min-height:0;max-height:none}
+  .svc-top .ov-wrap{flex:1;display:flex;align-items:center;width:100%;padding-top:clamp(16px,2.5vh,36px);padding-bottom:clamp(16px,2.5vh,36px)}
+  .svc-top .ov-cols{width:100%;margin:0}
+  .svc-top .ov-img{height:clamp(110px,15vh,260px)}
+}
+@media (min-width:901px) and (max-height:860px){.svc-top .ov-col li:nth-child(4){display:none}}
+@media (max-width:900px){.svc-top .ov-wrap{padding-top:28px;padding-bottom:28px}}
