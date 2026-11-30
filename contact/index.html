@@ -109,11 +109,11 @@
 <section class="block contact-form-block">
  <div class="read">
   <form id="consult-form" class="form">
+   <div class="grid g2"><div><label class="t" for="name">성함</label><input type="text" id="name" name="name" required autocomplete="name"></div>
+   <div><label class="t" for="phone">연락처</label><input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="010-0000-0000"></div></div>
    <fieldset><legend>1. 어떤 분야인가요? <small class="lg-note">여러 개 선택 가능</small></legend><div class="opts"><label><input type="checkbox" name="type" value="yangdo">양도</label><label><input type="checkbox" name="type" value="jeungyeo">증여</label><label><input type="checkbox" name="type" value="sangsok">상속</label><label><input type="checkbox" name="type" value="succession">가족 간 매매·자산승계</label><label><input type="checkbox" name="type" value="etc">기타</label></div><div class="etc-field" hidden><textarea id="type_etc" name="type_etc" rows="2" placeholder="기타 분야나 상황을 자유롭게 적어 주세요." aria-label="기타 분야 직접 입력"></textarea></div></fieldset>
    <div><label class="t" for="memo">2. 문의 내용</label><textarea id="memo" name="memo" placeholder="예) 부모님 명의 아파트를 자녀에게 넘기려 합니다. 증여와 매매 중 어떤 방법이 나을지 궁금합니다."></textarea></div>
    <fieldset><legend>3. 상담 방식</legend><div class="opts"><label><input type="radio" name="method" value="전화" required>전화</label><label><input type="radio" name="method" value="이메일">이메일</label><label><input type="radio" name="method" value="카카오톡">카카오톡</label><label><input type="radio" name="method" value="방문">방문상담</label></div><p class="visit-note" hidden>방문상담은 일정 조율을 위해 사무실에서 유선으로 안내드립니다.</p></fieldset>
-   <div class="grid g2"><div><label class="t" for="name">성함</label><input type="text" id="name" name="name" required autocomplete="name"></div>
-   <div><label class="t" for="phone">연락처</label><input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="010-0000-0000"></div></div>
    <div class="email-field" hidden><label class="t" for="email">이메일</label><input type="email" id="email" name="email" autocomplete="email" placeholder="example@email.com"></div>
    <div class="agree">
     <div class="ag-row"><label><input type="checkbox" name="agree_privacy" value="Y" required> 개인정보 수집·이용 동의 (필수)</label><button type="button" class="ag-more" aria-expanded="false" aria-controls="ag-detail">보기</button></div>
