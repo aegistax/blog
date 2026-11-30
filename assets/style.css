@@ -804,3 +804,4 @@ body.hero-page .site-header.solid{background:rgba(255,255,255,.96);border-bottom
 .contact-form-block{padding-top:clamp(40px,6vh,64px)}
 .etc-field{margin-top:10px}
 .etc-field textarea{width:100%;min-height:64px;resize:vertical}
+.btn-submit{justify-self:center;justify-content:center;text-align:center;min-width:220px}
