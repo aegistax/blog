@@ -822,3 +822,9 @@ body.hero-page .site-header.solid{background:rgba(255,255,255,.96);border-bottom
 .ag-detail dd{margin:0}
 .ag-detail p{margin:8px 0 0}
 .ag-detail a{color:var(--blue);font-weight:600}
+/* 개인정보 동의 체크: 원형 */
+.agree input[type=checkbox]{-webkit-appearance:none;appearance:none;width:20px;height:20px;border:1.5px solid #b9b3a8;border-radius:50%;background:#fff;display:inline-grid;place-content:center;cursor:pointer;transition:background .15s,border-color .15s}
+.agree input[type=checkbox]::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.agree input[type=checkbox]:checked{background:var(--navy);border-color:var(--navy)}
+.agree input[type=checkbox]:checked::after{opacity:1}
+.agree input[type=checkbox]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
