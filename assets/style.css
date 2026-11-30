@@ -802,3 +802,5 @@ body.hero-page .site-header.solid{background:rgba(255,255,255,.96);border-bottom
 .visit-note{margin:10px 0 0;padding:10px 14px;background:var(--gold-soft);font-size:14px;color:var(--navy)}
 .type-err{margin:8px 0 0;font-size:13.5px;color:#b3261e}
 .contact-form-block{padding-top:clamp(40px,6vh,64px)}
+.etc-field{margin-top:10px}
+.etc-field textarea{width:100%;min-height:64px;resize:vertical}

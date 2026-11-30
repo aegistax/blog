@@ -206,3 +206,12 @@ window.addEventListener('load', fitAuthor); window.addEventListener('resize', fi
   var q = new URLSearchParams(location.search).get('type');
   if (q) { var t = f.querySelector('input[name=type][value="' + q + '"]'); if (t) { t.checked = true; t.dispatchEvent(new Event('change', { bubbles: true })); } }
 })();
+
+// 상담 신청: 분야 '기타' 선택 시 직접 입력란 표시
+(function () {
+  var f = document.getElementById('consult-form'); if (!f) return;
+  var cb = f.querySelector('input[name=type][value=etc]'), box = f.querySelector('.etc-field'), ta = f.querySelector('#type_etc');
+  if (!cb || !box) return;
+  function sync() { box.hidden = !cb.checked; ta.required = cb.checked; if (cb.checked && document.activeElement === cb) ta.focus(); }
+  cb.addEventListener('change', sync); f.addEventListener('reset', function () { setTimeout(sync, 0); }); sync();
+})();
