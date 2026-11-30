@@ -1061,3 +1061,6 @@ body.hero-page .site-header.solid{background:rgba(255,255,255,.96);border-bottom
 @media (max-width:860px){.net-split{grid-template-columns:1fr;gap:24px}.net-img{min-height:0;aspect-ratio:16/9}}
 @media (max-width:600px){.net-body .proc-net li{flex-direction:column;gap:6px}.net-body .proc-net strong{width:auto}}
 .proc-net li,.net-body .proc-net li{border-color:var(--gold)}
+.net-body .proc-net{grid-auto-rows:1fr}.net-body .proc-net li{align-items:center}@media (max-width:600px){.net-body .proc-net li{align-items:flex-start;justify-content:center}}
+.proc-hero h1{line-height:1.25;word-break:keep-all}.proc-hero .hero-sub{line-height:1.6}
+.m-br{display:none}@media (max-width:600px){.m-br{display:inline}}
