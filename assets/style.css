@@ -757,3 +757,18 @@ body.snap .site-header.solid{background:rgba(255,255,255,.96);border-bottom-colo
 body.snap .site-header .wrap{transition:padding .3s}
 body.snap .site-header:not(.solid) .wrap{padding-top:14px}
 body.snap .site-header:not(.solid) .wrap{padding-top:26px}
+/* 칼럼 목록: 넓은 히어로 + 투명 헤더 */
+body.hero-page .site-header{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom-color:transparent;backdrop-filter:none;transition:background .3s,border-color .3s}
+body.hero-page .site-header .wrap{transition:padding .3s}
+body.hero-page .site-header:not(.solid) .wrap{padding-top:26px}
+body.hero-page .site-header:not(.solid) .logo img{filter:brightness(0) invert(1)}
+body.hero-page .site-header:not(.solid) .gnb>ul>li>a:not(.btn-sm){color:#fff}
+body.hero-page .site-header:not(.solid) .menu-btn span{background:#fff}
+body.hero-page .site-header.solid{background:rgba(255,255,255,.96);border-bottom-color:var(--line);backdrop-filter:blur(6px)}
+.page-hero .svc-hero{height:clamp(380px,62vh,680px);background:#3aa8cf;overflow:hidden}
+.col-hero .svc-hero-bg{background-image:url(col-hero.jpg);background-position:right center}
+.page-hero .svc-hero::before{z-index:1;background:linear-gradient(180deg,rgba(10,40,60,.28),rgba(10,40,60,.08) 55%,rgba(10,40,60,.22))}
+.page-hero .svc-hero h1{z-index:2;font-size:clamp(36px,4.2vw,58px);opacity:0;transform:translateY(16px);animation:heroTitle 1s .35s ease forwards}
+.col-list-wrap{padding-top:clamp(40px,6vh,72px)}
+@media (max-width:760px){.page-hero .svc-hero{height:320px}.col-hero .svc-hero-bg{background-position:72% center}.gnb.open{background:#fff}.gnb.open a{color:var(--ink-2)!important}}
+@media (prefers-reduced-motion:reduce){.page-hero .svc-hero h1{animation:none;opacity:1;transform:none}}

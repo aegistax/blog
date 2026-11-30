@@ -169,7 +169,7 @@ window.addEventListener('load', fitAuthor); window.addEventListener('resize', fi
 
 // 업무 분야: 히어로 위에서는 투명 헤더, 스크롤하면 흰 헤더
 (function () {
-  if (!document.body.classList.contains('snap')) return;
+  if (!document.body.classList.contains('snap') && !document.body.classList.contains('hero-page')) return;
   var h = document.querySelector('.site-header'), hero = document.querySelector('.svc-hero'), btn = document.querySelector('.menu-btn');
   if (!h || !hero) return;
   function upd() { var solid = window.scrollY > hero.offsetHeight - 70 || (btn && btn.classList.contains('open')); h.classList.toggle('solid', !!solid); }
