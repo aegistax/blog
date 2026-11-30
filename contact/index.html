@@ -22,7 +22,7 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css?v=7c8eaea4">
+<link rel="stylesheet" href="/assets/style.css?v=c36d61fe">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -178,14 +178,14 @@
 <section class="block soft" id="fees">
  <div class="read">
   <h2 class="sec-title">기본 보수표</h2>
-  <p class="sec-lead">보수는 사안의 복잡도·재산 규모·검토 범위에 따라 달라질 수 있으며, 착수 전에 금액을 안내드립니다. 표시된 보수는 부가가치세(10%)가 포함된 금액입니다.</p>
+  <p class="sec-lead">보수는 사안의 복잡도·재산 규모·검토 범위에 따라 달라질 수 있으며, 착수 전에 금액을 안내드립니다. 표시된 보수는 부가가치세(10%) 별도입니다.</p>
   <h3 class="fee-h">1. 상담 보수</h3>
   <table class="fees">
-   <thead><tr><th scope="col">구분</th><th scope="col">내용</th><th scope="col">보수</th></tr></thead>
+   <thead><tr><th scope="col">항목</th><th scope="col">보수</th></tr></thead>
    <tbody>
-    <tr><td>세무 상담</td><td>양도·증여·상속세 상담</td><td class="amt">110,000원<span class="tl tl-0" aria-hidden="true">~</span></td></tr>
-    <tr class="fx-row"><td><button type="button" class="fx-btn" aria-expanded="false" aria-controls="fee-extra">추가 보수<span class="fx-chev" aria-hidden="true"></span></button></td><td>사유 1개 해당 시마다 <span class="fx-hint">(눌러서 사유 보기)</span></td><td class="amt">110,000원<span class="tl tl-0" aria-hidden="true">~</span></td></tr>
-    <tr class="fx-detail" id="fee-extra" hidden><td colspan="3">
+    <tr><td>양도·증여·상속세 상담</td><td class="amt">100,000원<span class="tl tl-0" aria-hidden="true">~</span></td></tr>
+    <tr class="fx-row"><td><button type="button" class="fx-btn" aria-expanded="false" aria-controls="fee-extra">추가 보수 <span class="fx-sub">(사유 1개 해당 시마다)</span><span class="fx-chev" aria-hidden="true"></span></button> <span class="fx-hint">눌러서 사유 보기</span></td><td class="amt">100,000원<span class="tl tl-0" aria-hidden="true">~</span></td></tr>
+    <tr class="fx-detail" id="fee-extra" hidden><td colspan="2">
   <div class="fee-extra">
    <p class="fe-t">추가 보수는 아래 사유에 해당할 때 적용합니다. <span>(물건별 적용, 여러 사유에 해당하면 중복 적용)</span></p>
    <ul>
@@ -204,16 +204,63 @@
    </ul>
   </div>
     </td></tr>
-    <tr><td>자산승계 컨설팅</td><td>가족 간 자산 이전 방법·세액 비교 검토</td><td class="amt">330,000원<span class="tl">~</span></td></tr>
+    <tr><td>자산승계 컨설팅 <span class="fx-sub">(가족 간 자산 이전 방법·세액 비교 검토)</span></td><td class="amt">300,000원<span class="tl">~</span></td></tr>
    </tbody>
   </table>
   <h3 class="fee-h">2. 신고대리 보수 <span class="fee-sub">(세금 신고 대행)</span></h3>
   <table class="fees">
-   <thead><tr><th scope="col">구분</th><th scope="col">내용</th><th scope="col">보수</th></tr></thead>
+   <thead><tr><th scope="col">항목</th><th scope="col">보수</th></tr></thead>
    <tbody>
-    <tr><td>양도소득세 신고</td><td>양도소득세 신고 대리</td><td class="amt">330,000원<span class="tl">~</span></td></tr>
-    <tr><td>증여세 신고</td><td>증여세 신고 대리</td><td class="amt">330,000원<span class="tl">~</span></td></tr>
-    <tr><td>상속세 신고</td><td>상속세 신고 대리</td><td class="amt">2,200,000원<span class="tl">~</span></td></tr>
+    <tr class="fx-row"><td><button type="button" class="fx-btn" aria-expanded="false" aria-controls="fee-tr">양도소득세·증여세 신고<span class="fx-chev" aria-hidden="true"></span></button> <span class="fx-hint">눌러서 기준표 보기</span></td><td class="amt">300,000원<span class="tl">~</span></td></tr>
+    <tr class="fx-detail" id="fee-tr" hidden><td colspan="2">
+  <div class="fee-extra">
+   <p class="fe-t">기본보수 (거래가액 또는 자산총액 기준)</p>
+   <table class="fee-mini">
+    <thead><tr><th scope="col">거래가액 또는 자산총액</th><th scope="col">기본보수</th></tr></thead>
+    <tbody>
+     <tr><td>5억원 미만</td><td>300,000</td></tr>
+     <tr><td>5억원 이상 ~ 10억원 미만</td><td>300,000 + 5억원 초과액의 0.1%</td></tr>
+     <tr><td>10억원 이상 ~ 30억원 미만</td><td>800,000 + 10억원 초과액의 0.07%</td></tr>
+     <tr><td>30억원 이상 ~ 50억원 미만</td><td>2,000,000 + 30억원 초과액의 0.05%</td></tr>
+     <tr><td>50억원 이상</td><td>3,000,000 + 50억원 초과액의 0.03%</td></tr>
+    </tbody>
+   </table>
+   <p class="fe-t">추가보수 (기본보수 × 배수)</p>
+   <table class="fee-mini">
+    <thead><tr><th scope="col">구분</th><th scope="col">배수</th></tr></thead>
+    <tbody>
+     <tr><td>특수관계인 컨설팅·가업승계·창업자금 과세특례</td><td>2.0배</td></tr>
+     <tr><td>재개발·재건축·입주권·분양권, 민간임대주택, 신축원가·환산취득가액 산정, 비사업용 토지, 부담부증여, 교환, 조세특례제한법상 세액감면</td><td>1.5배</td></tr>
+     <tr><td>비상장주식, 가상자산, 국외자산, 비거주자</td><td>1.0배</td></tr>
+    </tbody>
+   </table>
+   <ul class="fee-notes">
+    <li>추가보수 배수는 업무 난이도에 따라 조정될 수 있습니다.</li>
+    <li>컨설팅 또는 공제·감면 적용 시 감소세액의 5~30%를 추가보수로 적용할 수 있습니다.</li>
+    <li>비상장주식 평가 용역은 별도입니다.</li>
+   </ul>
+  </div>
+    </td></tr>
+    <tr class="fx-row"><td><button type="button" class="fx-btn" aria-expanded="false" aria-controls="fee-ss">상속세 신고<span class="fx-chev" aria-hidden="true"></span></button> <span class="fx-hint">눌러서 기준표 보기</span></td><td class="amt">1,000,000원<span class="tl">~</span></td></tr>
+    <tr class="fx-detail" id="fee-ss" hidden><td colspan="2">
+  <div class="fee-extra">
+   <p class="fe-t">기본보수 (상속재산가액 기준)</p>
+   <table class="fee-mini">
+    <thead><tr><th scope="col">거래가액 또는 자산총액</th><th scope="col">기본보수</th></tr></thead>
+    <tbody>
+     <tr><td>5억원 미만</td><td>1,000,000</td></tr>
+     <tr><td>5억원 이상 ~ 10억원 미만</td><td>1,000,000 + 5억원 초과액의 0.2% ~ 0.5%</td></tr>
+     <tr><td>10억원 이상</td><td>2,000,000 + 10억원 초과액의 0.2% ~ 0.5%</td></tr>
+    </tbody>
+   </table>
+   <ul class="fee-notes">
+    <li>10억원 미만 구간은 금융거래내역 검토 시 기본보수의 50%를 가산합니다.</li>
+    <li>업무 난이도에 따라 추가보수가 적용될 수 있습니다.</li>
+    <li>컨설팅 또는 공제·감면 적용 시 감소세액의 5~30%를 추가보수로 적용할 수 있습니다.</li>
+    <li>비상장주식 평가 용역은 별도입니다.</li>
+   </ul>
+  </div>
+    </td></tr>
    </tbody>
   </table>
  </div>
@@ -243,6 +290,6 @@
  </div>
 </footer>
 <nav class="fab" aria-label="빠른 연락"><a class="fab-btn fab-tel" href="tel:02-6072-0526" aria-label="전화 걸기 02-6072-0526"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span>전화</span></a></nav>
-<script src="/assets/main.js?v=e680ee86" defer></script>
+<script src="/assets/main.js?v=49a729f5" defer></script>
 </body>
 </html>
