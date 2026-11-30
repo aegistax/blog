@@ -1229,3 +1229,20 @@ body.hero-page .site-header.solid{background:rgba(255,255,255,.96);border-bottom
   .cs-nav{position:static;justify-content:flex-end;margin-top:12px}
 }
 .prose .tbl-wrap{overflow-x:auto;margin:16px 0 24px}.prose .tbl-wrap table{margin:0;min-width:480px}
+/* 홈 칼럼 슬라이더 (2개씩) */
+.col-slider .cp-slide{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cp-item{position:relative;display:block;color:inherit;text-decoration:none;height:clamp(300px,44vh,420px);overflow:hidden}
+.cp-img{position:absolute;inset:0}
+.cp-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cp-item:hover .cp-img img{transform:scale(1.04)}
+.col-slider .cs-card{position:absolute;left:20px;right:auto;bottom:20px;top:auto;transform:none;width:calc(100% - 40px);max-width:460px;padding:24px 26px}
+.col-slider .cs-card strong{font-size:18px}
+.col-slider .cs-nav{position:static;justify-content:flex-start;margin-top:16px}
+@media (max-width:760px){
+  .col-slider .cp-slide{grid-template-columns:1fr;gap:12px}
+  .cp-item{height:auto}
+  .cp-img{position:static;display:block;height:180px}
+  .col-slider .cs-card{position:static;width:auto;max-width:none;border:1px solid var(--line);border-top:0;padding:16px 18px;box-shadow:none}
+  .col-slider .cs-card strong{font-size:16px}
+  .col-slider .cs-nav{justify-content:flex-end}
+}
