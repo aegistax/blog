@@ -801,3 +801,4 @@ body.hero-page .site-header.solid{background:rgba(255,255,255,.96);border-bottom
 .lg-note{font-size:13px;font-weight:400;color:var(--ink-3,#888);margin-left:6px}
 .visit-note{margin:10px 0 0;padding:10px 14px;background:var(--gold-soft);font-size:14px;color:var(--navy)}
 .type-err{margin:8px 0 0;font-size:13.5px;color:#b3261e}
+.contact-form-block{padding-top:clamp(40px,6vh,64px)}
