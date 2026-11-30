@@ -702,3 +702,22 @@ body.snap .crumb{display:none}
   .case-roll .case-boxes li{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;padding-top:0;padding-bottom:0}
 }
 @media (max-width:600px){.case-roll .case-boxes li{display:flex;align-items:center;-webkit-line-clamp:unset}}
+/* 업무 분야 첫 화면: 넓은 히어로 + 투명 헤더 + 배경 애니메이션 */
+body.snap .site-header{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom-color:transparent;backdrop-filter:none;transition:background .3s,border-color .3s}
+body.snap .site-header:not(.solid) .logo img{filter:brightness(0) invert(1)}
+body.snap .site-header:not(.solid) .gnb>ul>li>a:not(.btn-sm){color:#fff}
+body.snap .site-header:not(.solid) .menu-btn span{background:#fff}
+body.snap .site-header.solid{background:rgba(255,255,255,.96);border-bottom-color:var(--line);backdrop-filter:blur(6px)}
+.svc-top{scroll-snap-align:start}
+.svc-top .svc-hero{height:58vh;min-height:360px;max-height:640px;background:#2b2a28;overflow:hidden}
+.svc-hero-bg{position:absolute;inset:0;background:url(svc-hero.jpg) center/cover no-repeat;transform:scale(1.12);animation:heroZoom 7s cubic-bezier(.2,.6,.2,1) forwards}
+.svc-top .svc-hero::before{z-index:1}
+.svc-top .svc-hero h1{z-index:2;font-size:clamp(36px,4.2vw,58px);opacity:0;transform:translateY(16px);animation:heroTitle 1s .35s ease forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+@keyframes heroTitle{to{opacity:1;transform:none}}
+.ov-panel{align-items:flex-start}
+.ov-panel .svc-lead{margin-top:clamp(12px,2vh,28px)}
+@media (min-width:901px){.ov-panel .ov-img{height:clamp(150px,22vh,300px)}}
+@media (min-width:901px) and (max-height:860px){.ov-col li:nth-child(4){display:list-item}}
+@media (max-width:760px){.svc-top .svc-hero{height:300px;min-height:0}.gnb.open{background:#fff}.gnb.open a{color:var(--ink-2)!important}}
+@media (prefers-reduced-motion:reduce){.svc-hero-bg{animation:none;transform:none}.svc-top .svc-hero h1{animation:none;opacity:1;transform:none}}
