@@ -1325,3 +1325,7 @@ body:has(.proc-hero) section.block>.wrap{width:100%}}
 @media (min-width:861px){body:has(.proc-hero) section.block{min-height:570px;padding-top:56px;padding-bottom:56px}}
 body:has(.proc-hero) .site-footer{margin-top:0}
 body.home-snap #main h2.sec-title{font-size:28.8px}@media (max-width:760px){body.home-snap #main h2.sec-title{font-size:26px}}body.home-snap .home-about .about-text h2.sec-title{font-size:22px}
+@media (min-width:861px){body.home-snap .home-about{padding-top:96px;padding-bottom:80px}body.home-snap .fb-faq{padding-top:72px;padding-bottom:88px}}
+@media (min-width:861px){body.home-snap .home-about{padding-top:96px!important;padding-bottom:80px!important}}
+@media (min-width:861px){body:has(.proc-hero) #proc-cases{padding-top:96px}}
+@media (min-width:861px){body:has(.proc-hero) #proc-cases{padding-bottom:96px}}
