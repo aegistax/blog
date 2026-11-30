@@ -22,7 +22,7 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css?v=b0a4d9b9">
+<link rel="stylesheet" href="/assets/style.css?v=61dd99ee">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -112,14 +112,14 @@
 <section class="block" style="padding-top:0">
  <div class="read">
   <form id="consult-form" class="form">
-   <fieldset><legend>1. 어떤 분야인가요?</legend><div class="opts"><label><input type="radio" name="type" value="yangdo" required>양도</label><label><input type="radio" name="type" value="jeungyeo">증여</label><label><input type="radio" name="type" value="sangsok">상속</label><label><input type="radio" name="type" value="succession">가족 간 매매·자산승계</label><label><input type="radio" name="type" value="etc">잘 모르겠음</label></div></fieldset>
+   <fieldset><legend>1. 어떤 분야인가요? <small class="lg-note">여러 개 선택 가능</small></legend><div class="opts"><label><input type="checkbox" name="type" value="yangdo">양도</label><label><input type="checkbox" name="type" value="jeungyeo">증여</label><label><input type="checkbox" name="type" value="sangsok">상속</label><label><input type="checkbox" name="type" value="succession">가족 간 매매·자산승계</label><label><input type="checkbox" name="type" value="etc">잘 모르겠음</label></div></fieldset>
    <fieldset><legend>2. 해당하는 상황을 모두 골라 주세요</legend><div class="opts"><label><input type="checkbox" name="situation" value="1주택">1주택 보유</label><label><input type="checkbox" name="situation" value="2주택 이상">2주택 이상 보유</label><label><input type="checkbox" name="situation" value="일시적 2주택">이사로 잠시 2주택</label><label><input type="checkbox" name="situation" value="대출·전세 있음">대출·전세보증금 있음</label><label><input type="checkbox" name="situation" value="상속 개시">상속이 이미 시작됨</label><label><input type="checkbox" name="situation" value="사전증여 있음">10년 내 증여 이력 있음</label><label><input type="checkbox" name="situation" value="세무서 안내문">세무서 안내문 받음</label></div></fieldset>
-   <fieldset><legend>3. 진행 예정 시기</legend><div class="opts"><label><input type="radio" name="when" value="1개월 내" required>1개월 안</label><label><input type="radio" name="when" value="3개월 내">3개월 안</label><label><input type="radio" name="when" value="미정">아직 미정</label></div></fieldset>
-   <div><label class="t" for="memo">4. 내용</label><textarea id="memo" name="memo" placeholder="예) 부모님 명의 아파트를 자녀에게 넘기려 합니다. 증여와 매매 중 어떤 방법이 나을지 궁금합니다."></textarea></div>
-   <fieldset><legend>5. 상담 방식</legend><div class="opts"><label><input type="radio" name="method" value="전화" required>전화</label><label><input type="radio" name="method" value="방문">방문(토요일 예약 가능)</label><label><input type="radio" name="method" value="카카오톡">카카오톡</label></div></fieldset>
+   <div><label class="t" for="memo">3. 문의 내용</label><textarea id="memo" name="memo" placeholder="예) 부모님 명의 아파트를 자녀에게 넘기려 합니다. 증여와 매매 중 어떤 방법이 나을지 궁금합니다."></textarea></div>
+   <fieldset><legend>4. 상담 방식</legend><div class="opts"><label><input type="radio" name="method" value="전화" required>전화</label><label><input type="radio" name="method" value="이메일">이메일</label><label><input type="radio" name="method" value="카카오톡">카카오톡</label><label><input type="radio" name="method" value="방문">방문상담</label></div><p class="visit-note" hidden>방문상담은 일정 조율을 위해 사무실에서 유선으로 안내드립니다.</p></fieldset>
    <div class="grid g2"><div><label class="t" for="name">성함</label><input type="text" id="name" name="name" required autocomplete="name"></div>
    <div><label class="t" for="phone">연락처</label><input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="010-0000-0000"></div></div>
-   <div class="agree">수집 항목: 성함, 연락처, 상담 내용 · 목적: 상담 예약과 회신 · 보유 기간: 신청일로부터 2년(파기 요청 시 즉시). <a href="/privacy/" style="text-decoration:underline">개인정보처리방침</a>
+   <div class="email-field" hidden><label class="t" for="email">이메일</label><input type="email" id="email" name="email" autocomplete="email" placeholder="example@email.com"></div>
+   <div class="agree">수집 항목: 성함, 연락처, 이메일(이메일 상담 선택 시), 문의 내용 · 목적: 상담 예약과 회신 · 보유 기간: 신청일로부터 2년(파기 요청 시 즉시). <a href="/privacy/" style="text-decoration:underline">개인정보처리방침</a>
     <label><input type="checkbox" name="agree_privacy" value="Y" required> 개인정보 수집·이용에 동의합니다 (필수)</label>
     <label><input type="checkbox" name="agree_fee" value="Y" required> 상담이 유료이며, 사무실 확인 후 예약이 확정됨을 확인했습니다 (필수)</label></div>
    <button class="btn btn-primary" type="submit">상담 신청하기</button>
@@ -182,6 +182,6 @@
  </div>
 </footer>
 <nav class="mbar" aria-label="빠른 연락"><a href="tel:02-6072-0526">전화</a><a href="https://pf.kakao.com/_sxcxdvn" target="_blank" rel="noopener">카톡 문의</a><a href="/contact/">상담 신청</a></nav>
-<script src="/assets/main.js?v=e12e97c2" defer></script>
+<script src="/assets/main.js?v=23a749f5" defer></script>
 </body>
 </html>

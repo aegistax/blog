@@ -46,6 +46,9 @@ if (form) {
     var situ = data.getAll('situation').join(', ');
     data.delete('situation');
     data.append('situation', situ);
+    var ty = data.getAll('type').join(', ');
+    data.delete('type');
+    data.append('type', ty);
     data.append('page', location.href);
     var btn = form.querySelector('button[type=submit]');
     btn.disabled = true; msg.textContent = '전송 중입니다…';
@@ -183,4 +186,23 @@ window.addEventListener('load', fitAuthor); window.addEventListener('resize', fi
   function sync() { opts.forEach(function (i) { i.closest('label').classList.toggle('on', i.checked); }); }
   document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('.opts')) sync(); });
   document.addEventListener('reset', function () { setTimeout(sync, 0); }); sync();
+})();
+
+// 상담 신청: 방문상담 안내, 이메일 선택 시 이메일 입력, 분야 최소 1개 선택
+(function () {
+  var f = document.getElementById('consult-form'); if (!f) return;
+  var note = f.querySelector('.visit-note'), ef = f.querySelector('.email-field'), email = f.querySelector('#email');
+  function sync() {
+    var m = (f.querySelector('input[name=method]:checked') || {}).value;
+    if (note) note.hidden = m !== '방문';
+    if (ef) { ef.hidden = m !== '이메일'; email.required = m === '이메일'; }
+  }
+  f.addEventListener('change', sync); f.addEventListener('reset', function () { setTimeout(sync, 0); }); sync();
+  var boxes = f.querySelectorAll('input[name=type]');
+  var first = boxes[0];
+  function chk() { var ok = [].some.call(boxes, function (b) { return b.checked; }); first.setCustomValidity(ok ? '' : '분야를 하나 이상 선택해 주세요.'); }
+  boxes.forEach(function (b) { b.addEventListener('change', chk); }); chk();
+  f.addEventListener('reset', function () { setTimeout(chk, 0); });
+  var q = new URLSearchParams(location.search).get('type');
+  if (q) { var t = f.querySelector('input[name=type][value="' + q + '"]'); if (t) { t.checked = true; t.dispatchEvent(new Event('change', { bubbles: true })); } }
 })();
