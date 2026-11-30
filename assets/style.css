@@ -1246,3 +1246,28 @@ body.hero-page .site-header.solid{background:rgba(255,255,255,.96);border-bottom
   .col-slider .cs-card strong{font-size:16px}
   .col-slider .cs-nav{justify-content:flex-end}
 }
+.col-slider .cs-card strong{line-height:1.45;min-height:2.9em;-webkit-line-clamp:2}.cs-slide:not(.cp-slide) .cs-card strong{min-height:2.9em}
+.home-about .about{grid-template-columns:minmax(0,1fr) 300px}
+.home-about .about-photo{order:2}
+.home-about .about-text{order:1}
+.home-about .ha-title{margin-bottom:28px}
+.home-about .about-text h2.sec-title{font-size:24px}
+@media (max-width:900px){.home-about .about{grid-template-columns:1fr}.home-about .about-photo{order:0}}
+.home-about .about{grid-template-columns:300px minmax(0,1fr)}.home-about .about-photo{order:1}.home-about .about-text{order:2}@media (max-width:900px){.home-about .about{grid-template-columns:1fr}.home-about .about-photo{order:0}}
+body.home-snap #main h2.sec-title{font-size:26px;letter-spacing:-.6px}body.home-snap .home-about .about-text h2.sec-title{font-size:22px}
+body.home-snap .home-about{background:#fff}
+@media (min-width:901px) and (min-height:640px){
+  body.home-snap #main>section.home-about{min-height:0;display:block;padding:72px 0 40px;scroll-snap-align:start}
+  body.home-snap #main>section.faq-brand{min-height:0;display:block;scroll-snap-align:none}
+  .faq-brand .fb-faq{display:block;padding:40px 0 56px}
+  html:has(body.home-snap){scroll-snap-type:y proximity}
+}
+@media (max-width:900px){
+  .home-about .about{grid-template-columns:110px minmax(0,1fr);column-gap:18px;row-gap:0;align-items:start}
+  .home-about .about-text{display:contents}
+  .home-about .about-photo{grid-column:1;grid-row:1 / span 2;width:110px}
+  .home-about .about-photo img{width:110px;height:auto;aspect-ratio:3/4;object-fit:cover}
+  .home-about .about-text h2.sec-title{grid-column:2;grid-row:1;margin:6px 0 6px;font-size:20px}
+  .home-about .about-text .sec-lead{grid-column:2;grid-row:2;margin:0;font-size:14px;line-height:1.6}
+  .home-about .about-cols{grid-column:1 / -1;grid-row:3;margin-top:24px}
+}
