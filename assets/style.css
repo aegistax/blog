@@ -1018,7 +1018,7 @@ body.hero-page .site-header.solid{background:rgba(255,255,255,.96);border-bottom
 .timeline::before{content:"";position:absolute;top:19px;left:calc(50% / var(--n));right:calc(50% / var(--n));height:2px;background:var(--line)}
 .timeline li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px;gap:12px}
 .tl-dot{position:relative;z-index:1;width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--gold);color:var(--gold);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
-.timeline li:last-child .tl-dot{background:var(--gold);color:#fff}
+
 .tl-txt{font-size:14px;line-height:1.6;color:var(--ink);word-break:keep-all}
 @media (max-width:860px){
   .pt-tabs{grid-template-columns:1fr 1fr}
@@ -1299,3 +1299,28 @@ body.home-snap .home-about{background:#fff}
 @media (max-width:520px){#case-list .thumb-card:has(.thumb-wrap){height:150px}#case-list .thumb-card .thumb-body{padding:14px 16px;justify-content:flex-start}#case-list .thumb-card h3{line-height:1.45;max-height:2.9em;margin:8px 0 6px}}
 #fees table.fees>thead th:last-child,#fees table.fees>tbody>tr>td.amt{text-align:center!important}
 @media (max-width:600px){#fees table.fees>tbody>tr:not(.fx-detail)>td{height:71px;box-sizing:border-box;vertical-align:middle}}
+/* 모바일: 거래 유형별 절차 = 박스 + 아래 화살표 */
+@media (max-width:860px){
+  .timeline::before{display:none}
+  .timeline{gap:30px}
+  .timeline li{position:relative;padding:14px 16px;gap:12px;align-items:center;background:#fff;border:1px solid var(--line)}
+  .timeline li:last-child{padding-bottom:14px;border-color:var(--gold)}
+  .timeline li:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-22px;width:10px;height:10px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:translateX(-50%) rotate(45deg)}
+  .timeline li:not(:last-child)::before{content:"";position:absolute;left:50%;bottom:-24px;width:2px;height:20px;background:var(--gold);transform:translateX(-50%)}
+  .tl-dot{width:30px;height:30px;font-size:13px}
+  .tl-txt{padding-top:0}
+  .pt-panel{background:var(--bg-soft,#f6f7f9)}
+}
+@media (max-width:860px){.timeline .tl-dot{display:none}.timeline li{justify-content:center;text-align:center}.timeline .tl-txt{text-align:center}}
+@media (max-width:860px){.timeline li:last-child{border-color:var(--line)}}
+@media (min-width:761px){
+  .col-list-wrap:has(#case-list){min-height:calc(100vh - max(50vh,300px));box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-evenly;padding-top:0;padding-bottom:0}
+  .col-list-wrap:has(#case-list) .toolbar{margin-bottom:0}
+  body:has(#case-list) .site-footer{margin-top:0}
+}
+.case-hero .svc-hero-bg{background-size:cover;background-position:center center}
+@media (max-width:760px){.case-hero .svc-hero-bg{background-position:68% center}}
+@media (min-width:861px){body:has(.proc-hero) section.block{min-height:max(640px,calc(100vh - 72px));box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+body:has(.proc-hero) section.block>.wrap{width:100%}}
+@media (min-width:861px){body:has(.proc-hero) section.block{min-height:570px;padding-top:56px;padding-bottom:56px}}
+body:has(.proc-hero) .site-footer{margin-top:0}
