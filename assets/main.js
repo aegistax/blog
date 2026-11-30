@@ -43,9 +43,6 @@ if (form) {
     e.preventDefault();
     var msg = document.getElementById('form-msg');
     var data = new FormData(form);
-    var situ = data.getAll('situation').join(', ');
-    data.delete('situation');
-    data.append('situation', situ);
     var ty = data.getAll('type').join(', ');
     data.delete('type');
     data.append('type', ty);
