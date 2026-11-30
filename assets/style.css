@@ -1068,3 +1068,96 @@ body.hero-page .site-header.solid{background:rgba(255,255,255,.96);border-bottom
 .ov-grid{grid-auto-rows:1fr}
 .proc-hero .svc-hero-bg{filter:saturate(.45) brightness(.82) contrast(.92)}.page-hero .proc-hero::before{background:linear-gradient(180deg,rgba(12,36,52,.38),rgba(12,36,52,.30) 55%,rgba(12,36,52,.40))}
 .proc-hero .svc-hero-bg{filter:saturate(.6) brightness(.82) contrast(.92)}
+#fees table.fees table.fee-mini th,#fees table.fee-mini th{text-align:center!important;vertical-align:middle}
+/* 이지스 브랜드 의미 */
+.brand-aegis{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:center;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.ba-img{margin:0;aspect-ratio:900/619;overflow:hidden}
+.ba-img img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.75)}
+.ba-slogan{margin:0 0 8px;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:22px;letter-spacing:-.2px;color:var(--gold)}
+.ba-desc{margin:0;font-size:15px;line-height:1.75;color:var(--ink-2)}
+.ba-desc strong{color:var(--ink)}
+@media (max-width:760px){.brand-aegis{grid-template-columns:1fr;gap:16px;margin-top:28px;padding-top:24px}.ba-slogan{font-size:19px}.ba-desc{font-size:14.5px}}
+
+/* 홈: 칼럼 카드(칼럼 목록과 동일) */
+.col-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.col-grid .thumb-card:has(.thumb-wrap){grid-template-rows:none;grid-template-columns:minmax(0,42%) minmax(0,1fr);min-height:200px}
+.col-grid .thumb-card .thumb-wrap{border-bottom:0;border-right:1px solid var(--line)}
+.col-grid .thumb-card .thumb-body{display:flex;flex-direction:column;justify-content:center;padding:22px 24px}
+.col-grid .thumb-card h3{font-size:17px;line-height:1.5;margin:10px 0 12px}
+.col-grid .thumb-card .more{margin-top:auto}
+@media (max-width:900px){.col-grid{grid-template-columns:1fr;gap:14px}}
+@media (max-width:520px){.col-grid .thumb-card:has(.thumb-wrap){grid-template-columns:120px minmax(0,1fr);min-height:130px}.col-grid .thumb-card .thumb-body{padding:14px 16px}.col-grid .thumb-card h3{font-size:15px;margin:6px 0 8px}}
+.col-grid .thumb-card .thumb-body{align-items:flex-start}
+.col-grid .thumb-card .thumb-body{min-width:0;overflow:hidden}
+.col-grid .thumb-card h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:ellipsis;word-break:keep-all;overflow-wrap:anywhere;max-height:3em}
+.col-grid .thumb-card:has(.thumb-wrap){height:200px;min-height:0}
+.col-grid .thumb-card .thumb-wrap{height:100%;overflow:hidden}
+.col-grid .thumb-card .thumb-wrap .thumb{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+@media (max-width:520px){.col-grid .thumb-card:has(.thumb-wrap){height:132px;min-height:0}}
+@media (max-width:520px){.col-grid .thumb-card:has(.thumb-wrap){height:150px}.col-grid .thumb-card .thumb-body{padding:14px 16px;justify-content:flex-start}.col-grid .thumb-card h3{line-height:1.45;max-height:2.9em;margin:8px 0 6px}}
+/* 홈 리뉴얼 */
+.home-hero-wrap .home-hero{height:100vh;min-height:560px;max-height:none}
+.home-hero .svc-hero-bg{background-position:50% 50%;filter:saturate(.6) brightness(.82) contrast(.92)}
+.page-hero .home-hero::before{background:linear-gradient(180deg,rgba(12,36,52,.42),rgba(12,36,52,.30) 55%,rgba(12,36,52,.50))}
+.home-hero h1{line-height:1.3;word-break:keep-all}
+.hh-slogan{margin:0 0 18px;color:#fff;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(16px,1.4vw,21px);opacity:0;transform:translateY(12px);animation:heroTitle 1s .2s ease forwards;text-shadow:0 1px 10px rgba(0,30,50,.35)}
+.hh-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:34px;opacity:0;transform:translateY(12px);animation:heroTitle 1s .75s ease forwards}
+.hh-actions .btn{min-width:170px;height:54px;padding:0 26px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+.hh-primary{background:var(--gold);color:#fff;border:1px solid var(--gold)}
+.hh-primary:hover{filter:brightness(1.08)}
+.hh-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+.hh-ghost:hover{background:rgba(255,255,255,.12)}
+.pc-br{display:inline}
+@media (prefers-reduced-motion:reduce){.hh-slogan,.hh-actions{animation:none;opacity:1;transform:none}}
+.home-situ{grid-template-columns:repeat(3,1fr);margin-top:28px}
+.home-svc{grid-template-columns:repeat(4,1fr)}
+.home-svc .ov-card{justify-content:flex-start;padding:28px 26px 52px}
+.ov-card .oc-desc{display:block;margin-top:8px;font-size:14px;line-height:1.65;color:var(--ink-2);font-weight:400}
+.home-svc .oc-go{top:auto;bottom:20px}
+.home-why{grid-template-columns:repeat(3,1fr)}
+.home-why li::before{content:"POINT " counter(ps,decimal-leading-zero)}
+.col-grid{display:grid}
+@media (max-width:900px){.home-svc{grid-template-columns:1fr 1fr}.home-situ{grid-template-columns:1fr 1fr}.home-why{grid-template-columns:1fr}}
+@media (max-width:600px){.home-hero-wrap .home-hero{height:100svh;min-height:520px}.home-hero h1{font-size:30px}.pc-br{display:none}.hh-actions .btn{min-width:0;flex:1;height:50px;font-size:15px}.hh-actions{padding:0 4px}.home-situ{grid-template-columns:1fr}.home-svc{grid-template-columns:1fr}}
+.home-svc .oc-go{transform:none}.home-svc .ov-card:hover .oc-go{transform:translateX(5px)}
+.home-hero .svc-hero-bg{background-position:100% 40%}@media (max-width:760px){.home-hero .svc-hero-bg{background-position:88% 50%}}
+@media (max-width:600px){.home-situ,.home-svc{grid-template-columns:1fr 1fr;gap:10px}.home-situ .ov-card{padding:16px 14px 34px}.home-situ .ov-card strong{font-size:15.5px;line-height:1.4;word-break:keep-all}.home-situ .oc-go,.home-svc .oc-go{display:block;top:auto;bottom:12px;right:14px;transform:none;font-size:16px}.home-svc .ov-card{padding:18px 14px 36px}.home-svc .oc-desc{display:none}.home-svc .ov-card strong{font-size:17px}}
+/* 홈 첫 화면: 아테나 신전 사진 */
+.home-hero .svc-hero-bg{background-image:url(home-hero.jpg?v=0e149576);background-size:cover;background-position:70% 42%;filter:none}
+.page-hero .home-hero::before{background:linear-gradient(90deg,rgba(20,22,30,.72) 0%,rgba(20,22,30,.45) 45%,rgba(20,22,30,.08) 75%,rgba(20,22,30,0) 100%)}
+.home-hero{display:flex;align-items:center}
+.home-hero .hero-txt{text-align:left;width:100%;max-width:1200px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.home-hero .hero-txt>*{max-width:600px}
+.home-hero h1{font-size:clamp(34px,3.6vw,52px)}
+.home-hero .hh-actions{justify-content:flex-start}
+@media (max-width:760px){
+  .home-hero{align-items:flex-end}
+  .home-hero .svc-hero-bg{background-position:92% 30%}
+  .page-hero .home-hero::before{background:linear-gradient(180deg,rgba(20,22,30,.15) 0%,rgba(20,22,30,.1) 35%,rgba(20,22,30,.7) 62%,rgba(20,22,30,.85) 100%)}
+  .home-hero .hero-txt{padding:0 20px 48px;text-align:left}
+  .home-hero h1{font-size:29px}
+}
+/* 홈 하단: 이지스 의미 */
+.home-brand{background:#1f2430;color:#fff;padding:clamp(64px,9vh,110px) 0}
+.hb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.hb-img{margin:0;aspect-ratio:900/619;overflow:hidden}
+.hb-img img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.75)}
+.hb-eyebrow{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--gold)}
+.home-brand h2{margin:0;font-size:clamp(26px,2.4vw,34px);color:#fff}
+.hb-slogan{margin:14px 0 18px;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(18px,1.6vw,23px);color:#d9c3a0}
+.hb-desc{margin:0;font-size:16px;line-height:1.85;color:rgba(255,255,255,.82);word-break:keep-all}
+@media (max-width:860px){.hb-grid{grid-template-columns:1fr;gap:28px}.hb-desc{font-size:15px}}
+/* 홈 하단 이지스: 청록 하늘 확장 배경 */
+.home-brand{position:relative;background:#2d94b5 url(svc-hero.jpg?v=2300f0b2) no-repeat right center/cover;color:#fff;padding:0;min-height:clamp(380px,46vh,520px);display:flex;align-items:center;overflow:hidden}
+.home-brand::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,78,102,.38) 0%,rgba(18,78,102,.18) 45%,rgba(18,78,102,0) 70%)}
+.hb-inner{position:relative;z-index:1;width:100%}
+.hb-txt{max-width:540px}
+.home-brand .hb-slogan{margin:0 0 18px;color:#fff;font-size:clamp(24px,2.4vw,34px);text-shadow:0 1px 12px rgba(0,40,60,.3)}
+.home-brand .hb-desc{color:rgba(255,255,255,.94);font-size:16.5px;line-height:1.85;text-shadow:0 1px 10px rgba(0,40,60,.3)}
+@media (max-width:760px){
+  .home-brand{background-position:88% center;min-height:440px;align-items:flex-end}
+  .home-brand::before{background:linear-gradient(180deg,rgba(18,78,102,0) 20%,rgba(18,78,102,.55) 60%,rgba(18,78,102,.8) 100%)}
+  .hb-inner{padding-bottom:40px}
+  .home-brand .hb-slogan{font-size:22px}
+  .home-brand .hb-desc{font-size:15px}
+}
