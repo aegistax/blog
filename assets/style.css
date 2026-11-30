@@ -756,3 +756,4 @@ body.snap .site-header.solid{background:rgba(255,255,255,.96);border-bottom-colo
 }
 body.snap .site-header .wrap{transition:padding .3s}
 body.snap .site-header:not(.solid) .wrap{padding-top:14px}
+body.snap .site-header:not(.solid) .wrap{padding-top:26px}
