@@ -754,3 +754,5 @@ body.snap .site-header.solid{background:rgba(255,255,255,.96);border-bottom-colo
   .svc-top .svc-hero{flex:0 0 auto;height:calc((100vh - 64px) * .56 + 64px)}
   .svc-top .ov-wrap{flex:1 1 auto;display:flex;align-items:center}
 }
+body.snap .site-header .wrap{transition:padding .3s}
+body.snap .site-header:not(.solid) .wrap{padding-top:14px}
