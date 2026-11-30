@@ -553,7 +553,7 @@ details.toc-inline ol{margin:12px 0 0}
 @media (min-width:601px){.case-boxes{grid-auto-rows:1fr}}
 /* 업무 분야: 히어로 + 서브내비 + 탭 */
 .panel.hero-panel{display:block;padding:0}
-.svc-hero{height:min(420px,46vh);min-height:260px;background:#3d3a36 url(svc-hero.jpg) center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center}
+.svc-hero{height:min(420px,46vh);min-height:260px;background:#3d3a36 url(svc-hero.jpg?v=4c67f5f5) center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center}
 .svc-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,24,16,.25),rgba(30,24,16,.45))}
 .svc-hero h1{position:relative;color:#fff;font-size:52px;font-weight:700;letter-spacing:-1px;margin:0}
 .subnav{border-bottom:1px solid var(--line);background:#fff;position:relative;z-index:5}
@@ -710,7 +710,7 @@ body.snap .site-header:not(.solid) .menu-btn span{background:#fff}
 body.snap .site-header.solid{background:rgba(255,255,255,.96);border-bottom-color:var(--line);backdrop-filter:blur(6px)}
 .svc-top{scroll-snap-align:start}
 .svc-top .svc-hero{height:58vh;min-height:360px;max-height:640px;background:#2b2a28;overflow:hidden}
-.svc-hero-bg{position:absolute;inset:0;background:url(svc-hero.jpg) center/cover no-repeat;transform:scale(1.12);animation:heroZoom 7s cubic-bezier(.2,.6,.2,1) forwards}
+.svc-hero-bg{position:absolute;inset:0;background:url(svc-hero.jpg?v=4c67f5f5) center/cover no-repeat;transform:scale(1.12);animation:heroZoom 7s cubic-bezier(.2,.6,.2,1) forwards}
 .svc-top .svc-hero::before{z-index:1}
 .svc-top .svc-hero h1{z-index:2;font-size:clamp(36px,4.2vw,58px);opacity:0;transform:translateY(16px);animation:heroTitle 1s .35s ease forwards}
 @keyframes heroZoom{to{transform:scale(1)}}
@@ -766,16 +766,24 @@ body.hero-page .site-header:not(.solid) .gnb>ul>li>a:not(.btn-sm){color:#fff}
 body.hero-page .site-header:not(.solid) .menu-btn span{background:#fff}
 body.hero-page .site-header.solid{background:rgba(255,255,255,.96);border-bottom-color:var(--line);backdrop-filter:blur(6px)}
 .page-hero .svc-hero{height:clamp(380px,62vh,680px);background:#3aa8cf;overflow:hidden}
-.col-hero .svc-hero-bg{background-image:url(col-hero.jpg);background-position:right center}
+.col-hero .svc-hero-bg{background-image:url(col-hero.jpg?v=0674797f);background-position:right center}
 .page-hero .svc-hero::before{z-index:1;background:linear-gradient(180deg,rgba(10,40,60,.28),rgba(10,40,60,.08) 55%,rgba(10,40,60,.22))}
 .page-hero .svc-hero h1{z-index:2;font-size:clamp(36px,4.2vw,58px);opacity:0;transform:translateY(16px);animation:heroTitle 1s .35s ease forwards}
 .col-list-wrap{padding-top:clamp(40px,6vh,72px)}
 @media (max-width:760px){.page-hero .svc-hero{height:320px}.col-hero .svc-hero-bg{background-position:72% center}.gnb.open{background:#fff}.gnb.open a{color:var(--ink-2)!important}}
 @media (prefers-reduced-motion:reduce){.page-hero .svc-hero h1{animation:none;opacity:1;transform:none}}
-.case-hero .svc-hero-bg{background-image:url(case-hero.jpg);background-position:30% center}
+.case-hero .svc-hero-bg{background-image:url(case-hero.jpg?v=fa8bcb24);background-position:30% center}
 .case-hero .svc-hero-bg{background-position:left center}
 .page-hero .svc-hero h1{text-shadow:0 2px 18px rgba(0,30,50,.35)}
 @media (max-width:760px){.case-hero .svc-hero-bg{background-position:8% center}}
 .page-hero .svc-hero{background-image:none}
 .col-hero .svc-hero-bg{background-position:center bottom}
 @media (max-width:760px){.col-hero .svc-hero-bg{background-position:74% bottom}}
+/* 넓은 히어로 이미지: 세로로 잘리지 않게 */
+.col-hero .svc-hero-bg,.case-hero .svc-hero-bg{background-size:cover;background-position:center center}
+@media (max-width:760px){.col-hero .svc-hero-bg{background-position:68% center}.case-hero .svc-hero-bg{background-position:34% center}}
+/* 첫 화면 배경 이미지 = 화면 높이의 절반 */
+.page-hero .svc-hero{height:50vh;min-height:300px;max-height:none}
+@media (min-width:901px){.svc-top .svc-hero{height:50vh;min-height:300px}}
+@media (max-width:900px){.svc-top .svc-hero{height:50vh;min-height:260px}}
+@media (max-width:760px){.page-hero .svc-hero{height:50vh;min-height:260px}}
