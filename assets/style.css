@@ -954,3 +954,15 @@ body.hero-page .site-header.solid{background:rgba(255,255,255,.96);border-bottom
 .fees td.amt .tl{display:inline-block;width:1em;text-align:left}.fees td.amt .tl-0{visibility:hidden}
 .fees tr.fx-detail .fee-extra{border-left:0}
 .fee-extra .fe-t,.fee-extra .fe-t span{font-weight:700;color:var(--ink)}
+/* 모바일 플로팅 연락 버튼 (하단 바 대체) */
+.mbar{display:none!important}
+.fab{display:none}
+@media (max-width:760px){
+  .fab{display:flex;flex-direction:column;gap:10px;position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60}
+  .fab-btn{width:58px;height:58px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 6px 18px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.12);font-size:10.5px;font-weight:700;line-height:1;letter-spacing:-.3px;text-decoration:none}
+  .fab-btn svg{width:21px;height:21px;fill:currentColor}
+  .fab-tel{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .fab-cta{background:var(--blue);color:#fff}
+  .fab-btn:active{transform:scale(.95)}
+  .site-footer{padding-bottom:32px!important}
+}
