@@ -805,3 +805,6 @@ body.hero-page .site-header.solid{background:rgba(255,255,255,.96);border-bottom
 .etc-field{margin-top:10px}
 .etc-field textarea{width:100%;min-height:64px;resize:vertical}
 .btn-submit{justify-self:center;justify-content:center;text-align:center;min-width:220px}
+/* 상단 [상담 신청] 버튼: hover·현재 페이지에서도 흰 글씨 유지 */
+.gnb .btn-sm,.gnb .btn-sm:hover,.gnb .btn-sm[aria-current=page],.gnb .btn-sm:focus-visible{color:#fff!important}
+.gnb .btn-sm:hover{background:var(--blue)}
