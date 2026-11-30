@@ -219,3 +219,10 @@ document.addEventListener('click', function (e) {
   var d = document.getElementById(b.getAttribute('aria-controls')), open = d.hidden;
   d.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = open ? '닫기' : '보기';
 });
+
+// 푸터 사업자정보 펼치기
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.f-biz-btn'); if (!b) return;
+  var d = document.getElementById('f-biz'), open = d.hidden;
+  d.hidden = !open; b.setAttribute('aria-expanded', open);
+});
