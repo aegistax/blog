@@ -212,3 +212,10 @@ window.addEventListener('load', fitAuthor); window.addEventListener('resize', fi
   function sync() { box.hidden = !cb.checked; ta.required = cb.checked; if (cb.checked && document.activeElement === cb) ta.focus(); }
   cb.addEventListener('change', sync); f.addEventListener('reset', function () { setTimeout(sync, 0); }); sync();
 })();
+
+// 개인정보 동의 '보기' 펼치기
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.ag-more'); if (!b) return;
+  var d = document.getElementById(b.getAttribute('aria-controls')), open = d.hidden;
+  d.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = open ? '닫기' : '보기';
+});
