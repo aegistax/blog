@@ -772,3 +772,8 @@ body.hero-page .site-header.solid{background:rgba(255,255,255,.96);border-bottom
 .col-list-wrap{padding-top:clamp(40px,6vh,72px)}
 @media (max-width:760px){.page-hero .svc-hero{height:320px}.col-hero .svc-hero-bg{background-position:72% center}.gnb.open{background:#fff}.gnb.open a{color:var(--ink-2)!important}}
 @media (prefers-reduced-motion:reduce){.page-hero .svc-hero h1{animation:none;opacity:1;transform:none}}
+.case-hero .svc-hero-bg{background-image:url(case-hero.jpg);background-position:30% center}
+.case-hero .svc-hero-bg{background-position:left center}
+.page-hero .svc-hero h1{text-shadow:0 2px 18px rgba(0,30,50,.35)}
+@media (max-width:760px){.case-hero .svc-hero-bg{background-position:8% center}}
+.page-hero .svc-hero{background-image:none}
