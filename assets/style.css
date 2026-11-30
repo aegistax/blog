@@ -696,3 +696,9 @@ body.snap .crumb{display:none}
   .case-cta-wrap li.case-cta{background:var(--blue);border:1px solid var(--blue)}
 }
 @media (max-width:600px){.case-roll .case-boxes{transition:transform .42s cubic-bezier(.4,0,.2,1)}}
+/* 모바일 롤링: 사례 카드 높이 고정 */
+@media (max-width:600px){
+  .case-roll .case-boxes li{height:72px;min-height:0;padding:0 14px;display:flex;align-items:center;overflow:hidden;font-size:14.5px;line-height:1.45;box-sizing:border-box}
+  .case-roll .case-boxes li{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;padding-top:0;padding-bottom:0}
+}
+@media (max-width:600px){.case-roll .case-boxes li{display:flex;align-items:center;-webkit-line-clamp:unset}}
