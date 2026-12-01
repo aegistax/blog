@@ -1355,3 +1355,5 @@ html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>secti
 .gnb .btn-sm{background:#8f7353!important;transition:background .2s}.gnb .btn-sm:hover,.gnb .btn-sm:active,.gnb .btn-sm:focus-visible{background:#4a3b2a!important}
 .ag-spin{width:34px;height:34px;margin:0 auto 14px;border:3px solid #e6e1d8;border-top-color:#8f7353;border-radius:50%;animation:agspin .8s linear infinite}
 @keyframes agspin{to{transform:rotate(360deg)}}
+.fee-extra .fe-t{margin-top:22px}.fee-extra .fe-t:first-child{margin-top:0}
+.fee-extra .fe-t:not(:first-child){margin-top:26px!important}
