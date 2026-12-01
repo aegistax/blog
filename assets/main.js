@@ -38,14 +38,15 @@ document.querySelectorAll('.toolbar').forEach(function (bar) {
 // 아래 주소를 배포한 Apps Script 웹앱 URL로 바꾸세요.
 var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxaoagS4pkJxpmfBo6OZoLDeF4rIpbGTmJ2icKtkDISWs852j1eWxEfBAb8zNCrdehcog/exec';
 var form = document.getElementById('consult-form');
-function aegisModal(title, html, onClose) {
+function aegisModal(title, html, onClose, busy) {
   var old = document.querySelector('.ag-modal'); if (old) old.remove();
   var m = document.createElement('div'); m.className = 'ag-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'ag-modal-t');
-  m.innerHTML = '<div class="ag-box"><button type="button" class="ag-x" aria-label="닫기">×</button><h3 id="ag-modal-t">' + title + '</h3><div class="ag-body">' + html + '</div></div>';
+  m.innerHTML = '<div class="ag-box">' + (busy ? '<div class="ag-spin" aria-hidden="true"></div>' : '<button type="button" class="ag-x" aria-label="닫기">×</button>') + '<h3 id="ag-modal-t">' + title + '</h3><div class="ag-body">' + html + '</div></div>';
   document.body.appendChild(m);
   var prev = document.activeElement, ok = m.querySelector('.ag-x');
   function close() { m.remove(); document.removeEventListener('keydown', esc); if (onClose) onClose(); else if (prev && prev.focus) prev.focus(); }
   function esc(e) { if (e.key === 'Escape') close(); }
+  if (busy) { m.setAttribute('aria-busy', 'true'); return; }
   ok.addEventListener('click', close); m.addEventListener('click', function (e) { if (e.target === m) close(); });
   document.addEventListener('keydown', esc); ok.focus();
 }
@@ -83,7 +84,8 @@ if (form) {
     data.append('type', ty);
     data.append('page', location.href);
     var btn = form.querySelector('button[type=submit]');
-    btn.disabled = true; if (msg) msg.textContent = '전송 중입니다…';
+    btn.disabled = true; if (msg) msg.textContent = '';
+    aegisModal('제출 중입니다', '<p>잠시만 기다려 주세요.</p>', null, true);
     fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: data })
       .then(function () {
         form.reset(); if (msg) msg.textContent = '';
