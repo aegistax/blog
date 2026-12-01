@@ -79,7 +79,7 @@ if (form) {
       return;
     }
     var data = new FormData(form);
-    var ty = data.getAll('type').join(', ');
+    var ty = [].map.call(form.querySelectorAll('input[name=type]:checked'), function (b) { var l = b.closest('label'); return l ? l.textContent.trim() : b.value; }).join(', ');
     data.delete('type');
     data.append('type', ty);
     data.append('page', location.href);
