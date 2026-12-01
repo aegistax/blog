@@ -1357,3 +1357,4 @@ html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>secti
 @keyframes agspin{to{transform:rotate(360deg)}}
 .fee-extra .fe-t{margin-top:22px}.fee-extra .fe-t:first-child{margin-top:0}
 .fee-extra .fe-t:not(:first-child){margin-top:26px!important}
+@media (min-width:861px){.gnb>ul>li>a:not(.btn-sm){font-size:16.5px}}
