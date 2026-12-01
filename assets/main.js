@@ -36,25 +36,63 @@ document.querySelectorAll('.toolbar').forEach(function (bar) {
 
 // 상담 신청 폼 → Google Apps Script 웹앱
 // 아래 주소를 배포한 Apps Script 웹앱 URL로 바꾸세요.
-var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycb_REPLACE_ME/exec';
+var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxaoagS4pkJxpmfBo6OZoLDeF4rIpbGTmJ2icKtkDISWs852j1eWxEfBAb8zNCrdehcog/exec';
 var form = document.getElementById('consult-form');
+function aegisModal(title, html, onClose) {
+  var old = document.querySelector('.ag-modal'); if (old) old.remove();
+  var m = document.createElement('div'); m.className = 'ag-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'ag-modal-t');
+  m.innerHTML = '<div class="ag-box"><button type="button" class="ag-x" aria-label="닫기">×</button><h3 id="ag-modal-t">' + title + '</h3><div class="ag-body">' + html + '</div></div>';
+  document.body.appendChild(m);
+  var prev = document.activeElement, ok = m.querySelector('.ag-x');
+  function close() { m.remove(); document.removeEventListener('keydown', esc); if (onClose) onClose(); else if (prev && prev.focus) prev.focus(); }
+  function esc(e) { if (e.key === 'Escape') close(); }
+  ok.addEventListener('click', close); m.addEventListener('click', function (e) { if (e.target === m) close(); });
+  document.addEventListener('keydown', esc); ok.focus();
+}
 if (form) {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var msg = document.getElementById('form-msg');
+    var miss = [], first = null;
+    function need(ok, label, el) { if (!ok) { miss.push(label); if (!first) first = el; } }
+    var nm = form.querySelector('#name'), ph = form.querySelector('#phone');
+    need(nm.value.trim(), '성함', nm);
+    need(ph.value.trim(), '연락처', ph);
+    if (ph.value.trim() && !/^[0-9\-+\s()]{8,}$/.test(ph.value.trim())) { miss.push('연락처 (숫자로 정확히 입력)'); first = first || ph; }
+    var types = form.querySelectorAll('input[name=type]');
+    need([].some.call(types, function (b) { return b.checked; }), '상담 분야 (1개 이상 선택)', types[0]);
+    var etc = form.querySelector('input[name=type][value=etc]'), etcT = form.querySelector('#type_etc');
+    if (etc && etc.checked && etcT) need(etcT.value.trim(), '기타 분야 내용', etcT);
+    var mth = form.querySelector('input[name=method]:checked');
+    need(mth, '상담 방식', form.querySelector('input[name=method]'));
+    var em = form.querySelector('#email');
+    if (mth && mth.value === '이메일' && em) {
+      need(em.value.trim(), '이메일 주소', em);
+      if (em.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { miss.push('이메일 주소 (형식 확인)'); first = first || em; }
+    }
+    var ag = form.querySelector('input[name=agree_privacy]');
+    need(ag && ag.checked, '개인정보 수집·이용 동의', ag);
+    if (miss.length) {
+      aegisModal('입력하지 않은 항목이 있습니다', '<p>아래 항목을 확인해 주세요.</p><ul>' + miss.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>',
+        function () { if (first) { first.scrollIntoView({ block: 'center' }); try { first.focus({ preventScroll: true }); } catch (_) {} } });
+      return;
+    }
     var data = new FormData(form);
     var ty = data.getAll('type').join(', ');
     data.delete('type');
     data.append('type', ty);
     data.append('page', location.href);
     var btn = form.querySelector('button[type=submit]');
-    btn.disabled = true; msg.textContent = '전송 중입니다…';
+    btn.disabled = true; if (msg) msg.textContent = '전송 중입니다…';
     fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: data })
       .then(function () {
-        form.reset();
-        msg.textContent = '접수되었습니다. 접수 순서대로 1영업일 이내(평일 10~18시)에 연락드립니다. 3월·5월은 회신이 늦어질 수 있습니다.';
+        form.reset(); if (msg) msg.textContent = '';
+        aegisModal('상담 신청이 접수되었습니다', '<p>접수 순서대로 <strong>1~2영업일 이내</strong>(평일 10~18시)에 연락드리겠습니다.</p><p>급한 문의는 전화 주세요.</p><a class="ag-tel" href="tel:0260720526">02-6072-0526</a>');
       })
-      .catch(function () { msg.textContent = '전송에 실패했습니다. 02-6072-0526으로 전화 주세요.'; })
+      .catch(function () {
+        if (msg) msg.textContent = '';
+        aegisModal('전송에 실패했습니다', '<p>잠시 후 다시 시도하시거나 전화로 문의해 주세요.</p><a class="ag-tel" href="tel:0260720526">02-6072-0526</a>');
+      })
       .finally(function () { btn.disabled = false; });
   });
 }

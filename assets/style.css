@@ -1332,3 +1332,24 @@ body.home-snap #main h2.sec-title{font-size:28.8px}@media (max-width:760px){body
 @media (max-width:760px){.case-hero .svc-hero-bg{background-position:33% center}}
 @media (max-width:760px){.case-hero .svc-hero-bg{background-position:23% center}}
 html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>section:not(.home-about):not(.faq-brand){scroll-snap-stop:always}
+#proc-fee .fee-mini th,#proc-fee .fee-mini td{padding:9px 12px;border:1px solid var(--line);text-align:left;color:var(--ink-2);font-weight:400}
+#proc-fee .fee-mini th{background:#f3f1ec;color:var(--ink);font-weight:700;font-size:13px;text-align:center}
+#proc-fee .fee-mini td:last-child{white-space:nowrap;width:28%}
+#proc-fee .fee-extra{margin-top:20px}
+#proc-fee .fee-notes{margin-top:8px}
+#proc-fee .more{margin-top:16px;text-align:right}
+@media (max-width:600px){#proc-fee .fee-mini td:last-child{white-space:normal}#proc-fee .fee-mini th,#proc-fee .fee-mini td{padding:8px;font-size:12.5px}}
+.ag-modal{position:fixed;inset:0;z-index:1000;background:rgba(20,22,28,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.ag-box{background:#fff;max-width:420px;width:100%;padding:28px 26px 22px;border-top:4px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.25);text-align:center}
+.ag-box h3{margin:0 0 12px;font-size:19px;color:var(--ink);letter-spacing:-.4px}
+.ag-body{font-size:15px;color:var(--ink-2);line-height:1.6}.ag-body p{margin:0 0 6px}
+.ag-body ul{list-style:none;margin:10px 0 4px;padding:12px 14px;background:#f6f4ef;text-align:left}
+.ag-body li{position:relative;padding-left:12px;margin:3px 0;color:var(--ink);font-weight:600}
+.ag-body li::before{content:"";position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.ag-tel{display:inline-block;margin-top:8px;font-size:22px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:.3px}
+.ag-ok{margin-top:18px;width:100%;height:48px;border:0;background:#8b7355;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.ag-ok:hover{filter:brightness(.95)}
+.ag-box{position:relative;border-top:0;padding:32px 28px 26px}
+.ag-x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;font-size:28px;line-height:1;color:#666;cursor:pointer}
+.ag-x:hover{color:var(--ink)}
+.gnb .btn-sm{background:#8f7353!important;transition:background .2s}.gnb .btn-sm:hover,.gnb .btn-sm:active,.gnb .btn-sm:focus-visible{background:#4a3b2a!important}

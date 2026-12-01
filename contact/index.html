@@ -22,7 +22,7 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css?v=ca5c99ba">
+<link rel="stylesheet" href="/assets/style.css?v=5d7f76e3">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -153,10 +153,10 @@
 <section class="page-hero" aria-label="상담 신청"><div class="svc-hero contact-hero"><div class="svc-hero-bg"></div><div class="hero-txt"><h1>상담 신청</h1><p class="hero-sub">상황을 간단히 남겨 주시면 확인 후, 세무사가 직접 연락드립니다.</p></div></div></section>
 <section class="block contact-form-block">
  <div class="read">
-  <form id="consult-form" class="form">
+  <form id="consult-form" class="form" novalidate>
    <div class="grid g2"><div><label class="t" for="name">성함</label><input type="text" id="name" name="name" required autocomplete="name"></div>
    <div><label class="t" for="phone">연락처</label><input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="010-0000-0000"></div></div>
-   <fieldset><legend>1. 어떤 분야인가요? <small class="lg-note">여러 개 선택 가능</small></legend><div class="opts"><label><input type="checkbox" name="type" value="yangdo">양도</label><label><input type="checkbox" name="type" value="jeungyeo">증여</label><label><input type="checkbox" name="type" value="sangsok">상속</label><label><input type="checkbox" name="type" value="succession">가족 간 매매·자산승계</label><label><input type="checkbox" name="type" value="etc">기타</label></div><div class="etc-field" hidden><textarea id="type_etc" name="type_etc" rows="2" placeholder="기타 분야나 상황을 자유롭게 적어 주세요." aria-label="기타 분야 직접 입력"></textarea></div></fieldset>
+   <fieldset><legend>1. 어떤 분야인가요? <small class="lg-note">여러 개 선택 가능</small></legend><div class="opts"><label><input type="checkbox" name="type" value="yangdo">양도</label><label><input type="checkbox" name="type" value="jeungyeo">증여</label><label><input type="checkbox" name="type" value="sangsok">상속</label><label><input type="checkbox" name="type" value="succession">자산승계(가족 간 거래)</label><label><input type="checkbox" name="type" value="etc">기타</label></div><div class="etc-field" hidden><textarea id="type_etc" name="type_etc" rows="2" placeholder="기타 분야나 상황을 자유롭게 적어 주세요." aria-label="기타 분야 직접 입력"></textarea></div></fieldset>
    <div><label class="t" for="memo">2. 문의 내용</label><textarea id="memo" name="memo" placeholder="예) 부모님 명의 아파트를 자녀에게 넘기려 합니다. 증여와 매매 중 어떤 방법이 나을지 궁금합니다."></textarea></div>
    <fieldset><legend>3. 상담 방식</legend><div class="opts"><label><input type="radio" name="method" value="전화" required>전화</label><label><input type="radio" name="method" value="이메일">이메일</label><label><input type="radio" name="method" value="카카오톡">카카오톡</label><label><input type="radio" name="method" value="방문">방문상담</label></div><p class="visit-note" hidden>방문상담은 일정 조율을 위해 사무실에서 유선으로 안내드립니다.</p></fieldset>
    <div class="email-field" hidden><label class="t" for="email">이메일</label><input type="email" id="email" name="email" autocomplete="email" placeholder="example@email.com"></div>
@@ -193,7 +193,7 @@
     <li>재개발·재건축·입주권·분양권</li>
     <li>다주택자 중과세(2주택자 이상)</li>
     <li>주택임대사업자</li>
-    <li>특수관계자(가족 등) 간 거래</li>
+    <li>특수관계인(가족 등) 간 거래</li>
     <li>비과세·세액감면 검토</li>
     <li>비사업용 토지 판정</li>
     <li>환산취득가액 산정</li>
@@ -204,7 +204,7 @@
    </ul>
   </div>
     </td></tr>
-    <tr><td>특수관계인 자산승계 컨설팅 상담 <span class="fx-sub">(가족 간 자산 이전 방법·세액 비교 검토)</span></td><td class="amt">300,000원<span class="tl">~</span></td></tr>
+    <tr><td>특수관계인 자산승계 컨설팅 상담 <span class="fx-sub">(가족 간 자산승계 방법·세액 비교 검토)</span></td><td class="amt">300,000원<span class="tl">~</span></td></tr>
    </tbody>
   </table>
   <h3 class="fee-h">2. 신고대리 보수 <span class="fee-sub">(세금 신고 대행)</span></h3>
@@ -327,6 +327,6 @@
  </div>
 </footer>
 <nav class="fab" aria-label="빠른 연락"><a class="fab-btn fab-tel" href="tel:02-6072-0526" aria-label="전화 걸기 02-6072-0526"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span>전화</span></a></nav>
-<script src="/assets/main.js?v=4e272f19" defer></script>
+<script src="/assets/main.js?v=473a5eb2" defer></script>
 </body>
 </html>
