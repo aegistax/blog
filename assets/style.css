@@ -1329,3 +1329,6 @@ body.home-snap #main h2.sec-title{font-size:28.8px}@media (max-width:760px){body
 @media (min-width:861px){body.home-snap .home-about{padding-top:96px!important;padding-bottom:80px!important}}
 @media (min-width:861px){body:has(.proc-hero) #proc-cases{padding-top:96px}}
 @media (min-width:861px){body:has(.proc-hero) #proc-cases{padding-bottom:96px}}
+@media (max-width:760px){.case-hero .svc-hero-bg{background-position:33% center}}
+@media (max-width:760px){.case-hero .svc-hero-bg{background-position:23% center}}
+html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>section:not(.home-about):not(.faq-brand){scroll-snap-stop:always}
