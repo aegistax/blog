@@ -1392,3 +1392,6 @@ html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>secti
  body.home-snap .case-slider .cp-img img{height:100%!important}
  body.home-snap .case-slider .cs-card{margin:120px 16% 0 0!important;z-index:1}
 }
+@media (max-width:760px){body.home-snap .case-slider:not(.col-slider) .cs-count{display:none}body.home-snap .case-slider .cs-card{min-height:0!important}}
+.case-slider .cs-date{display:none}
+@media (max-width:760px){body.home-snap .case-slider .cs-date{display:block;margin-top:12px;font-size:13px;color:#999}}
