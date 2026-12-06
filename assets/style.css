@@ -1397,3 +1397,5 @@ html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>secti
 @media (max-width:760px){body.home-snap .case-slider .cs-date{display:block;margin-top:12px;font-size:13px;color:#999}}
 .page-hero .case-hero h1,.page-hero .col-hero h1,.page-hero .contact-hero h1,.page-hero .case-hero .hero-sub,.page-hero .col-hero .hero-sub,.page-hero .contact-hero .hero-sub{text-shadow:none!important}
 @media (min-width:761px){.col-list-wrap:has(#case-list),.col-list-wrap:has(#col-list){padding-top:28px!important;padding-bottom:40px!important}.col-list-wrap:has(#case-list) .toolbar,.col-list-wrap:has(#col-list) .toolbar{margin-bottom:28px!important}}
+@media (min-width:761px){.col-list-wrap:has(#case-list),.col-list-wrap:has(#col-list){padding-top:44px!important}.col-list-wrap:has(#case-list) .toolbar,.col-list-wrap:has(#col-list) .toolbar{margin-bottom:40px!important}}
+.col-side .side-block{border-bottom:0!important;padding-bottom:0!important;margin-bottom:0!important}
