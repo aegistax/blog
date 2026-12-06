@@ -1399,3 +1399,20 @@ html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>secti
 @media (min-width:761px){.col-list-wrap:has(#case-list),.col-list-wrap:has(#col-list){padding-top:28px!important;padding-bottom:40px!important}.col-list-wrap:has(#case-list) .toolbar,.col-list-wrap:has(#col-list) .toolbar{margin-bottom:28px!important}}
 @media (min-width:761px){.col-list-wrap:has(#case-list),.col-list-wrap:has(#col-list){padding-top:44px!important}.col-list-wrap:has(#case-list) .toolbar,.col-list-wrap:has(#col-list) .toolbar{margin-bottom:40px!important}}
 .col-side .side-block{border-bottom:0!important;padding-bottom:0!important;margin-bottom:0!important}
+/* PC: 성공사례·세무칼럼 카드 호버 애니메이션 + 칼럼 카드 이미지 모서리 맞춤 */
+@media (min-width:761px){
+ .col-slider .cp-item{overflow:visible}
+ .col-slider .cp-item .cs-card{left:0!important;bottom:0!important}
+ .case-slider .cs-card{transition:transform .35s ease,padding-bottom .35s ease,box-shadow .35s ease,border-color .35s ease;border:1px solid transparent}
+ .case-slider .cs-card::after{content:"\2192";position:absolute;left:26px;right:26px;bottom:12px;padding-top:6px;border-top:1px solid var(--line);text-align:right;color:#8f7353;font-size:18px;line-height:1;opacity:0;transition:opacity .3s ease .05s}
+ .case-slider .cs-slide:hover .cs-card,.case-slider .cp-item:hover .cs-card,.case-slider .cs-slide:focus-visible .cs-card,.case-slider .cp-item:focus-visible .cs-card{transform:translateY(28px);padding-bottom:calc(var(--card-pb,24px) + 28px);box-shadow:0 14px 30px rgba(20,30,50,.16);border-color:#c9b79c}
+ .case-slider .cs-slide:hover .cs-card::after,.case-slider .cp-item:hover .cs-card::after,.case-slider .cs-slide:focus-visible .cs-card::after,.case-slider .cp-item:focus-visible .cs-card::after{opacity:1}
+}
+@media (min-width:761px) and (prefers-reduced-motion:reduce){.case-slider .cs-card{transition:none}}
+@media (min-width:761px){
+ .col-slider .cp-img{overflow:hidden;display:block}
+ .col-slider .cs-viewport{padding-bottom:64px!important;margin-bottom:-28px!important}
+ /* 성공사례(큰 슬라이드): 아래로 늘리지 않고 살짝 떠오르며 화살표 표시 */
+ .case-slider:not(.col-slider) .cs-slide:hover .cs-card,.case-slider:not(.col-slider) .cs-slide:focus-visible .cs-card{transform:translateY(calc(-50% - 12px))!important;padding-bottom:var(--card-pb,24px)!important}
+ .case-slider:not(.col-slider) .cs-card::after{left:auto;right:28px;bottom:26px;border-top:0;padding:0}
+}

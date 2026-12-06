@@ -34,7 +34,7 @@ document.querySelectorAll('.toolbar').forEach(function (bar) {
   q.addEventListener('input', apply);
 });
 
-// 상담 신청 폼 → Google Apps Script 웹앱
+// 상담신청 폼 → Google Apps Script 웹앱
 // 아래 주소를 배포한 Apps Script 웹앱 URL로 바꾸세요.
 var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxaoagS4pkJxpmfBo6OZoLDeF4rIpbGTmJ2icKtkDISWs852j1eWxEfBAb8zNCrdehcog/exec';
 var form = document.getElementById('consult-form');
@@ -89,7 +89,7 @@ if (form) {
     fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: data })
       .then(function () {
         form.reset(); if (msg) msg.textContent = '';
-        aegisModal('상담 신청이 접수되었습니다', '<p>접수 순서대로 <strong>1~2영업일 이내</strong>(평일 10~18시)에 연락드리겠습니다.</p><p>급한 문의는 전화 주세요.</p><a class="ag-tel" href="tel:0260720526">02-6072-0526</a>');
+        aegisModal('상담신청이 접수되었습니다', '<p>접수 순서대로 <strong>1~2영업일 이내</strong>(평일 10~18시)에 연락드리겠습니다.</p><p>급한 문의는 전화 주세요.</p><a class="ag-tel" href="tel:0260720526">02-6072-0526</a>');
       })
       .catch(function () {
         if (msg) msg.textContent = '';
@@ -217,7 +217,7 @@ window.addEventListener('load', fitAuthor); window.addEventListener('resize', fi
   upd();
 })();
 
-// 상담 신청 선택지: :has 미지원 브라우저용 선택 표시
+// 상담신청 선택지: :has 미지원 브라우저용 선택 표시
 (function () {
   var opts = document.querySelectorAll('.opts input'); if (!opts.length) return;
   function sync() { opts.forEach(function (i) { i.closest('label').classList.toggle('on', i.checked); }); }
@@ -225,7 +225,7 @@ window.addEventListener('load', fitAuthor); window.addEventListener('resize', fi
   document.addEventListener('reset', function () { setTimeout(sync, 0); }); sync();
 })();
 
-// 상담 신청: 방문상담 안내, 이메일 선택 시 이메일 입력, 분야 최소 1개 선택
+// 상담신청: 방문상담 안내, 이메일 선택 시 이메일 입력, 분야 최소 1개 선택
 (function () {
   var f = document.getElementById('consult-form'); if (!f) return;
   var note = f.querySelector('.visit-note'), ef = f.querySelector('.email-field'), email = f.querySelector('#email');
@@ -244,7 +244,7 @@ window.addEventListener('load', fitAuthor); window.addEventListener('resize', fi
   if (q) { var t = f.querySelector('input[name=type][value="' + q + '"]'); if (t) { t.checked = true; t.dispatchEvent(new Event('change', { bubbles: true })); } }
 })();
 
-// 상담 신청: 분야 '기타' 선택 시 직접 입력란 표시
+// 상담신청: 분야 '기타' 선택 시 직접 입력란 표시
 (function () {
   var f = document.getElementById('consult-form'); if (!f) return;
   var cb = f.querySelector('input[name=type][value=etc]'), box = f.querySelector('.etc-field'), ta = f.querySelector('#type_etc');
