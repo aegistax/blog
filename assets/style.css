@@ -1416,3 +1416,4 @@ html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>secti
  .case-slider:not(.col-slider) .cs-slide:hover .cs-card,.case-slider:not(.col-slider) .cs-slide:focus-visible .cs-card{transform:translateY(calc(-50% - 12px))!important;padding-bottom:var(--card-pb,24px)!important}
  .case-slider:not(.col-slider) .cs-card::after{left:auto;right:28px;bottom:26px;border-top:0;padding:0}
 }
+.author-mail{display:inline-block;margin-top:8px;font-size:14px;color:#8f7353;text-decoration:none}.author-mail:hover{text-decoration:underline}
