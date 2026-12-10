@@ -1420,3 +1420,24 @@ html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>secti
 
 /* 칼럼·성공사례 본문 줄간격 200% */
 .col-main.prose p,.col-main.prose li,.col-main.prose td,.col-main.prose .law p{line-height:2}
+
+/* 목록(스레드) 보기 */
+.col-list-wrap .toolbar{flex-wrap:wrap}
+.view-sw{display:inline-flex;gap:4px;margin:0 0 18px auto;float:right;background:#f3f1ec;border-radius:9px;padding:3px}
+.view-sw button{border:0;background:none;padding:6px 14px;border-radius:7px;font:inherit;font-size:14px;color:#6b6b6b;cursor:pointer}
+.view-sw button.on{background:#fff;color:#1f2328;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.lv{clear:both}
+.lv[data-view="card"] .thread,.lv[data-view="thread"] .grid{display:none}
+.thread{max-width:none}
+.th-g{margin:0 0 26px}
+.th-h{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 0;margin:0 0 6px;font:inherit;font-size:14.5px;color:#7a7a7a;cursor:pointer}
+.th-h svg{transition:transform .2s}
+.th-g.closed .th-h svg{transform:rotate(-90deg)}
+.th-g.closed ul{display:none}
+.th-g ul{list-style:none;margin:0;padding:0}
+.th-row{display:flex;align-items:center;gap:12px;padding:11px 10px;margin:0 -10px;border-radius:8px;color:#3a3d42;text-decoration:none;line-height:1.5}
+.th-row:hover{background:#f6f4ef;color:#1f2328}
+.th-ic{flex:none;color:#9a9a9a}
+.th-t{flex:1;min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.th-d{flex:none;font-size:14px;color:#8a8a8a}
+@media (max-width:760px){.th-t{white-space:normal;font-size:15.5px}.view-sw{float:none;margin:0 0 14px}}

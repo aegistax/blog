@@ -283,3 +283,32 @@ el.querySelector('.cs-prev').onclick=function(){go(i-1);play();};el.querySelecto
 el.addEventListener('mouseenter',stop);el.addEventListener('mouseleave',play);el.addEventListener('focusin',stop);el.addEventListener('focusout',play);
 var sx=null;el.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;stop();},{passive:true});el.addEventListener('touchend',function(e){if(sx!==null){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(i+(d<0?1:-1));sx=null;}play();});
 play();});})();
+
+// 목록(스레드) 보기 전환
+document.querySelectorAll('.lv').forEach(function (lv) {
+  var sw = lv.parentNode.querySelector('.view-sw'); if (!sw) return;
+  var key = 'aegis-view';
+  function set(v) {
+    lv.dataset.view = v;
+    sw.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); });
+    try { localStorage.setItem(key, v); } catch (e) {}
+  }
+  try { var saved = localStorage.getItem(key); if (saved) set(saved); } catch (e) {}
+  sw.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) set(b.dataset.v); });
+  lv.querySelectorAll('.th-h').forEach(function (h) {
+    h.addEventListener('click', function () {
+      var g = h.parentNode, open = g.classList.toggle('closed');
+      h.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  });
+  function counts() {
+    lv.querySelectorAll('.th-g').forEach(function (g) {
+      var n = g.querySelectorAll('.th-row:not([hidden])').length;
+      var el = g.querySelector('.th-n'); if (el.textContent != n) el.textContent = n;
+      if (g.hidden !== (n === 0)) g.hidden = n === 0;
+    });
+  }
+  new MutationObserver(function (ms) {
+    if (ms.some(function (m) { return m.target.classList && m.target.classList.contains('th-row'); })) counts();
+  }).observe(lv, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+});
