@@ -445,6 +445,7 @@ details.toc-inline ol{margin:12px 0 0}
 .prose .law.ruling p b{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:2px}
 .prose .callout a{font-weight:600;color:var(--blue)}
 .prose > p a:not(.btn){color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.prose a[href*="taxlaw.nts.go.kr"]{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 /* 업무 분야: 세무사 소개 */
 .about{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:center}
 .about-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
