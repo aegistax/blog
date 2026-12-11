@@ -1441,7 +1441,7 @@ html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>secti
 .th-ic{flex:none;color:#9a9a9a}
 .th-t{flex:1;min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .th-d{flex:none;font-size:14px;color:#8a8a8a}
-@media (max-width:760px){.th-t{white-space:normal;font-size:15.5px}.view-sw{float:none;margin:0 0 14px}}
+@media (max-width:760px){.th-t{white-space:normal;font-size:15.5px}.view-sw{display:none}}
 
 /* 글자 크기 조절 (칼럼·성공사례 본문) */
 .meta-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -1453,6 +1453,8 @@ html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>secti
 .fs-ctrl button:disabled{opacity:.35;cursor:default;background:none}
 .fs-ctrl .fs-dn{font-size:12px}.fs-ctrl .fs-up{font-size:15px;font-weight:600}
 .fs-ctrl .fs-val{min-width:46px;font-size:12px;color:var(--ink-2)}
-.col-main[data-fs] > :not(.page-head):not(.col-cover):not(.share-bottom):not(.author):not(.col-more):not(div){zoom:var(--fs-zoom,1)}
-.col-main[data-fs] > div.tbl-wrap,.col-main[data-fs] > div.law,.col-main[data-fs] > div.update-note{zoom:var(--fs-zoom,1)}
+/* 기본 글자 크기 112% (2026-12-11), 버튼으로 바꾼 배율은 --fs-zoom 으로 곱함 */
+.col-main.prose{--fs-base:1.12}
+.col-main.prose > :not(.page-head):not(.col-cover):not(.share-bottom):not(.author):not(.col-more):not(div){zoom:calc(var(--fs-base) * var(--fs-zoom,1))}
+.col-main.prose > div.tbl-wrap,.col-main.prose > div.law,.col-main.prose > div.update-note{zoom:calc(var(--fs-base) * var(--fs-zoom,1))}
 @media (max-width:640px){.fs-ctrl{height:36px}.fs-ctrl button{min-width:36px;padding:0 8px}}
