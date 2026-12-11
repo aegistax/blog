@@ -312,3 +312,25 @@ document.querySelectorAll('.lv').forEach(function (lv) {
     if (ms.some(function (m) { return m.target.classList && m.target.classList.contains('th-row'); })) counts();
   }).observe(lv, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
 });
+
+/* 글자 크기 조절: 칼럼·성공사례 본문 (브라우저에 기억) */
+(function(){
+ var art=document.querySelector('article.col-main.prose'); if(!art) return;
+ var row=art.querySelector('.page-head .meta-row'); if(!row) return;
+ var steps=[0.9,1,1.12,1.25,1.4], KEY='aegis-fs', i=1;
+ try{ var v=parseInt(localStorage.getItem(KEY),10); if(v>=0&&v<steps.length) i=v; }catch(e){}
+ var box=document.createElement('div'); box.className='fs-ctrl'; box.setAttribute('role','group'); box.setAttribute('aria-label','글자 크기');
+ box.innerHTML='<button type="button" class="fs-dn" aria-label="글자 작게">가−</button><button type="button" class="fs-val" aria-label="글자 크기 기본으로"></button><button type="button" class="fs-up" aria-label="글자 크게">가+</button>';
+ var share=row.querySelector('.share'), wrap=document.createElement('div'); wrap.className='meta-tools';
+ if(share){ row.insertBefore(wrap,share); wrap.appendChild(box); wrap.appendChild(share); } else { row.appendChild(box); }
+ var dn=box.querySelector('.fs-dn'), up=box.querySelector('.fs-up'), val=box.querySelector('.fs-val');
+ function apply(){
+  art.setAttribute('data-fs',i); art.style.setProperty('--fs-zoom',steps[i]);
+  val.textContent=Math.round(steps[i]*100)+'%'; dn.disabled=i===0; up.disabled=i===steps.length-1;
+  try{ localStorage.setItem(KEY,i); }catch(e){}
+ }
+ dn.addEventListener('click',function(){ if(i>0){ i--; apply(); } });
+ up.addEventListener('click',function(){ if(i<steps.length-1){ i++; apply(); } });
+ val.addEventListener('click',function(){ i=1; apply(); });
+ apply();
+})();
