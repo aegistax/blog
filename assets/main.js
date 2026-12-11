@@ -294,8 +294,7 @@ document.querySelectorAll('.lv').forEach(function (lv) {
     try { localStorage.setItem(key, v); } catch (e) {}
   }
   var mob = window.matchMedia('(max-width:760px)');
-  try { var saved = localStorage.getItem(key); if (saved && !mob.matches) set(saved); } catch (e) {}
-  if (mob.matches) lv.dataset.view = 'card';
+  lv.dataset.view = 'card'; // 보기 전환 버튼 숨김: 항상 카드 보기
   sw.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) set(b.dataset.v); });
   lv.querySelectorAll('.th-h').forEach(function (h) {
     h.addEventListener('click', function () {

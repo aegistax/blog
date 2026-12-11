@@ -1424,7 +1424,7 @@ html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>secti
 
 /* 목록(스레드) 보기 */
 .col-list-wrap .toolbar{flex-wrap:wrap}
-.view-sw{display:inline-flex;gap:4px;margin:0 0 18px auto;float:right;background:#f3f1ec;border-radius:9px;padding:3px}
+.view-sw{display:none;gap:4px;margin:0 0 18px auto;float:right;background:#f3f1ec;border-radius:9px;padding:3px}
 .view-sw button{border:0;background:none;padding:6px 14px;border-radius:7px;font:inherit;font-size:14px;color:#6b6b6b;cursor:pointer}
 .view-sw button.on{background:#fff;color:#1f2328;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .lv{clear:both}
