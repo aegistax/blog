@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글 관리 | 이지스세무회계컨설팅</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/favicon.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+/* 관리자 페이지 전용 — 사이트 style.css 위에 덮어씀 */
+body.adm{background:#f4f5f7;color:var(--ink);font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif}
+.adm-top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.adm-top .in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.adm-top img{height:26px;width:auto}
+.adm-top b{font-size:15px;color:var(--navy)}
+.adm-top .sp{flex:1}
+.adm-top button{font:inherit;font-size:13px;background:none;border:0;color:#6b7280;cursor:pointer;padding:6px 8px}
+.adm-top button:hover{color:var(--ink);text-decoration:underline}
+.adm-main{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+.adm-card{background:#fff;border:1px solid var(--line);padding:24px 26px;margin-bottom:18px}
+.adm-card h2{font-size:20px;margin:0 0 6px}
+.adm-card p.d{color:#5b6472;font-size:14.5px;margin:0 0 16px;line-height:1.7}
+.adm-steps{margin:0 0 18px;padding-left:20px;font-size:14.5px;line-height:1.9;color:#374151}
+.adm-steps b{color:var(--ink)}
+.adm-steps a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.adm-in{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #cfd4dc;background:#fff;color:var(--ink);border-radius:0}
+.adm-in:focus{outline:2px solid var(--gold);outline-offset:-1px;border-color:var(--gold)}
+textarea.adm-in{min-height:84px;line-height:1.6;resize:vertical}
+.adm-lab{display:block;font-size:13.5px;font-weight:700;margin:16px 0 6px;color:#374151}
+.adm-lab small{font-weight:400;color:#8a93a3;margin-left:6px}
+.adm-btn{font:inherit;font-size:14.5px;font-weight:700;padding:11px 20px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;min-height:44px}
+.adm-btn:hover{background:#5b4a37}
+.adm-btn.ghost{background:#fff;color:var(--navy)}
+.adm-btn.ghost:hover{background:var(--gold-soft)}
+.adm-btn:disabled{opacity:.5;cursor:default}
+.adm-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.adm-msg{font-size:14px;margin-top:12px;min-height:20px}
+.adm-msg.err{color:#b3261e}.adm-msg.ok{color:#1d7a46}
+.adm-tabs{display:flex;gap:4px;margin-bottom:14px}
+.adm-tabs button{font:inherit;font-size:15px;font-weight:700;padding:10px 18px;border:1px solid var(--line);background:#fff;color:#6b7280;cursor:pointer}
+.adm-tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.adm-list{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line)}
+.adm-list li+li{border-top:1px solid var(--line)}
+.adm-list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:72px minmax(0,1fr) 96px;gap:12px;align-items:center;width:100%;padding:15px 18px;cursor:pointer}
+.adm-list button:hover{background:#faf8f4}
+.adm-list button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.adm-list .tg{font-size:12.5px;color:var(--gold);font-weight:700}
+.adm-list .tt{font-size:15.5px;font-weight:600;line-height:1.45}
+.adm-list .tt small{display:block;font-weight:400;font-size:12.5px;color:#9aa1ad;margin-top:2px}
+.adm-list .dt{font-size:13px;color:#8a93a3;text-align:right}
+.adm-empty{padding:28px;text-align:center;color:#8a93a3;font-size:14.5px}
+.adm-edhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.adm-edhead .back{font:inherit;font-size:14px;background:none;border:0;color:#6b7280;cursor:pointer;padding:6px 0}
+.adm-edhead .back:hover{color:var(--ink)}
+.adm-edhead .sp{flex:1}
+.adm-edhead a{font-size:14px;color:var(--gold)}
+.adm-meta{font-size:13.5px;color:#6b7280;margin:0 0 4px}
+.adm-meta b{color:var(--ink);font-weight:600}
+.adm-tb{position:sticky;top:51px;z-index:10;display:flex;flex-wrap:wrap;gap:4px;padding:8px;background:#fafafa;border:1px solid #cfd4dc;border-bottom:0}
+.adm-tb button{font:inherit;font-size:13.5px;min-width:36px;height:36px;padding:0 10px;border:1px solid transparent;background:none;color:#374151;cursor:pointer}
+.adm-tb button:hover{background:#fff;border-color:#d7dbe1}
+.adm-tb button.on{background:var(--gold-soft);border-color:var(--gold);color:var(--navy)}
+.adm-tb .sep{width:1px;background:#d7dbe1;margin:4px 4px}
+.adm-ed{border:1px solid #cfd4dc;background:#fff;padding:28px 34px;min-height:480px;max-width:none}
+.adm-ed:focus{outline:none;border-color:var(--gold)}
+.adm-ed h2{border-top:1px dashed #e8e2d6;padding-top:18px}
+.adm-ed h2:first-child{margin-top:0}
+.adm-ed .tbl-wrap{overflow-x:auto}
+.adm-src{width:100%;min-height:560px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;padding:16px;border:1px solid #cfd4dc;background:#fbfbfb;color:#1f2937}
+.adm-save{position:sticky;bottom:0;z-index:15;margin-top:18px;background:#fff;border:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 -6px 18px rgba(0,0,0,.05)}
+.adm-save .sp{flex:1}
+.adm-save .adm-msg{margin:0}
+.adm-help{font-size:13px;color:#8a93a3;line-height:1.7;margin:10px 0 0}
+@media (max-width:640px){
+ .adm-card{padding:20px 18px}
+ .adm-list button{grid-template-columns:minmax(0,1fr);gap:4px}
+ .adm-list .dt{text-align:left}
+ .adm-ed{padding:20px 16px}
+ .adm-tb{top:51px}
+}
+</style>
+</head>
+<body class="adm">
+<div class="adm-top"><div class="in"><img src="/assets/logo.png" alt="이지스세무회계컨설팅" width="242" height="36"><b>글 관리</b><span class="sp"></span><button type="button" id="logout" hidden>토큰 지우기</button></div></div>
+<main class="adm-main">
+
+<!-- 1. 토큰 입력 -->
+<section id="v-login" hidden>
+ <div class="adm-card">
+  <h2>GitHub 토큰 연결</h2>
+  <p class="d">이 페이지는 GitHub 저장소(aegistax/blog)의 글 파일을 직접 고쳐 저장합니다. 처음 한 번 이 저장소만 수정할 수 있는 토큰을 만들어 넣어 주세요. 토큰은 지금 쓰는 브라우저에만 저장되고, 다른 곳으로 보내지지 않습니다.</p>
+  <ol class="adm-steps">
+   <li>GitHub에 로그인한 뒤 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">새 토큰 만들기(Fine-grained token)</a>를 엽니다.</li>
+   <li><b>Token name</b>은 '블로그 글 관리'처럼 알아보기 쉽게, <b>Expiration</b>은 원하는 기간(예: 1년)으로 정합니다.</li>
+   <li><b>Repository access</b>에서 <b>Only select repositories</b>를 고르고 <b>aegistax/blog</b>만 선택합니다.</li>
+   <li><b>Permissions → Repository permissions → Contents</b>를 <b>Read and write</b>로 바꿉니다.</li>
+   <li><b>Generate token</b>을 눌러 나온 토큰(github_pat_로 시작)을 복사해 아래에 붙여 넣습니다.</li>
+  </ol>
+  <label class="adm-lab" for="tok">토큰</label>
+  <input class="adm-in" id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+  <div class="adm-row" style="margin-top:14px"><button class="adm-btn" id="tok-save" type="button">연결하기</button></div>
+  <p class="adm-msg" id="tok-msg" role="status"></p>
+ </div>
+</section>
+
+<!-- 2. 글 목록 -->
+<section id="v-list" hidden>
+ <div class="adm-tabs" role="tablist"><button type="button" class="on" data-k="column" role="tab">세무칼럼</button><button type="button" data-k="cases" role="tab">성공사례</button></div>
+ <ul class="adm-list" id="list"><li class="adm-empty">글 목록을 불러오는 중입니다…</li></ul>
+ <p class="adm-help">고칠 글을 누르면 편집 화면이 열립니다. 제목·요약·본문을 고쳐 저장하면 목록 페이지와 메인 화면에 보이는 제목·요약도 함께 바뀝니다. 분류와 작성일은 여기서 바꾸지 않습니다.</p>
+</section>
+
+<!-- 3. 편집 -->
+<section id="v-edit" hidden>
+ <div class="adm-edhead"><button type="button" class="back" id="back">← 글 목록</button><span class="sp"></span><a id="live" href="/" target="_blank" rel="noopener">사이트에서 보기 ↗</a></div>
+ <div class="adm-card">
+  <p class="adm-meta" id="meta"></p>
+  <label class="adm-lab" for="f-title">제목</label>
+  <input class="adm-in" id="f-title" type="text">
+  <label class="adm-lab" for="f-desc">검색 설명 <small>검색 결과·카톡 공유 미리보기에 보이는 문장, 80~120자 권장</small></label>
+  <textarea class="adm-in" id="f-desc"></textarea>
+  <div id="sum-wrap" hidden>
+   <label class="adm-lab" for="f-sum">요약 문단 <small>본문 맨 위 대표 이미지 아래에 보이는 요약</small></label>
+   <textarea class="adm-in" id="f-sum"></textarea>
+  </div>
+ </div>
+ <label class="adm-lab" style="margin-top:0">본문 <small>목차는 소제목으로 저장할 때 자동으로 만들어집니다</small></label>
+ <div class="adm-tb" id="tb" role="toolbar" aria-label="본문 서식">
+  <button type="button" data-c="p" title="일반 문단">문단</button>
+  <button type="button" data-c="h2" title="소제목 (목차에 표시)">소제목</button>
+  <button type="button" data-c="h3" title="작은 제목">작은 제목</button>
+  <span class="sep"></span>
+  <button type="button" data-c="bold" title="굵게 (Ctrl+B)"><b>B</b></button>
+  <button type="button" data-c="ul" title="글머리 목록">• 목록</button>
+  <button type="button" data-c="ol" title="번호 목록">1. 목록</button>
+  <button type="button" data-c="link" title="링크 넣기">링크</button>
+  <button type="button" data-c="unlink" title="링크 빼기">링크 해제</button>
+  <span class="sep"></span>
+  <button type="button" data-c="law" title="법령·해석 인용 상자로 감싸기/풀기">인용 상자</button>
+  <button type="button" data-c="table" title="표 넣기">표</button>
+  <button type="button" data-c="row+" title="표 행 추가">행+</button>
+  <button type="button" data-c="row-" title="표 행 삭제">행−</button>
+  <span class="sep"></span>
+  <button type="button" data-c="clear" title="서식 지우기">서식 지우기</button>
+  <button type="button" data-c="undo" title="실행 취소 (Ctrl+Z)">↶</button>
+  <button type="button" data-c="redo" title="다시 실행">↷</button>
+  <span class="sep"></span>
+  <button type="button" data-c="src" id="src-btn" title="HTML 코드로 보기">HTML</button>
+ </div>
+ <div class="adm-ed prose" id="ed" contenteditable="true" spellcheck="false"></div>
+ <textarea class="adm-src" id="src" hidden spellcheck="false"></textarea>
+ <p class="adm-help">워드·한글·노션에서 복사해 붙여 넣으면 글꼴·색상은 빠지고 제목·굵게·목록·표만 남습니다. 저장 전에는 사이트에 반영되지 않습니다.</p>
+ <div class="adm-save"><p class="adm-msg" id="save-msg" role="status"></p><span class="sp"></span><button type="button" class="adm-btn ghost" id="cancel">취소</button><button type="button" class="adm-btn" id="save">저장하기</button></div>
+</section>
+
+</main>
+<script>
+{
+const OWNER='aegistax', REPO='blog', BR='main', API='https://api.github.com';
+const LS='aegis-blog-admin-token';
+const $=s=>document.querySelector(s);
+const show=id=>{['v-login','v-list','v-edit'].forEach(v=>{ $('#'+v).hidden = v!==id; }); window.scrollTo(0,0);};
+let token=''; try{ token=localStorage.getItem(LS)||''; }catch(e){}
+let posts=[], tab='column', cur=null, dirty=false, srcMode=false;
+
+/* ---------- GitHub API ---------- */
+async function gh(path, opt={}){
+ const r=await fetch(API+path,{...opt,headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+ if(!r.ok){
+  let m=''; try{ m=(await r.json()).message||''; }catch(e){}
+  const e=new Error(m||('HTTP '+r.status)); e.status=r.status; throw e;
+ }
+ return r.status===204?null:r.json();
+}
+const dec=b64=>new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+async function head(){ const ref=await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/${BR}`); const c=await gh(`/repos/${OWNER}/${REPO}/git/commits/${ref.object.sha}`); return {sha:ref.object.sha, tree:c.tree.sha}; }
+async function tree(treeSha){ return (await gh(`/repos/${OWNER}/${REPO}/git/trees/${treeSha}?recursive=1`)).tree; }
+async function blob(sha){ return dec((await gh(`/repos/${OWNER}/${REPO}/git/blobs/${sha}`)).content); }
+async function commit(files, message, parent, baseTree){
+ const t=await gh(`/repos/${OWNER}/${REPO}/git/trees`,{method:'POST',body:JSON.stringify({base_tree:baseTree,tree:files.map(f=>({path:f.path,mode:'100644',type:'blob',content:f.content}))})});
+ const c=await gh(`/repos/${OWNER}/${REPO}/git/commits`,{method:'POST',body:JSON.stringify({message,tree:t.sha,parents:[parent]})});
+ await gh(`/repos/${OWNER}/${REPO}/git/refs/heads/${BR}`,{method:'PATCH',body:JSON.stringify({sha:c.sha,force:false})});
+ return c;
+}
+function errText(e){
+ if(e.status===401) return '토큰이 맞지 않거나 만료되었습니다. 토큰을 다시 넣어 주세요.';
+ if(e.status===403||e.status===404) return '이 토큰으로는 aegistax/blog 저장소에 접근할 수 없습니다. 저장소 선택과 Contents 권한(Read and write)을 확인해 주세요.';
+ if(e.status===409||e.status===422) return '저장하는 사이에 저장소가 바뀌었습니다. 글 목록으로 돌아가 다시 열어 주세요.';
+ return '오류가 났습니다: '+e.message;
+}
+
+/* ---------- 글 파일 읽기 ---------- */
+const POST_RE=/^(column|cases)\/([^/]+)\/index\.html$/;
+const strip=h=>h.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").trim();
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function parsePost(path, html){
+ const m=path.match(POST_RE);
+ const h1=(html.match(/<header class="page-head">[\s\S]*?<h1>([\s\S]*?)<\/h1>/)||[])[1]||'';
+ const tag=(html.match(/<header class="page-head">\s*<span class="tag">([\s\S]*?)<\/span>/)||[])[1]||'';
+ const date=(html.match(/<time datetime="([^"]+)"/)||[])[1]||'';
+ const desc=(html.match(/<meta name="description" content="([^"]*)"/)||[])[1]||'';
+ const sumM=html.match(/<p class="summary">([\s\S]*?)<\/p>/);
+ // 본문 범위: 목차(toc-inline) 뒤 ~ 공유 영역 앞
+ let a=-1; const ti=html.indexOf('<details class="toc toc-inline">');
+ if(ti>=0) a=html.indexOf('</details>',ti)+10;
+ else if(sumM) a=html.indexOf(sumM[0])+sumM[0].length;
+ else { const fi=html.indexOf('</figure>'); a=fi>=0?fi+9:-1; }
+ const b=html.indexOf('<div class="share-bottom">');
+ return {path, kind:m[1], url:`/${m[1]}/${m[2]}/`, titleRaw:h1, title:strip(h1), tag:strip(tag), date, descRaw:desc, desc:strip(desc), sumRaw:sumM?sumM[1]:null, sum:sumM?strip(sumM[1]):null, a, b, body:(a>0&&b>a)?html.slice(a,b):null, html};
+}
+async function loadList(){
+ $('#list').innerHTML='<li class="adm-empty">글 목록을 불러오는 중입니다…</li>';
+ const h=await head(); const t=await tree(h.tree);
+ const files=t.filter(x=>x.type==='blob'&&POST_RE.test(x.path));
+ posts=await Promise.all(files.map(async f=>({...parsePost(f.path, await blob(f.sha)), sha:f.sha})));
+ posts.sort((x,y)=>y.date.localeCompare(x.date)||x.path.localeCompare(y.path));
+ renderList();
+}
+function renderList(){
+ const L=posts.filter(p=>p.kind===tab);
+ $('#list').innerHTML=L.length?L.map((p,i)=>`<li><button type="button" data-p="${esc(p.path)}"><span class="tg">${esc(p.tag)}</span><span class="tt">${esc(p.title)}<small>${esc(p.url)}</small></span><span class="dt">${esc(p.date.replace(/-/g,'.'))}.</span></button></li>`).join(''):'<li class="adm-empty">글이 없습니다.</li>';
+}
+
+/* ---------- 편집기 ---------- */
+const ed=$('#ed'), src=$('#src');
+try{ document.execCommand('defaultParagraphSeparator',false,'p'); }catch(e){}
+function openPost(p){
+ if(p.body==null){ alert('이 글은 본문 위치를 찾지 못해 여기서 편집할 수 없습니다.'); return; }
+ cur=p; dirty=false; srcMode=false;
+ $('#meta').innerHTML=`<b>${p.kind==='column'?'세무칼럼':'성공사례'}</b> · ${esc(p.tag)} · 작성 ${esc(p.date.replace(/-/g,'.'))}.`;
+ $('#live').href=p.url;
+ $('#f-title').value=p.title; $('#f-desc').value=p.desc;
+ $('#sum-wrap').hidden=p.sum==null; $('#f-sum').value=p.sum||'';
+ ed.innerHTML=p.body; ed.hidden=false; src.hidden=true; $('#src-btn').classList.remove('on');
+ $('#save-msg').textContent=''; $('#save-msg').className='adm-msg';
+ show('v-edit');
+}
+function block(){ const s=getSelection(); if(!s.rangeCount) return null; let n=s.anchorNode; while(n&&n!==ed){ if(n.nodeType===1&&/^(P|H2|H3|UL|OL|DIV|TABLE)$/.test(n.tagName)&&n.parentNode===ed) return n; n=n.parentNode; } return null; }
+function cell(){ const s=getSelection(); if(!s.rangeCount) return null; let n=s.anchorNode; while(n&&n!==ed){ if(n.nodeType===1&&(n.tagName==='TD'||n.tagName==='TH')) return n; n=n.parentNode; } return null; }
+function inEd(){ const s=getSelection(); return s.rangeCount&&ed.contains(s.anchorNode); }
+$('#tb').addEventListener('mousedown',e=>{ if(e.target.closest('button')) e.preventDefault(); });
+$('#tb').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-c]'); if(!b) return; const c=b.dataset.c;
+ if(c==='src'){ toggleSrc(); return; }
+ if(srcMode) return;
+ if(!inEd()) ed.focus();
+ const X=(k,v)=>document.execCommand(k,false,v);
+ if(c==='p'||c==='h2'||c==='h3') X('formatBlock','<'+c+'>');
+ else if(c==='bold') X('bold');
+ else if(c==='ul'||c==='ol'){ X(c==='ul'?'insertUnorderedList':'insertOrderedList'); const s=getSelection(); let n=s.anchorNode; while(n&&n!==ed&&!(n.nodeType===1&&/^(UL|OL)$/.test(n.tagName))) n=n.parentNode; if(n&&n!==ed&&!n.className&&!n.closest('td,th')) n.className='req'; }
+ else if(c==='link'){ const u=prompt('연결할 주소를 넣어 주세요 (https://…)'); if(u&&/^(https?:\/\/|\/|#|mailto:)/.test(u.trim())) X('createLink',u.trim()); }
+ else if(c==='unlink') X('unlink');
+ else if(c==='clear') X('removeFormat');
+ else if(c==='undo') X('undo');
+ else if(c==='redo') X('redo');
+ else if(c==='law'){ const bl=block(); if(!bl) return; if(bl.classList&&bl.classList.contains('law')){ while(bl.firstChild) ed.insertBefore(bl.firstChild,bl); bl.remove(); } else { const d=document.createElement('div'); d.className='law'; ed.insertBefore(d,bl); d.appendChild(bl); } }
+ else if(c==='table') X('insertHTML','<div class="tbl-wrap"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td><br></td><td><br></td></tr><tr><td><br></td><td><br></td></tr></tbody></table></div><p><br></p>');
+ else if(c==='row+'){ const td=cell(); if(!td) return alert('행을 추가할 표 칸을 먼저 눌러 주세요.'); const tr=td.parentNode; const n=document.createElement('tr'); [...tr.children].forEach(()=>{ const d=document.createElement('td'); d.innerHTML='<br>'; n.appendChild(d); }); (tr.parentNode.tagName==='THEAD'?tr.closest('table').querySelector('tbody')||tr.parentNode:tr.parentNode).insertBefore(n, tr.parentNode.tagName==='THEAD'?null:tr.nextSibling); }
+ else if(c==='row-'){ const td=cell(); if(!td) return alert('지울 행의 칸을 먼저 눌러 주세요.'); const tr=td.parentNode; if(tr.parentNode.tagName==='THEAD') return alert('머리글 행은 지울 수 없습니다.'); tr.remove(); }
+ dirty=true;
+});
+function toggleSrc(){
+ srcMode=!srcMode; $('#src-btn').classList.toggle('on',srcMode);
+ if(srcMode){ src.value=cleanBody(ed); src.hidden=false; ed.hidden=true; src.focus(); }
+ else { ed.innerHTML=src.value; src.hidden=true; ed.hidden=false; }
+}
+ed.addEventListener('input',()=>{ dirty=true; });
+src.addEventListener('input',()=>{ dirty=true; });
+['f-title','f-desc','f-sum'].forEach(id=>$('#'+id).addEventListener('input',()=>{ dirty=true; }));
+window.addEventListener('beforeunload',e=>{ if(dirty&&!$('#v-edit').hidden){ e.preventDefault(); e.returnValue=''; } });
+
+/* 붙여넣기: 허용한 태그만 남김 */
+const KEEP={P:'p',H1:'h2',H2:'h2',H3:'h3',H4:'h3',STRONG:'strong',B:'strong',EM:'em',I:'em',U:null,A:'a',UL:'ul',OL:'ol',LI:'li',TABLE:'table',THEAD:'thead',TBODY:'tbody',TR:'tr',TH:'th',TD:'td',BR:'br',SUP:'sup',BLOCKQUOTE:'div'};
+function sanitize(node, out){
+ node.childNodes.forEach(n=>{
+  if(n.nodeType===3){ out.appendChild(document.createTextNode(n.nodeValue)); return; }
+  if(n.nodeType!==1) return;
+  const t=n.tagName; if(/^(SCRIPT|STYLE|META|LINK|TITLE|O:P|XML)$/i.test(t)) return;
+  let k=KEEP[t];
+  if(t==='DIV'&&!n.querySelector('p,div,table,ul,ol,h1,h2,h3,h4')) k='p';
+  if(t==='SPAN'&&/font-weight:\s*(bold|[6-9]00)/i.test(n.getAttribute('style')||'')) k='strong';
+  if(!k){ sanitize(n,out); return; }
+  const e=document.createElement(k);
+  if(k==='a'){ const h=n.getAttribute('href')||''; if(/^(https?:|\/|#|mailto:)/.test(h)) e.setAttribute('href',h); else { sanitize(n,out); return; } }
+  if(k==='div') e.className='law';
+  if(k==='ul'||k==='ol') e.className='req';
+  if((k==='td'||k==='th')){ ['colspan','rowspan'].forEach(a=>{ if(n.getAttribute(a)) e.setAttribute(a,n.getAttribute(a)); }); }
+  sanitize(n,e); out.appendChild(e);
+ });
+ return out;
+}
+ed.addEventListener('paste',e=>{
+ const cd=e.clipboardData; if(!cd) return; e.preventDefault();
+ const h=cd.getData('text/html');
+ let html;
+ if(h){ const doc=new DOMParser().parseFromString(h,'text/html'); const box=sanitize(doc.body,document.createElement('div')); html=box.innerHTML; }
+ else { const t=cd.getData('text/plain'); html=t.split(/\r?\n/).map(l=>l.trim()?'<p>'+esc(l)+'</p>':'').join(''); }
+ document.execCommand('insertHTML',false,html); dirty=true;
+});
+
+/* 저장용 정리 */
+function cleanBody(root){
+ const box=document.createElement('div'); box.innerHTML=root.innerHTML;
+ box.querySelectorAll('font, span:not([class])').forEach(n=>n.replaceWith(...n.childNodes));
+ box.querySelectorAll('table').forEach(t=>{ if(!t.parentNode.classList||!t.parentNode.classList.contains('tbl-wrap')){ const w=document.createElement('div'); w.className='tbl-wrap'; t.replaceWith(w); w.appendChild(t); } });
+ box.querySelectorAll('a[href^="http"]').forEach(a=>{ if(!/^https:\/\/blog\.aegistax\.kr/.test(a.href)){ a.target='_blank'; a.rel='noopener'; } });
+ box.querySelectorAll('div:not([class])').forEach(d=>{ const p=document.createElement('p'); p.append(...d.childNodes); d.replaceWith(p); });
+ box.querySelectorAll('p, h2, h3, li').forEach(n=>{ if(!n.textContent.trim()&&!n.querySelector('img')) n.remove(); });
+ box.querySelectorAll('ul, ol').forEach(n=>{ if(!n.querySelector('li')) n.remove(); });
+ // 맨 바깥 글자 → 문단
+ [...box.childNodes].forEach(n=>{ if(n.nodeType===3&&n.nodeValue.trim()){ const p=document.createElement('p'); n.replaceWith(p); p.appendChild(n); } else if(n.nodeType===3) n.remove(); else if(n.nodeType===1&&/^(STRONG|EM|A|BR|SUP|CITE)$/.test(n.tagName)){ const p=document.createElement('p'); n.replaceWith(p); p.appendChild(n); } });
+ let k=0; box.querySelectorAll(':scope > h2').forEach(h=>{ h.id='s'+(++k); });
+ return [...box.children].map(n=>(n.tagName==='H2'?'\n':'')+n.outerHTML).join('\n').trim();
+}
+function toc(bodyHtml){
+ const box=document.createElement('div'); box.innerHTML=bodyHtml;
+ return [...box.querySelectorAll(':scope > h2')].map(h=>`<li><a href="#${h.id}">${esc(h.textContent.trim())}</a></li>`).join('');
+}
+function today(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+/* 다른 페이지 안의 이 글 링크(카드·목록·슬라이드)에서 옛 글자를 새 글자로 */
+function swapInLinks(html, url, pairs){
+ const re=new RegExp('<a\\b[^>]*href="'+escRe(url)+'"[^>]*>[\\s\\S]*?</a>','g');
+ return html.replace(re, a=>{ pairs.forEach(([o,n])=>{ if(o&&o!==n) a=a.split(o).join(n); }); return a; });
+}
+
+async function save(){
+ if(!cur) return;
+ const msg=$('#save-msg'); msg.className='adm-msg';
+ const title=$('#f-title').value.trim(), desc=$('#f-desc').value.trim().replace(/\s*\n\s*/g,' ');
+ const sum=cur.sum!=null?$('#f-sum').value.trim().replace(/\s*\n\s*/g,' '):null;
+ if(!title){ msg.className='adm-msg err'; msg.textContent='제목을 넣어 주세요.'; return; }
+ if(!desc){ msg.className='adm-msg err'; msg.textContent='검색 설명을 넣어 주세요.'; return; }
+ if(srcMode) ed.innerHTML=src.value;
+ const body=cleanBody(ed);
+ if(!body){ msg.className='adm-msg err'; msg.textContent='본문이 비어 있습니다.'; return; }
+ const norm=x=>String(x).replace(/\s+/g,'');
+ if(title===cur.title&&desc===cur.desc&&(sum==null||sum===cur.sum)&&norm(body)===norm(cleanBody(Object.assign(document.createElement('div'),{innerHTML:cur.body})))){ msg.textContent='바뀐 내용이 없습니다.'; return; }
+ $('#save').disabled=true; msg.textContent='저장하는 중입니다…';
+ try{
+  const h=await head(); const t=await tree(h.tree);
+  const ent=t.find(x=>x.path===cur.path);
+  if(!ent) throw Object.assign(new Error('글 파일이 없습니다'),{status:404});
+  if(ent.sha!==cur.sha){ msg.className='adm-msg err'; msg.textContent='이 글이 다른 곳에서 먼저 수정되었습니다. 지금 고친 내용을 복사해 두고, 글 목록에서 다시 열어 주세요.'; $('#save').disabled=false; return; }
+  let html=cur.html; const T=esc(title), D=esc(desc), now=today();
+  const titleRaw=T.replace(/&quot;/g,'"');
+  // 본문 + 목차
+  html=html.slice(0,cur.a)+'\n'+body+'\n\n '+html.slice(cur.b);
+  const items=toc(body);
+  html=html.replace(/(<details class="toc toc-inline">[\s\S]*?<ol>)[\s\S]*?(<\/ol>)/, (m,x,y)=>x+items+y);
+  html=html.replace(/(<ol class="side-toc">)[\s\S]*?(<\/ol>)/, (m,x,y)=>x+items+y);
+  // 제목·설명
+  html=html.replace(/<title>[\s\S]*?<\/title>/, `<title>${T} | 이지스세무회계컨설팅</title>`);
+  html=html.replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${T} | 이지스세무회계컨설팅$2`);
+  html=html.replace(/(<header class="page-head">[\s\S]*?<h1>)[\s\S]*?(<\/h1>)/, (m,x,y)=>x+titleRaw+y);
+  html=html.replace(/(<figure class="col-cover"><img [^>]*alt=")[^"]*(")/, (m,x,y)=>x+T+y);
+  html=html.replace(/(<meta name="description" content=")[^"]*(")/, (m,x,y)=>x+D+y);
+  html=html.replace(/(<meta property="og:description" content=")[^"]*(")/, (m,x,y)=>x+D+y);
+  if(sum!=null) html=html.replace(/(<p class="summary">)[\s\S]*?(<\/p>)/, (m,x,y)=>x+esc(sum).replace(/&quot;/g,'"')+y);
+  // 구조화 데이터(JSON-LD)
+  html=html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (m,x,j,y)=>{
+   try{ const o=JSON.parse(j); (o['@graph']||[o]).forEach(g=>{
+     if(g['@type']==='BlogPosting'||g['@type']==='Article'){ g.headline=title; g.description=desc; g.dateModified=now; }
+     if(g['@type']==='BreadcrumbList'&&Array.isArray(g.itemListElement)){ const last=g.itemListElement[g.itemListElement.length-1]; if(last) last.name=title; }
+    }); return x+'\n'+JSON.stringify(o,null,1)+'\n'+y; }catch(e){ return m; }
+  });
+  const files=[{path:cur.path, content:html}];
+  // 다른 페이지(목록·메인·다른 글 하단 카드)와 사이트맵
+  const pairs=[[cur.titleRaw,titleRaw],[esc(cur.title),T],[cur.descRaw,D]];
+  if(cur.sumRaw!=null&&sum!=null) pairs.push([cur.sumRaw, esc(sum).replace(/&quot;/g,'"')]);
+  const others=t.filter(x=>x.type==='blob'&&/\.html$/.test(x.path)&&x.path!==cur.path&&!/^(admin|templates)\//.test(x.path));
+  const changed=pairs.some(([o,n])=>o&&o!==n);
+  if(changed){
+   for(const o of others){
+    const s=await blob(o.sha); if(s.indexOf('href="'+cur.url+'"')<0) continue;
+    const s2=swapInLinks(s,cur.url,pairs); if(s2!==s) files.push({path:o.path, content:s2});
+   }
+  }
+  const sm=t.find(x=>x.path==='sitemap.xml');
+  if(sm){ const s=await blob(sm.sha); const s2=s.replace(new RegExp('(<loc>https://blog\\.aegistax\\.kr'+escRe(cur.url)+'</loc><lastmod>)[^<]*'), '$1'+now); if(s2!==s) files.push({path:'sitemap.xml', content:s2}); }
+  const c=await commit(files, `관리자 페이지: ${cur.kind==='column'?'칼럼':'성공사례'} 수정 - ${title}`, h.sha, h.tree);
+  dirty=false; msg.className='adm-msg ok';
+  msg.innerHTML=`저장했습니다. 1~2분 뒤 사이트에 반영됩니다. (바뀐 파일 ${files.length}개 · <a href="https://github.com/${OWNER}/${REPO}/commit/${c.sha}" target="_blank" rel="noopener">변경 내역</a>)`;
+  // 다음 저장을 위해 최신 상태로
+  const nt=await tree(c.tree.sha); const ne=nt.find(x=>x.path===cur.path);
+  const np={...parsePost(cur.path, html), sha:ne?ne.sha:''}; const i=posts.findIndex(p=>p.path===cur.path); if(i>=0) posts[i]=np; cur=np;
+ }catch(e){ msg.className='adm-msg err'; msg.textContent=errText(e); }
+ $('#save').disabled=false;
+}
+
+/* ---------- 화면 연결 ---------- */
+$('#tok-save').addEventListener('click', async()=>{
+ const v=$('#tok').value.trim(); const m=$('#tok-msg');
+ if(!v){ m.className='adm-msg err'; m.textContent='토큰을 붙여 넣어 주세요.'; return; }
+ token=v; m.className='adm-msg'; m.textContent='확인하는 중입니다…';
+ try{ await gh(`/repos/${OWNER}/${REPO}`); try{ localStorage.setItem(LS,v); }catch(e){} m.textContent=''; $('#tok').value=''; start(); }
+ catch(e){ token=''; m.className='adm-msg err'; m.textContent=errText(e); }
+});
+$('#tok').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#tok-save').click(); });
+$('#logout').addEventListener('click',()=>{ if(!confirm('이 브라우저에 저장된 토큰을 지울까요?')) return; try{ localStorage.removeItem(LS); }catch(e){} token=''; $('#logout').hidden=true; show('v-login'); });
+document.querySelector('.adm-tabs').addEventListener('click',e=>{ const b=e.target.closest('button[data-k]'); if(!b) return; tab=b.dataset.k; document.querySelectorAll('.adm-tabs button').forEach(x=>x.classList.toggle('on',x===b)); renderList(); });
+$('#list').addEventListener('click',e=>{ const b=e.target.closest('button[data-p]'); if(!b) return; const p=posts.find(x=>x.path===b.dataset.p); if(p) openPost(p); });
+function leave(){ if(dirty&&!confirm('저장하지 않은 내용이 있습니다. 나갈까요?')) return; dirty=false; cur=null; renderList(); show('v-list'); }
+$('#back').addEventListener('click',leave); $('#cancel').addEventListener('click',leave);
+$('#save').addEventListener('click',save);
+document.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key==='s'&&!$('#v-edit').hidden){ e.preventDefault(); save(); } });
+async function start(){
+ $('#logout').hidden=false; show('v-list');
+ try{ await loadList(); }catch(e){ $('#list').innerHTML='<li class="adm-empty">'+esc(errText(e))+'</li>'; if(e.status===401){ show('v-login'); $('#tok-msg').className='adm-msg err'; $('#tok-msg').textContent=errText(e); } }
+}
+if(token) start(); else show('v-login');
+}
+</script>
+</body>
+</html>

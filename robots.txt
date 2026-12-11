@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /templates/
+Disallow: /admin/
 
 Sitemap: https://blog.aegistax.kr/sitemap.xml
