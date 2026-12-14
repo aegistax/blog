@@ -1458,3 +1458,6 @@ html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>secti
 .col-main.prose > :not(.page-head):not(.col-cover):not(.share-bottom):not(.author):not(.col-more):not(div){zoom:calc(var(--fs-base) * var(--fs-zoom,1))}
 .col-main.prose > div.tbl-wrap,.col-main.prose > div.law,.col-main.prose > div.update-note{zoom:calc(var(--fs-base) * var(--fs-zoom,1))}
 @media (max-width:640px){.fs-ctrl{height:36px}.fs-ctrl button{min-width:36px;padding:0 8px}}
+
+/* 양도소득세 서비스 페이지 */
+.yd-hero .svc-hero-bg{background-image:url(svc-yangdo.jpg?v=1f542764);background-position:50% 40%}
