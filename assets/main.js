@@ -293,8 +293,7 @@ document.querySelectorAll('.lv').forEach(function (lv) {
     sw.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); });
     try { localStorage.setItem(key, v); } catch (e) {}
   }
-  var mob = window.matchMedia('(max-width:760px)');
-  lv.dataset.view = 'card'; // 보기 전환 버튼 숨김: 항상 카드 보기
+  try { var saved = localStorage.getItem(key); if (saved) set(saved); } catch (e) {}
   sw.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) set(b.dataset.v); });
   lv.querySelectorAll('.th-h').forEach(function (h) {
     h.addEventListener('click', function () {
@@ -313,24 +312,3 @@ document.querySelectorAll('.lv').forEach(function (lv) {
     if (ms.some(function (m) { return m.target.classList && m.target.classList.contains('th-row'); })) counts();
   }).observe(lv, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
 });
-
-/* 글자 크기 조절: 칼럼·성공사례 본문 (브라우저에 기억) */
-(function(){
- var art=document.querySelector('article.col-main.prose'); if(!art) return;
- var row=art.querySelector('.page-head .meta-row'); if(!row) return;
- var steps=[0.85,1,1.12,1.25,1.4], KEY='aegis-fs2', i=1;
- try{ var v=parseInt(localStorage.getItem(KEY),10); if(v>=0&&v<steps.length) i=v; }catch(e){}
- var box=document.createElement('div'); box.className='fs-ctrl'; box.setAttribute('role','group'); box.setAttribute('aria-label','글자 크기');
- box.innerHTML='<button type="button" class="fs-dn" aria-label="글자 작게">가−</button><button type="button" class="fs-up" aria-label="글자 크게">가+</button>';
- var share=row.querySelector('.share'), wrap=document.createElement('div'); wrap.className='meta-tools';
- if(share){ row.insertBefore(wrap,share); wrap.appendChild(box); wrap.appendChild(share); } else { row.appendChild(box); }
- var dn=box.querySelector('.fs-dn'), up=box.querySelector('.fs-up');
- function apply(){
-  art.setAttribute('data-fs',i); art.style.setProperty('--fs-zoom',steps[i]);
-  dn.disabled=i===0; up.disabled=i===steps.length-1;
-  try{ localStorage.setItem(KEY,i); }catch(e){}
- }
- dn.addEventListener('click',function(){ if(i>0){ i--; apply(); } });
- up.addEventListener('click',function(){ if(i<steps.length-1){ i++; apply(); } });
- apply();
-})();

@@ -445,7 +445,6 @@ details.toc-inline ol{margin:12px 0 0}
 .prose .law.ruling p b{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:2px}
 .prose .callout a{font-weight:600;color:var(--blue)}
 .prose > p a:not(.btn){color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.prose a[href*="taxlaw.nts.go.kr"]{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 /* 업무 분야: 세무사 소개 */
 .about{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:center}
 .about-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
@@ -1424,7 +1423,7 @@ html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>secti
 
 /* 목록(스레드) 보기 */
 .col-list-wrap .toolbar{flex-wrap:wrap}
-.view-sw{display:none;gap:4px;margin:0 0 18px auto;float:right;background:#f3f1ec;border-radius:9px;padding:3px}
+.view-sw{display:inline-flex;gap:4px;margin:0 0 18px auto;float:right;background:#f3f1ec;border-radius:9px;padding:3px}
 .view-sw button{border:0;background:none;padding:6px 14px;border-radius:7px;font:inherit;font-size:14px;color:#6b6b6b;cursor:pointer}
 .view-sw button.on{background:#fff;color:#1f2328;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .lv{clear:both}
@@ -1441,20 +1440,12 @@ html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>secti
 .th-ic{flex:none;color:#9a9a9a}
 .th-t{flex:1;min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .th-d{flex:none;font-size:14px;color:#8a8a8a}
-@media (max-width:760px){.th-t{white-space:normal;font-size:15.5px}.view-sw{display:none}}
+@media (max-width:760px){.th-t{white-space:normal;font-size:15.5px}.view-sw{float:none;margin:0 0 14px}}
 
-/* 글자 크기 조절 (칼럼·성공사례 본문) */
-.meta-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.fs-ctrl{display:inline-flex;align-items:center;border:1px solid var(--line);background:#fff;height:34px}
-.fs-ctrl button{all:unset;box-sizing:border-box;cursor:pointer;height:100%;min-width:38px;padding:0 9px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);line-height:1}
-.fs-ctrl button+button{border-left:1px solid var(--line)}
-.fs-ctrl button:hover{color:var(--navy);background:var(--bg-soft)}
-.fs-ctrl button:focus-visible{outline:2px solid var(--navy);outline-offset:-2px}
-.fs-ctrl button:disabled{opacity:.35;cursor:default;background:none}
-.fs-ctrl .fs-dn{font-size:12px}.fs-ctrl .fs-up{font-size:15px;font-weight:600}
-.fs-ctrl .fs-val{min-width:46px;font-size:12px;color:var(--ink-2)}
-/* 기본 글자 크기 112% (2026-12-11), 버튼으로 바꾼 배율은 --fs-zoom 으로 곱함 */
-.col-main.prose{--fs-base:1.12}
-.col-main.prose > :not(.page-head):not(.col-cover):not(.share-bottom):not(.author):not(.col-more):not(div){zoom:calc(var(--fs-base) * var(--fs-zoom,1))}
-.col-main.prose > div.tbl-wrap,.col-main.prose > div.law,.col-main.prose > div.update-note{zoom:calc(var(--fs-base) * var(--fs-zoom,1))}
-@media (max-width:640px){.fs-ctrl{height:36px}.fs-ctrl button{min-width:36px;padding:0 8px}}
+/* 양도소득세 서비스 페이지 */
+.yd-hero .svc-hero-bg{background-image:url(svc-yangdo.jpg?v=1f542764);background-position:50% 40%}
+.yd-cols{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid #e6e2d9}
+.yd-cols li a{display:flex;justify-content:space-between;gap:16px;padding:18px 4px;border-bottom:1px solid #e6e2d9;color:#1f2328;text-decoration:none;font-size:17px}
+.yd-cols li a:hover span{color:var(--blue)}
+.yd-cols em{font-style:normal;color:#8a8a8a;font-size:14px;flex:none}
+@media (min-width:761px){body:has(.yd-hero) .pt-tabs{grid-template-columns:repeat(5,1fr)}}
