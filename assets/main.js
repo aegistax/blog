@@ -334,3 +334,48 @@ document.querySelectorAll('.lv').forEach(function (lv) {
  up.addEventListener('click',function(){ if(i<steps.length-1){ i++; apply(); } });
  apply();
 })();
+
+// 상속세 페이지: 단계별 기한 계산·체크
+(function () {
+  var box = document.getElementById('ss-time'); if (!box) return;
+  var KEY = 'aegis-ss';
+  var st = {}; try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function addM(d, n) { var r = new Date(d.getFullYear(), d.getMonth() + n, 1); var last = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate(); r.setDate(Math.min(d.getDate(), last)); return r; }
+  function endOf(y, m) { return new Date(y, m + 1, 0); }
+  function fmt(d) { return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.까지'; }
+  var dateIn = document.getElementById('ss-date'), fr = document.getElementById('ss-foreign');
+  var pick = document.getElementById('ss-pick'), cal = box.querySelector('.ss-cal');
+  function mask(v) { var d = v.replace(/\D/g, '').slice(0, 8); return d.length > 6 ? d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6) : d.length > 4 ? d.slice(0, 4) + '-' + d.slice(4) : d; }
+  function valid(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if (!m) return false; var d = new Date(+m[1], +m[2] - 1, +m[3]); return d.getMonth() === +m[2] - 1 && d.getDate() === +m[3]; }
+  dateIn.addEventListener('input', function () { dateIn.value = mask(dateIn.value); dateIn.classList.remove('bad'); if (dateIn.value.length === 10 && valid(dateIn.value)) fill(); });
+  dateIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); fill(); } });
+  if (cal && pick) {
+    cal.addEventListener('click', function () { if (valid(dateIn.value)) pick.value = dateIn.value; try { pick.showPicker(); } catch (e) { pick.focus(); pick.click(); } });
+    pick.addEventListener('change', function () { if (pick.value) { dateIn.value = pick.value; fill(); } });
+  }
+  function fill() {
+    var v = dateIn.value, mo = fr.checked ? 9 : 6;
+    if (v && !valid(v)) { dateIn.classList.add('bad'); return; }
+    box.querySelectorAll('.ss-mo').forEach(function (e) { e.textContent = mo; });
+    var due = box.querySelectorAll('.ss-due');
+    if (!v) { due.forEach(function (e) { e.textContent = ''; }); return; }
+    var p = v.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]);
+    var file = endOf(d.getFullYear(), d.getMonth() + mo);
+    var nx = new Date(file.getFullYear(), file.getMonth(), file.getDate() + 1);
+    var split = addM(nx, 9); split.setDate(split.getDate() - 1);
+    var dec = addM(file, 9);
+    var map = { d0: d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.', m1: fmt(addM(d, 1)), m3: fmt(addM(d, 3)), m6: fmt(addM(d, 6)), file: fmt(file), split: fmt(split), dec: fmt(dec) };
+    box.querySelectorAll('.ss-steps>li').forEach(function (li) { li.querySelector('.ss-due').textContent = map[li.dataset.k] || ''; });
+    st.date = v; st.foreign = fr.checked; save();
+  }
+  box.querySelectorAll('.ss-steps>li').forEach(function (li) {
+    var c = li.querySelector('.ss-done input'), k = li.dataset.k;
+    st.done = st.done || {};
+    if (st.done[k]) { c.checked = true; li.classList.add('done'); }
+    c.addEventListener('change', function () { li.classList.toggle('done', c.checked); st.done[k] = c.checked; save(); });
+  });
+  if (st.date) { dateIn.value = st.date; fr.checked = !!st.foreign; fill(); }
+  document.getElementById('ss-fill').addEventListener('click', fill);
+  fr.addEventListener('change', fill);
+})();

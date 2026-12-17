@@ -10,6 +10,7 @@
 ## 주요 페이지
 - [업무분야](https://blog.aegistax.kr/services/): 양도·증여·상속세, 특수관계인 자산승계 컨설팅 업무 범위
 - [양도소득세 상담·신고](https://blog.aegistax.kr/yangdo/): 사전 검토의 필요성, 주요 수행 사례, 양도소득세 보수
+- [상속세 상담·신고](https://blog.aegistax.kr/sangsok/): 상속개시 후 단계별 기한(사망신고, 상속포기·한정승인, 재산 평가, 신고, 배우자상속재산 분할), 주요 수행 사례, 상속세 보수
 - [가족 간 자산승계 원스톱 서비스](https://blog.aegistax.kr/process/): 거래 유형별 절차와 보수
 - [성공사례](https://blog.aegistax.kr/cases/): 실제 수행 사례
 - [세무칼럼](https://blog.aegistax.kr/column/): 법령·국세청 해석을 근거로 정리한 칼럼

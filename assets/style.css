@@ -1461,3 +1461,48 @@ html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>secti
 
 /* 양도소득세 서비스 페이지 */
 .yd-hero .svc-hero-bg{background-image:url(svc-yangdo.jpg?v=1f542764);background-position:50% 40%}
+
+/* 양도소득세 페이지: 모바일 수행 사례 좌우 스크롤 */
+@media (max-width:760px){
+  body:has(.yd-hero) .case-boxes{grid-template-columns:none;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:82%;grid-auto-rows:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+  body:has(.yd-hero) .case-boxes::-webkit-scrollbar{display:none}
+  body:has(.yd-hero) .case-boxes li{scroll-snap-align:start;min-height:64px}
+}
+
+/* 상속세 서비스 페이지 */
+.ss-hero .svc-hero-bg{background-image:url(svc-sangsok.jpg?v=45baf5ae);background-position:50% 50%}
+.ss-form{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;background:#fff;border:1px solid var(--line);padding:18px 22px;margin:26px 0 34px}
+.ss-form label{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
+.ss-f-date{font-weight:600}
+.ss-form input[type=date]{font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--line);background:#fff}
+.ss-form input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue)}
+.ss-form .btn{margin-left:auto}
+.ss-steps{list-style:none;margin:0;padding:0;position:relative}
+.ss-steps>li{position:relative;padding:0 0 18px 38px}
+.ss-steps>li:before{content:"";position:absolute;left:9px;top:22px;bottom:-4px;width:2px;background:var(--line)}
+.ss-steps>li:last-child:before{display:none}
+.ss-dot{position:absolute;left:0;top:18px;width:20px;height:20px;border-radius:50%;border:2px solid #b9b2a5;background:#fff}
+.ss-steps>li.ss-key .ss-dot{border-color:var(--blue);border-width:3px}
+.ss-steps>li.done .ss-dot{background:var(--blue);border-color:var(--blue)}
+.ss-card{background:#fff;border:1px solid var(--line);padding:18px 22px}
+.ss-steps>li.ss-key .ss-card{border-color:var(--blue)}
+.ss-when{margin:0 0 4px;font-size:14px;color:#7a7a7a;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.ss-due{font-weight:700;color:var(--blue);font-size:15px}
+.ss-card h3{margin:0 0 8px;font-size:19px}
+.ss-card ul{margin:0 0 10px;padding-left:18px;color:var(--ink);font-size:15.5px;line-height:1.75}
+.ss-done{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#7a7a7a;cursor:pointer}
+.ss-done input{width:16px;height:16px;accent-color:var(--blue)}
+.ss-steps>li.done .ss-card{opacity:.6}
+.ss-steps>li.done h3{text-decoration:line-through}
+@media (max-width:760px){.ss-form{padding:16px}.ss-form .btn{margin-left:0;width:100%}.ss-card{padding:16px}.ss-steps>li{padding-left:32px}}
+@media (max-width:760px){
+  body:has(.ss-hero) .case-boxes{grid-template-columns:none;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:82%;grid-auto-rows:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+  body:has(.ss-hero) .case-boxes::-webkit-scrollbar{display:none}
+  body:has(.ss-hero) .case-boxes li{scroll-snap-align:start;min-height:64px}
+}
+
+.ss-dwrap{position:relative;display:inline-flex;align-items:center}
+.ss-form #ss-date{font:inherit;font-weight:400;width:140px;padding:8px 10px;border:1px solid var(--line);background:#fff;letter-spacing:.02em}
+.ss-form #ss-date.bad{border-color:#c0392b}
+.ss-cal{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:17px;cursor:pointer;padding:4px}
+#ss-pick{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
