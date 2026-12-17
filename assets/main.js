@@ -388,6 +388,7 @@ document.querySelectorAll('.lv').forEach(function (lv) {
   }
   lis.forEach(function (li) {
     var c = li.querySelector('.ss-done input'), k = li.dataset.k;
+    if (!c) return;
     st.done = st.done || {};
     function mark() { li.classList.toggle('done', c.checked); var t = track && track.querySelector('.tk[data-k="' + k + '"]'); if (t) t.classList.toggle('done', c.checked); }
     if (st.done[k]) c.checked = true;
