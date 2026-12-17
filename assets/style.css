@@ -1506,3 +1506,35 @@ html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>secti
 .ss-form #ss-date.bad{border-color:#c0392b}
 .ss-cal{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:17px;cursor:pointer;padding:4px}
 #ss-pick{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+
+/* 상속세 단계: 가로 타임라인 + 선택한 단계 상세 */
+.ss-track{display:none}
+.ss-tl .ss-track{display:grid;grid-template-columns:repeat(7,1fr);position:relative;margin:6px 0 22px}
+.ss-tl .ss-track:before{content:"";position:absolute;left:calc(100%/14);right:calc(100%/14);top:13px;height:2px;background:#d8d3c9}
+.tk{position:relative;border:0;background:none;padding:0 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font:inherit;text-align:center}
+.tk-dot{width:26px;height:26px;border-radius:50%;border:2px solid #b9b2a5;background:#fff;margin-bottom:8px;position:relative;z-index:1;transition:transform .15s}
+.tk-key .tk-dot{border-color:var(--blue);border-width:3px}
+.tk.done .tk-dot{background:#b9b2a5;border-color:#b9b2a5}
+.tk.on .tk-dot{background:var(--blue);border-color:var(--blue);transform:scale(1.15)}
+.tk-t{font-weight:700;font-size:16px;color:var(--ink)}
+.tk.on .tk-t,.tk-key .tk-t{color:var(--blue)}
+.tk-s{font-size:13.5px;color:#7a7a7a;line-height:1.4}
+.tk-d{font-size:13px;font-weight:600;color:var(--blue);min-height:1em}
+.tk:hover .tk-t{text-decoration:underline}
+.ss-tl .ss-steps>li{display:none;padding-left:0}
+.ss-tl .ss-steps>li.on{display:block}
+.ss-tl .ss-steps>li:before,.ss-tl .ss-dot{display:none}
+.ss-tl .ss-card{padding:22px 26px}
+@media (max-width:760px){
+  .ss-tl .ss-track{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+  .ss-tl .ss-track::-webkit-scrollbar{display:none}
+  .ss-tl .ss-track:before{left:40px;right:auto;width:calc(7*96px - 80px)}
+  .tk{flex:0 0 96px;scroll-snap-align:start}
+  .tk-t{font-size:14.5px}.tk-s{font-size:12.5px}
+  .ss-tl .ss-card{padding:18px}
+}
+.ss-when{display:block}
+.ss-when .ss-due{margin-left:10px}
+.ss-tl .ss-track{padding-top:4px}
+.ss-tl .ss-track:before{top:17px}
+@media (max-width:760px){.ss-when .ss-due{display:block;margin:2px 0 0}}

@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css?v=f1aa9a40">
+<link rel="stylesheet" href="/assets/style.css?v=a6067085">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -118,20 +118,21 @@
 <section class="block soft" id="ss-time">
  <div class="wrap">
   <h2 class="sec-title">상속개시 후 단계별로 해야 할 일</h2>
-  <p class="sec-lead">돌아가신 날을 넣으면 단계별 기한이 날짜로 채워집니다. 끝낸 일은 체크해 두실 수 있습니다.</p>
+  <p class="sec-lead">돌아가신 날을 넣으면 단계별 기한이 날짜로 채워집니다. 단계를 누르면 해야 할 일이 보이고, 끝낸 일은 체크해 두실 수 있습니다.</p>
   <form class="ss-form" onsubmit="return false">
    <label class="ss-f-date">돌아가신 날 <span class="ss-dwrap"><input type="text" id="ss-date" inputmode="numeric" autocomplete="off" placeholder="YYYY-MM-DD" maxlength="10" aria-label="돌아가신 날 (연도 4자리, 월 2자리, 일 2자리)"></span></label>
    <label class="ss-f-chk"><input type="checkbox" id="ss-foreign"> 피상속인 또는 상속인 전원이 외국에 주소를 둔 경우</label>
    <button type="button" class="btn btn-primary" id="ss-fill">날짜 채우기</button>
   </form>
+  <div class="ss-track" role="tablist" aria-label="상속개시 후 단계"></div>
   <ol class="ss-steps">
-   <li data-k="d0"><div class="ss-dot"></div><div class="ss-card"><p class="ss-when">상속개시일<span class="ss-due"></span></p><h3>돌아가신 날</h3><ul><li>사망진단서 발급</li><li>장례 비용 영수증 보관 (장례비용 공제)</li><li>피상속인 명의 계좌·카드 사용 정리</li></ul><label class="ss-done"><input type="checkbox"> 끝냄</label></div></li>
-   <li data-k="m1"><div class="ss-dot"></div><div class="ss-card"><p class="ss-when">사망 사실을 안 날부터 1개월<span class="ss-due"></span></p><h3>사망신고</h3><ul><li>시·구청, 주민센터에 사망신고</li><li>안심상속 원스톱 서비스로 금융·부동산·세금 등 재산 조회 신청</li></ul><label class="ss-done"><input type="checkbox"> 끝냄</label></div></li>
-   <li data-k="m3"><div class="ss-dot"></div><div class="ss-card"><p class="ss-when">상속개시를 안 날부터 3개월<span class="ss-due"></span></p><h3>상속포기·한정승인 결정</h3><ul><li>조회한 재산과 채무를 비교해 단순승인·한정승인·상속포기 결정</li><li>한정승인·상속포기는 가정법원에 신고</li></ul><label class="ss-done"><input type="checkbox"> 끝냄</label></div></li>
-   <li data-k="m6"><div class="ss-dot"></div><div class="ss-card"><p class="ss-when">상속개시일부터 6개월<span class="ss-due"></span></p><h3>상속재산 평가</h3><ul><li>상속개시일 전후 6개월 이내 매매·감정·수용가액 확인</li><li>감정평가 활용 여부 검토</li><li>사전증여재산(상속인 10년, 그 외 5년)과 금융거래 내역 확인</li></ul><label class="ss-done"><input type="checkbox"> 끝냄</label></div></li>
-   <li data-k="file" class="ss-key"><div class="ss-dot"></div><div class="ss-card"><p class="ss-when">상속개시일이 속하는 달의 말일부터 <span class="ss-mo">6</span>개월<span class="ss-due"></span></p><h3>상속세 신고·납부</h3><ul><li>상속세 신고·납부 (연부연납·물납 신청 포함)</li><li>상속 부동산 취득세 신고·납부</li><li>피상속인 종합소득세 신고 (사업·임대소득 등이 있는 경우)</li></ul><label class="ss-done"><input type="checkbox"> 끝냄</label></div></li>
-   <li data-k="split"><div class="ss-dot"></div><div class="ss-card"><p class="ss-when">상속세 신고기한의 다음 날부터 9개월<span class="ss-due"></span></p><h3>배우자상속재산 분할</h3><ul><li>배우자 상속공제를 실제 상속분만큼 받으려면 이 기한까지 재산을 분할하고 등기·명의개서</li></ul><label class="ss-done"><input type="checkbox"> 끝냄</label></div></li>
-   <li data-k="dec"><div class="ss-dot"></div><div class="ss-card"><p class="ss-when">상속세 신고기한부터 9개월<span class="ss-due"></span></p><h3>세무서 결정·사후관리</h3><ul><li>세무서의 상속세 조사·결정과 소명 요청 대응</li><li>가업·영농상속공제 등 사후관리 요건 점검</li></ul><label class="ss-done"><input type="checkbox"> 끝냄</label></div></li>
+   <li data-k="d0" data-t="돌아가신 날" data-s="상속개시"><div class="ss-dot"></div><div class="ss-card"><p class="ss-when">상속개시일<span class="ss-due"></span></p><h3>돌아가신 날</h3><ul><li>사망진단서 발급</li><li>장례 비용 영수증 보관 (장례비용 공제)</li><li>피상속인 명의 계좌·카드 사용 정리</li></ul><label class="ss-done"><input type="checkbox"> 끝냄</label></div></li>
+   <li data-k="m1" data-t="1개월" data-s="사망신고"><div class="ss-dot"></div><div class="ss-card"><p class="ss-when">사망 사실을 안 날부터 1개월<span class="ss-due"></span></p><h3>사망신고</h3><ul><li>시·구청, 주민센터에 사망신고</li><li>안심상속 원스톱 서비스로 금융·부동산·세금 등 재산 조회 신청</li></ul><label class="ss-done"><input type="checkbox"> 끝냄</label></div></li>
+   <li data-k="m3" data-t="3개월" data-s="상속포기·한정승인"><div class="ss-dot"></div><div class="ss-card"><p class="ss-when">상속개시를 안 날부터 3개월<span class="ss-due"></span></p><h3>상속포기·한정승인 결정</h3><ul><li>조회한 재산과 채무를 비교해 단순승인·한정승인·상속포기 결정</li><li>한정승인·상속포기는 가정법원에 신고</li></ul><label class="ss-done"><input type="checkbox"> 끝냄</label></div></li>
+   <li data-k="m6" data-t="6개월" data-s="재산 평가"><div class="ss-dot"></div><div class="ss-card"><p class="ss-when">상속개시일부터 6개월<span class="ss-due"></span></p><h3>상속재산 평가</h3><ul><li>상속개시일 전후 6개월 이내 매매·감정·수용가액 확인</li><li>감정평가 활용 여부 검토</li><li>사전증여재산(상속인 10년, 그 외 5년)과 금융거래 내역 확인</li></ul><label class="ss-done"><input type="checkbox"> 끝냄</label></div></li>
+   <li data-k="file" data-t="신고기한" data-s="상속세 신고·납부" class="ss-key"><div class="ss-dot"></div><div class="ss-card"><p class="ss-when">상속개시일이 속하는 달의 말일부터 <span class="ss-mo">6</span>개월<span class="ss-due"></span></p><h3>상속세 신고·납부</h3><ul><li>상속세 신고·납부 (연부연납·물납 신청 포함)</li><li>상속 부동산 취득세 신고·납부</li><li>피상속인 종합소득세 신고 (사업·임대소득 등이 있는 경우)</li></ul><label class="ss-done"><input type="checkbox"> 끝냄</label></div></li>
+   <li data-k="split" data-t="그 뒤 9개월" data-s="배우자 몫 분할"><div class="ss-dot"></div><div class="ss-card"><p class="ss-when">상속세 신고기한의 다음 날부터 9개월<span class="ss-due"></span></p><h3>배우자상속재산 분할</h3><ul><li>배우자 상속공제를 실제 상속분만큼 받으려면 이 기한까지 재산을 분할하고 등기·명의개서</li></ul><label class="ss-done"><input type="checkbox"> 끝냄</label></div></li>
+   <li data-k="dec" data-t="결정·사후관리" data-s="세무서 결정"><div class="ss-dot"></div><div class="ss-card"><p class="ss-when">상속세 신고기한부터 9개월<span class="ss-due"></span></p><h3>세무서 결정·사후관리</h3><ul><li>세무서의 상속세 조사·결정과 소명 요청 대응</li><li>가업·영농상속공제 등 사후관리 요건 점검</li></ul><label class="ss-done"><input type="checkbox"> 끝냄</label></div></li>
   </ol>
   <ul class="proc-disclaim"><li>기한의 마지막 날이 토요일·공휴일이면 그다음 날까지입니다. 위 날짜에는 반영되어 있지 않습니다.</li><li>사망 사실이나 상속개시를 늦게 안 경우 등 사안에 따라 기한이 달라질 수 있습니다.</li><li>체크 표시는 이 기기의 브라우저에만 저장됩니다.</li></ul>
  </div>
@@ -145,7 +146,7 @@
 <section class="block soft" id="proc-cases">
  <div class="wrap">
   <div class="pc-head"><h2 class="sec-title">상속세 세무칼럼</h2><a class="pc-more" href="/column/?type=sangsok">세무칼럼 전체 보기 →</a></div>
-  <!--SS-COLS--><div class="case-slider col-slider" data-interval="5000" aria-roledescription="carousel"><div class="cs-viewport"><div class="cs-track"><div class="cs-slide cp-slide"><a class="cp-item" href="/column/10/"><span class="cp-img"><img src="/assets/col-hospital.jpg" alt="" loading="lazy"></span><span class="cs-card"><span class="cs-cat">상속</span><strong>상속인이 대신 낸 병원비, 상속채무로 인정될까</strong><span class="cs-count">2026.12.14.</span></span></a></div></div></div><div class="cs-nav"><button type="button" class="cs-prev" aria-label="이전 사례">‹</button><button type="button" class="cs-next" aria-label="다음 사례">›</button></div></div><!--/SS-COLS-->
+  <!--SS-COLS--><div class="case-slider col-slider" data-interval="5000" aria-roledescription="carousel"><div class="cs-viewport"><div class="cs-track"><div class="cs-slide cp-slide"><a class="cp-item" href="/column/11/"><span class="cp-img"><img src="/assets/col-yeonbu.jpg" alt="" loading="lazy"></span><span class="cs-card"><span class="cs-cat">상속</span><strong>상속세·증여세 분납과 연부연납</strong><span class="cs-count">2026.12.17.</span></span></a><a class="cp-item" href="/column/10/"><span class="cp-img"><img src="/assets/col-hospital.jpg" alt="" loading="lazy"></span><span class="cs-card"><span class="cs-cat">상속</span><strong>상속인이 대신 낸 병원비, 상속채무로 인정될까</strong><span class="cs-count">2026.12.14.</span></span></a></div></div></div><div class="cs-nav"><button type="button" class="cs-prev" aria-label="이전 사례">‹</button><button type="button" class="cs-next" aria-label="다음 사례">›</button></div></div><!--/SS-COLS-->
  </div>
 </section>
 <section class="block" id="proc-fee">
@@ -215,6 +216,6 @@
  </div>
 </footer>
 <nav class="fab" aria-label="빠른 연락"><a class="fab-btn fab-tel" href="tel:02-6072-0526" aria-label="전화 걸기 02-6072-0526"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span>전화</span></a><a class="fab-btn fab-cta" href="/contact/" aria-label="상담신청"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8l-4 4V5a1 1 0 0 1 1-1zm3 5v2h10V9zm0 4v-0 2h7v-2z"/></svg><span>상담신청</span></a></nav>
-<script src="/assets/main.js?v=6a8382da" defer></script>
+<script src="/assets/main.js?v=b90bff2f" defer></script>
 </body>
 </html>

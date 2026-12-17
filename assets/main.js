@@ -367,13 +367,32 @@ document.querySelectorAll('.lv').forEach(function (lv) {
     var dec = addM(file, 9);
     var map = { d0: d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.', m1: fmt(addM(d, 1)), m3: fmt(addM(d, 3)), m6: fmt(addM(d, 6)), file: fmt(file), split: fmt(split), dec: fmt(dec) };
     box.querySelectorAll('.ss-steps>li').forEach(function (li) { li.querySelector('.ss-due').textContent = map[li.dataset.k] || ''; });
+    box.querySelectorAll('.tk').forEach(function (t) { t.querySelector('.tk-d').textContent = (map[t.dataset.k] || '').replace('까지', ''); });
     st.date = v; st.foreign = fr.checked; save();
   }
-  box.querySelectorAll('.ss-steps>li').forEach(function (li) {
+  var track = box.querySelector('.ss-track'), lis = box.querySelectorAll('.ss-steps>li');
+  function show(k) {
+    lis.forEach(function (li) { li.classList.toggle('on', li.dataset.k === k); });
+    track.querySelectorAll('.tk').forEach(function (t) { var on = t.dataset.k === k; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
+  }
+  if (track) {
+    box.classList.add('ss-tl');
+    lis.forEach(function (li) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'tk' + (li.classList.contains('ss-key') ? ' tk-key' : ''); b.dataset.k = li.dataset.k; b.setAttribute('role', 'tab');
+      b.innerHTML = '<span class="tk-dot"></span><span class="tk-t"></span><span class="tk-s"></span><span class="tk-d"></span>';
+      b.querySelector('.tk-t').textContent = li.dataset.t; b.querySelector('.tk-s').textContent = li.dataset.s;
+      b.addEventListener('click', function () { show(li.dataset.k); });
+      track.appendChild(b);
+    });
+    show('d0');
+  }
+  lis.forEach(function (li) {
     var c = li.querySelector('.ss-done input'), k = li.dataset.k;
     st.done = st.done || {};
-    if (st.done[k]) { c.checked = true; li.classList.add('done'); }
-    c.addEventListener('change', function () { li.classList.toggle('done', c.checked); st.done[k] = c.checked; save(); });
+    function mark() { li.classList.toggle('done', c.checked); var t = track && track.querySelector('.tk[data-k="' + k + '"]'); if (t) t.classList.toggle('done', c.checked); }
+    if (st.done[k]) c.checked = true;
+    mark();
+    c.addEventListener('change', function () { mark(); st.done[k] = c.checked; save(); });
   });
   if (st.date) { dateIn.value = st.date; fr.checked = !!st.foreign; fill(); }
   document.getElementById('ss-fill').addEventListener('click', fill);
