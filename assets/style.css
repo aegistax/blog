@@ -1543,3 +1543,13 @@ html:has(body.home-snap){scroll-snap-type:y mandatory}body.home-snap #main>secti
 body:has(.yd-hero) .proc-after li,body:has(.ss-hero) .proc-after li{border-color:var(--gold)}
 @media (max-width:760px){.ss-form .btn{justify-content:center;text-align:center}}
 .ss-form #ss-date{text-align:center}
+
+/* 칼럼 인용 박스: 골드 머리선 + 출처 라벨(A안) */
+.prose .law{display:flex;flex-direction:column;background:#fff;border:1px solid #d9cdb8;border-top:3px solid var(--gold);padding:12px 18px 14px;margin:20px 0;font-size:14px;line-height:1.7}
+.prose .law cite{order:-1;display:block;margin:0 0 6px;font-size:12.5px;font-style:normal;font-weight:600;color:var(--gold);line-height:1.5}
+.prose .law cite a{color:inherit}
+.col-main.prose .law p,.prose .law p{font-size:14px;line-height:1.7;margin:0 0 6px}
+.col-main.prose .law p:last-child,.prose .law p:last-child{margin-bottom:0}
+.prose .law.ruling p{font-size:14px;line-height:1.7}
+
+.prose .law cite::before{content:"";display:inline-block;width:15px;height:15px;margin-right:5px;vertical-align:-2px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7%2020h10%27/%3E%3Cpath%20d%3D%27M6%206l6%20-1l6%201%27/%3E%3Cpath%20d%3D%27M12%203v17%27/%3E%3Cpath%20d%3D%27M9%2012l-3%20-6l-3%206a3%203%200%200%200%206%200%27/%3E%3Cpath%20d%3D%27M21%2012l-3%20-6l-3%206a3%203%200%200%200%206%200%27/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M7%2020h10%27/%3E%3Cpath%20d%3D%27M6%206l6%20-1l6%201%27/%3E%3Cpath%20d%3D%27M12%203v17%27/%3E%3Cpath%20d%3D%27M9%2012l-3%20-6l-3%206a3%203%200%200%200%206%200%27/%3E%3Cpath%20d%3D%27M21%2012l-3%20-6l-3%206a3%203%200%200%200%206%200%27/%3E%3C/svg%3E") no-repeat center/contain}
