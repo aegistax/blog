@@ -399,3 +399,53 @@ document.querySelectorAll('.lv').forEach(function (lv) {
   document.getElementById('ss-fill').addEventListener('click', fill);
   fr.addEventListener('change', fill);
 })();
+
+// 본문 이미지 확대 보기 (.col-fig 등 본문 그림)
+(function () {
+  var imgs = document.querySelectorAll('.prose figure:not(.col-cover) img');
+  if (!imgs.length) return;
+  var box = document.createElement('div');
+  box.className = 'lb';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', '이미지 크게 보기');
+  box.hidden = true;
+  box.innerHTML = '<button type="button" class="lb-x" aria-label="닫기">×</button><div class="lb-sc"><img alt=""></div><p class="lb-tip">이미지를 누르면 원본 크기로 볼 수 있습니다</p>';
+  document.body.appendChild(box);
+  var big = box.querySelector('img'), sc = box.querySelector('.lb-sc'), last = null, pushed = false;
+  function open(img) {
+    last = img;
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt || '';
+    box.classList.remove('lb-full');
+    box.hidden = false;
+    document.documentElement.classList.add('lb-on');
+    box.querySelector('.lb-x').focus();
+    try { history.pushState({ lb: 1 }, ''); pushed = true; } catch (e) { pushed = false; }
+  }
+  function close(fromPop) {
+    if (box.hidden) return;
+    box.hidden = true;
+    document.documentElement.classList.remove('lb-on');
+    if (pushed && !fromPop) { pushed = false; try { history.back(); } catch (e) {} }
+    pushed = false;
+    if (last) last.focus();
+  }
+  imgs.forEach(function (img) {
+    img.classList.add('lb-zoomable');
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', (img.alt ? img.alt + ' - ' : '') + '크게 보기');
+    img.addEventListener('click', function () { open(img); });
+    img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); } });
+  });
+  big.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var full = box.classList.toggle('lb-full');
+    if (full) { sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2; }
+  });
+  box.addEventListener('click', function (e) { if (e.target === box || e.target === sc) close(); });
+  box.querySelector('.lb-x').addEventListener('click', function () { close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  window.addEventListener('popstate', function () { close(true); });
+})();
