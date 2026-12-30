@@ -1596,3 +1596,14 @@ html.lb-on,html.lb-on body{overflow:hidden}
 .cta-banner .side{margin-top:14px}
 .cta-banner .side .btn{margin-top:0}
 @media (max-width:760px){.cta-banner{padding:26px 8px}.cta-banner p.cta-h,.cta-banner .cta-h{line-height:1.35}}
+
+/* 세율 비교표: 세율 열 같은 폭, 신규 열 음영 */
+.prose table.rate-tbl{table-layout:fixed;width:100%}
+.prose table.rate-tbl col.c-base{width:46%}
+.prose table.rate-tbl col.c-rate{width:18%}
+.prose table.rate-tbl th:not(:first-child),.prose table.rate-tbl td:not(:first-child){text-align:center}
+.prose table.rate-tbl th:last-child,.prose table.rate-tbl td:last-child{background:var(--gold-soft);font-weight:700;color:var(--navy)}
+@media (max-width:760px){.prose table.rate-tbl col.c-base{width:40%}.prose table.rate-tbl col.c-rate{width:20%}}
+.prose table.cmp-tbl col.c-base{width:30%}
+.prose table.cmp-tbl col.c-half{width:35%}
+@media (max-width:760px){.prose table.cmp-tbl col.c-base{width:30%}.prose table.cmp-tbl col.c-half{width:35%}}
