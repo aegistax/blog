@@ -449,3 +449,17 @@ document.querySelectorAll('.lv').forEach(function (lv) {
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   window.addEventListener('popstate', function () { close(true); });
 })();
+
+// 홈 첫 화면 스크롤 유도 화살표
+(function () {
+  var b = document.querySelector('.hh-scroll');
+  if (!b) return;
+  var hero = b.closest('section');
+  b.addEventListener('click', function () {
+    var next = hero && hero.nextElementSibling;
+    if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  function upd() { b.classList.toggle('is-hidden', window.scrollY > 40); }
+  window.addEventListener('scroll', upd, { passive: true });
+  upd();
+})();
